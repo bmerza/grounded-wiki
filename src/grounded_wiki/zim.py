@@ -360,7 +360,6 @@ class ZimService:
             try:
                 item = entry.get_item()
                 mimetype = item.mimetype
-                size = item.size
                 is_html = "html" in mimetype
                 if is_html:
                     cached = self._html.get(path)
@@ -377,7 +376,9 @@ class ZimService:
             self._html.put(path, payload)
             return EntryData(path, entry.title, mimetype, len(payload), memoryview(payload))
         assert not isinstance(payload, bytes)
-        return EntryData(path, entry.title, mimetype, size, payload)
+        # Use the buffer length, not item.size: Content-Length must describe the
+        # bytes actually streamed, or clients see truncated/garbled responses.
+        return EntryData(path, entry.title, mimetype, len(payload), payload)
 
     def iter_chunks(self, data: EntryData, chunk_size: int = 256 * 1024) -> Iterator[memoryview]:
         """Yield ``chunk_size`` views over the entry without copying it."""

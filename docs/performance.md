@@ -25,18 +25,18 @@ traffic, where each answer triggers one search and a few article/asset reads.
 
 | Workers | Handles | ops/s | p50 | p95 | p99 | Corrupted | Errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | **158.7** | 0.15 ms | 22.5 ms | 22.7 ms | 0 | 0 |
-| 4 | 1 | **173.1** | 18.1 ms | 58.4 ms | 93.6 ms | 0 | 0 |
-| 4 | 4 | 152.3 | 24.4 ms | 65.9 ms | 74.3 ms | 0 | 0 |
+| 1 | 1 | **153.9** | 0.05 ms | 22.5 ms | 22.7 ms | 0 | 0 |
+| 4 | 1 | **171.9** | 16.8 ms | 57.9 ms | 88.7 ms | 0 | 0 |
+| 4 | 4 | 152.7 | 24.7 ms | 65.2 ms | 75.7 ms | 0 | 0 |
 
 Full-content re-read and hash of every distinct entry: **0 integrity problems**.
-The 4-handle run was 8% *slower* than the locked single handle.
+The 4-handle run was 11% *slower* than the locked single handle.
 
 ## Reading the numbers
 
 - **Search is the cost, and it is serialised by the GIL.** A search takes
   ~22 ms inside `libzim`'s C++ Xapian layer; Python-side work adds little. Four
-  threads gain ~9% throughput, because the C++ call is effectively a critical
+  threads gain ~12% throughput, because the C++ call is effectively a critical
   section regardless of how many `Archive` objects exist.
 - **Four handles buy nothing and cost memory.** Each open handle adds ~28 MiB
   RSS (124 MiB vs 96 MiB). Since throughput does not improve, the lock wins:
@@ -46,7 +46,7 @@ The 4-handle run was 8% *slower* than the locked single handle.
   UI this is invisible. If phase 2 needs multi-user throughput, the answer is a
   process pool with one archive per process, not threads — that also removes the
   GIL, at the cost of ~30 MiB per process.
-- **The lock is not a throughput limiter; the search call is.** 173 ops/s is two
+- **The lock is not a throughput limiter; the search call is.** ~170 ops/s is two
   orders of magnitude above what a single user can generate.
 
 ## Why the lock exists at all
