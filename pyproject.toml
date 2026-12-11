@@ -10,7 +10,7 @@ dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.32",
   "libzim>=3.6",
-  "selectolax>=0.3.21",
+  "selectolax>=1.0",
   "syntok>=1.4",
   "pydantic>=2.9",
 ]

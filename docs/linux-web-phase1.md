@@ -78,10 +78,12 @@ are built so they can be reused inside a WebView.
 | Packaging | `uv`/`pipx`, optional Dockerfile | One-command install |
 | License | **GPL-3.0-or-later** | `libzim` is GPLv3; the app must be compatible |
 
-**Spike before committing:** M0's archive gate is the spike. It verifies on the
-reference machine that the full ~130 GB archive opens with acceptable RSS, that
-`libzim` returns search snippets, and that media entries stream. Do not start
-M1 until it passes.
+**Spike before committing:** M0's archive gate is the spike. Phase 1 runs against
+`wikipedia_en_medicine_maxi` (~1.9 GB), which is dense enough to exercise real
+markup, images, tables, and formulas. The gate verifies that `libzim` opens it
+cheaply, returns search snippets, and serves media. Do not start M1 until it
+passes. Scale validation on the full `wikipedia_en_all_maxi` (~119 GiB) moves to
+M9, before v0.1.
 
 ---
 
@@ -97,18 +99,21 @@ React. Total ≈ 48 days (9–10 weeks), excluding archive download wall-clock.
 - [ ] **T0.2** Add **GPL-3.0-or-later** license (confirmed: required by
       `libzim`), README with scope and non-goals, and the golden-rule summary.
 - [ ] **T0.3** CI: lint, typecheck, unit tests on push. CI must never download
-      the full archive; it uses the small fixture only.
-- [ ] **T0.4** Provision the reference host: ≥200 GB free disk (130 GB archive
-      + cache + headroom), 16 GB RAM recommended, checksum tooling, and a fixed
-      canonical archive path (`/srv/grounded-wiki/zim/`).
-- [ ] **T0.5** Download the initial `wikipedia_en_all_maxi` archive (~130 GB)
-      into the canonical path and verify its published checksum. Record file
-      size, snapshot date, and SHA-256 in `docs/archive.md`.
+      a production archive; it uses the small fixture only.
+- [ ] **T0.4** Provision the development host: ≥20 GB free disk for the phase-1
+      archive (1.9 GB) plus cache and headroom, and a canonical archive path
+      (`data/zim/` in the repo, `/srv/grounded-wiki/zim/` on the Linux host).
+- [ ] **T0.5** Download `wikipedia_en_medicine_maxi` (~1.9 GB) into the
+      canonical path and verify its published checksum. Record file size,
+      snapshot date, and SHA-256 in `docs/archive.md`.
 - [ ] **T0.6** **Archive gate** (blocking): open the archive read-only, measure
       time-to-open and RSS, run five representative searches and confirm
-      snippets are returned, stream one image entry larger than 5 MB, confirm a
-      full-text index is present, and parse 20 random articles while counting
-      extraction errors. Commit the numbers to `docs/archive.md`.
+      snippets are returned, confirm a full-text index is present, stream the
+      largest available image asset in chunks, and parse 20 random articles while
+      counting extraction errors. If the archive has no asset ≥5 MB (this
+      variant recompresses media to WebP), record that and repeat the 5 MB check
+      on the release archive in M9. Commit the numbers to
+      `docs/archive-gate-<snapshot>.md`.
 - [ ] **T0.7** Add one small ZIM fixture (hundreds of MB) for tests and CI, plus
       a documented procedure for regenerating it.
 
@@ -135,8 +140,9 @@ and revise the architecture before starting M1.**
 - [ ] **T1.6** Unit tests with the small fixture: read article, read image,
       reject `../` paths, missing entries.
 
-**Acceptance:** serving an article image and a 5 MB diagram works without
-loading the whole file into RAM; traversal attempts return 404.
+**Acceptance:** serving an article image and the largest available asset works
+without loading the whole entry into application memory beyond that entry;
+traversal attempts return 404.
 
 ---
 
@@ -412,7 +418,7 @@ against the small fixture and before every release against the full archive.
 | Section anchors duplicated or missing | Broken deep links | Use source `id`; verify at extraction; drop citation if no anchor |
 | Table extraction loses header context | Misleading answer | Store header cells with each row; render headers with the excerpt |
 | Math rendered as image only | Unreadable formulas | Detect math nodes; prefer MathML; label SVG fallback |
-| 130 GB archive availability | Blocks load testing and the M0 gate | Provisioned once in M0 at a canonical path with checksum; CI uses the small fixture; load tests run on the reference host |
+| Release archive availability (119 GiB) | Blocks scale validation, not feature work | Phase 1 runs on `wikipedia_en_medicine_maxi` (1.9 GB); the release archive is provisioned in M9 with checksum and ≥350 GB free; CI uses the small fixture |
 | `libzim` access not thread-safe | Race conditions | Lock or per-request handles; stress test before release |
 | Untrusted HTML in reader | XSS | Sandboxed iframe, CSP, script stripping, asset MIME whitelist |
 | Media licensing | Legal exposure | Per-file attribution; do not bundle ZIM inside the package |

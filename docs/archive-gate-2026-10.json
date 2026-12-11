@@ -1,0 +1,234 @@
+{
+  "archive": {
+    "path": "data/zim/wikipedia_en_medicine_maxi_2026-10.zim",
+    "size_bytes": 1864210320,
+    "open_seconds": 0.016,
+    "rss_after_open_mb": 30.8,
+    "uuid": "f0902c7c-81ad-0490-6f91-fecc14810992",
+    "has_checksum": true,
+    "has_fulltext_index": true,
+    "has_title_index": true,
+    "entry_count": 476201,
+    "article_count": 371615,
+    "media_count": 104515,
+    "main_entry": "mainPage",
+    "metadata": {
+      "Title": "WikiMed Medical Encyclopedia",
+      "Language": "eng",
+      "Date": "2026-10-10",
+      "Creator": "Wikipedia",
+      "Publisher": "openZIM",
+      "Scraper": "mwoffliner 2.1.1",
+      "Flavour": "maxi",
+      "Tags": "medical;wikipedia;_category:wikipedia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes"
+    }
+  },
+  "searches": [
+    {
+      "query": "aspirin",
+      "estimated": 1634,
+      "results": [
+        {
+          "path": "Aspirin",
+          "title": "Aspirin",
+          "snippet_chars": "506",
+          "snippet": "<b>Aspirin</b> Acetylsalicylic acid Pure acetylsalicylic acid Clinical data Pronunciation /\u0259\u02ccsi\u02d0t\u0259l\u02ccs\u00e6l\u026a\u02c8s\u026al\u026ak/ Trade names Bayer <b>Aspirin</b>, others Other n"
+        },
+        {
+          "path": "Aspirin-exacerbated_respiratory_disease",
+          "title": "Aspirin-exacerbated respiratory disease",
+          "snippet_chars": "532",
+          "snippet": "<b>Aspirin</b>-exacerbated respiratory disease <b>Aspirin</b>-exacerbated respiratory disease Other names <b>Aspirin</b>-induced asthma, Samter's triad, Samter'"
+        },
+        {
+          "path": "Mechanism_of_action_of_aspirin",
+          "title": "Mechanism of action of aspirin",
+          "snippet_chars": "526",
+          "snippet": "<b>Aspirin</b> acts as an acetylating agent where an acetyl group is covalently attached to a serine residue in the active site of the COX enzyme.[1] This makes"
+        },
+        {
+          "path": "Hydrocodone/aspirin",
+          "title": "Hydrocodone/aspirin",
+          "snippet_chars": "531",
+          "snippet": ".../<b>aspirin</b> Combination of Hydrocodone Opioid analgesic <b>Aspirin</b> NSAIDTooltip nonsteroidal anti-inflammatory drug Clinical data Trade names Azdone,"
+        },
+        {
+          "path": "Aspirin/paracetamol/caffeine",
+          "title": "Aspirin/paracetamol/caffeine",
+          "snippet_chars": "526",
+          "snippet": "<b>Aspirin</b>/paracetamol/caffeine <b>Aspirin</b>/paracetamol/caffeine Combination of <b>Aspirin</b> Non-steroidal anti-inflammatory drug (NSAID) Paracetamol A"
+        }
+      ],
+      "seconds": 0.019
+    },
+    {
+      "query": "hypertension",
+      "estimated": 4200,
+      "results": [
+        {
+          "path": "Hypertension",
+          "title": "Hypertension",
+          "snippet_chars": "500",
+          "snippet": "...data Japan Czech Republic Latvia Israel Other Yale LUX Categories: Hypertension Medical conditions related to obesity Hidden categories: Articles with short "
+        },
+        {
+          "path": "Hypertensive_emergency",
+          "title": "Hypertensive emergency",
+          "snippet_chars": "495",
+          "snippet": "...Renovascular hypertension Benign hypertension Pulmonary hypertension Systolic hypertension White coat hypertension Hypotension Orthostatic hypotension Shock "
+        },
+        {
+          "path": "Pathophysiology_of_hypertension",
+          "title": "Pathophysiology of hypertension",
+          "snippet_chars": "500",
+          "snippet": "...Pages 2309\u20132312, https://doi.org/10.1093/eurheartj/ehx273 Categories: Hypertension Pathophysiology Cardiology Cardiovascular diseases Medical conditions rela"
+        },
+        {
+          "path": "Orthostatic_hypertension",
+          "title": "Orthostatic hypertension",
+          "snippet_chars": "505",
+          "snippet": "J Hum <b>Hypertens</b> 33, 735\u2013740 (2019). doi:10.1038/s41371-019-0180-4 1 2 Jordan, Jens; Biaggioni, Italo; Grassi, Guido; Fedorowski, Artur; Kario, Kazuomi (2"
+        },
+        {
+          "path": "Essential_hypertension",
+          "title": "Essential hypertension",
+          "snippet_chars": "488",
+          "snippet": "J <b>Hypertens</b>. 33 (3): 473\u201380, discussion 480\u20131. doi:10.1097/HJH.0000000000000429. PMC\u00a04476314. PMID\u00a025426566. \u2191 Mills KT, Stefanescu A, He J (February 202"
+        }
+      ],
+      "seconds": 0.023
+    },
+    {
+      "query": "insulin resistance",
+      "estimated": 1000,
+      "results": [
+        {
+          "path": "Insulin_resistance",
+          "title": "Insulin resistance",
+          "snippet_chars": "561",
+          "snippet": "...in <b>insulin</b>-sensitive tissues in the body fail to respond normally to the hormone <b>insulin</b> or downregulate <b>insulin</b> receptors in response t"
+        },
+        {
+          "path": "Metabolic_Score_for_Insulin_Resistance",
+          "title": "Metabolic Score for Insulin Resistance",
+          "snippet_chars": "523",
+          "snippet": "...<b>Insulin</b> Resistance (METS-IR) is a metabolic index designed to quantify peripheral <b>insulin</b> sensitivity in humans. It was first described by Bell"
+        },
+        {
+          "path": "Lipoprotein_Insulin_Resistance_Index",
+          "title": "Lipoprotein Insulin Resistance Index",
+          "snippet_chars": "554",
+          "snippet": "...<b>insulin</b> or glucose measurements, avoiding issues with <b>insulin</b> assay variability.[2] Scoring The LP-IR score ranges from 0 (most <b>insulin</b>-"
+        },
+        {
+          "path": "Homeostatic_model_assessment",
+          "title": "Homeostatic model assessment",
+          "snippet_chars": "539",
+          "snippet": "...<b>insulin</b> levels. They also published an equation (see below) that gave approximately the same answers as an early version of the computer software.[2] "
+        },
+        {
+          "path": "HAIR-AN_syndrome",
+          "title": "HAIR-AN syndrome",
+          "snippet_chars": "540",
+          "snippet": "...the <b>insulin</b> receptor or genetically absent/reduced <b>insulin</b> receptor number/function. <b>Insulin</b> resistance leads to hyperinsulinemia which,"
+        }
+      ],
+      "seconds": 0.011
+    },
+    {
+      "query": "randomized controlled trial",
+      "estimated": 5000,
+      "results": [
+        {
+          "path": "Randomized_controlled_trial",
+          "title": "Randomized controlled trial",
+          "snippet_chars": "541",
+          "snippet": "...<b>trial</b> Flowchart of four phases (enrollment, allocation, intervention, follow-up, and data analysis) of a parallel randomized <b>trial</b> of two group"
+        },
+        {
+          "path": "List_of_cardiovascular_clinical_trials",
+          "title": "List of cardiovascular clinical trials",
+          "snippet_chars": "514",
+          "snippet": "...<b>Trial</b> (CAST) - randomized controlled <b>trial</b> designed to test the hypothesis that suppression of premature ventricular complexes (PVC) with class"
+        },
+        {
+          "path": "Cluster-randomised_controlled_trial",
+          "title": "Cluster-randomised controlled trial",
+          "snippet_chars": "530",
+          "snippet": "...<b>trial</b> A cluster-randomised controlled <b>trial</b> (cRCT, CRCT) is a type of randomised controlled <b>trial</b> in which groups of subjects (as oppose"
+        },
+        {
+          "path": "Crossover_study",
+          "title": "Crossover study",
+          "snippet_chars": "534",
+          "snippet": "...<b>trial</b> protocol, which must have been approved by the appropriate institutional review boards and regulatory agencies before the <b>trial</b> can begin"
+        },
+        {
+          "path": "Allocation_concealment",
+          "title": "Allocation concealment",
+          "snippet_chars": "512",
+          "snippet": "...<b>trial</b> participants into treatment groups so that this knowledge cannot be exploited. Adequate allocation concealment serves to prevent study participa"
+        }
+      ],
+      "seconds": 0.014
+    },
+    {
+      "query": "malaria",
+      "estimated": 1871,
+      "results": [
+        {
+          "path": "World_Malaria_Day",
+          "title": "World Malaria Day",
+          "snippet_chars": "543",
+          "snippet": "World <b>Malaria</b> Day World <b>Malaria</b> day Observed\u00a0by All Member States of the World Health Organization Date April 25 Next\u00a0time 25 April 2027\u00a0(2027-04-"
+        },
+        {
+          "path": "Malaria",
+          "title": "Malaria",
+          "snippet_chars": "537",
+          "snippet": "<b>Malaria</b> Not to be confused with Miliaria. <b>Malaria</b> Other names Ague, paludism, marsh fever <b>Malaria</b> parasite connecting to a red blood cell P"
+        },
+        {
+          "path": "Plasmodium_malariae",
+          "title": "Plasmodium malariae",
+          "snippet_chars": "524",
+          "snippet": "...<b>malaria</b> \u2013 longer than the two-day (tertian) intervals of the other malarial parasite. History <b>Malaria</b> has been recognized since the Greek and R"
+        },
+        {
+          "path": "Eradication_of_malaria",
+          "title": "Eradication of malaria",
+          "snippet_chars": "532",
+          "snippet": "...<b>malaria</b> Estimated number of deaths from <b>malaria</b> per 100,000 people per country[1] <b>Malaria</b>, the mosquito-borne infectious disease caused "
+        },
+        {
+          "path": "Airport_malaria",
+          "title": "Airport malaria",
+          "snippet_chars": "541",
+          "snippet": "...<b>Malaria</b> prevention Mosquito control Prognosis Potentially fatal Frequency Uncommon Airport <b>malaria</b>, sometimes known as baggage,[1] luggage[2] o"
+        }
+      ],
+      "seconds": 0.017
+    }
+  ],
+  "image": {
+    "found": true,
+    "path": "_assets_/d1f33b1cb42dc60ec0e42c6954875701/Volume_rendered_CT_scan_of_abdominal_and_pelvic_blood_vessels_(smaller).gif",
+    "mimetype": "image/webp",
+    "size_bytes": 1920980,
+    "chunks": 8,
+    "seconds": 0.0,
+    "rss_delta_mb": 0.0,
+    "threshold_met": false
+  },
+  "parse": {
+    "sampled": 20,
+    "ok": 20,
+    "redirects": 0,
+    "errors": [],
+    "paragraphs": 337,
+    "headings": 225,
+    "tables": 242,
+    "figures": 155
+  },
+  "rss_peak_mb": 190.7
+}

@@ -17,6 +17,7 @@ exist yet.
 | [docs/linux-web-phase1.md](docs/linux-web-phase1.md) | Phase 1 plan, milestones, risks, timeline |
 | [docs/issues-m0-m2.md](docs/issues-m0-m2.md) | Tracker-ready issues for M0–M2 |
 | [docs/archive.md](docs/archive.md) | Active ZIM archive metadata and verification |
+| [docs/archive-gate-2026-10.md](docs/archive-gate-2026-10.md) | M0 archive gate report and measurements |
 
 ## Requirements
 
@@ -52,7 +53,11 @@ scripts/fetch-zim.sh <url> <sha256>
 ```
 
 Current phase-1 archive, its size, hashes, and verification status are recorded
-in [docs/archive.md](docs/archive.md).
+in [docs/archive.md](docs/archive.md). Health checks:
+
+```bash
+uv run python scripts/archive_gate.py data/zim/<archive>.zim
+```
 
 ## License
 
