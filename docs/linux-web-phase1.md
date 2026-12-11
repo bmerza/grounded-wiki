@@ -127,17 +127,17 @@ and revise the architecture before starting M1.**
 
 ### M1 — ZIM access layer (4 d)
 
-- [ ] **T1.1** `ZimService`: open archive read-only, expose `uuid`, title,
+- [x] **T1.1** `ZimService`: open archive read-only, expose `uuid`, title,
       language, snapshot date, article count.
-- [ ] **T1.2** Path registry: resolve article path ↔ title, detect redirects,
+- [x] **T1.2** Path registry: resolve article path ↔ title, detect redirects,
       reject paths outside the archive.
-- [ ] **T1.3** Entry reader: fetch item bytes, detect MIME type, stream large
+- [x] **T1.3** Entry reader: fetch item bytes, detect MIME type, stream large
       entries in chunks.
-- [ ] **T1.4** Asset endpoint `/api/asset/{path}` with MIME whitelist, traversal
+- [x] **T1.4** Asset endpoint `/api/asset/{path}` with MIME whitelist, traversal
       protection, `ETag`/`Cache-Control`, and range support for large media.
-- [ ] **T1.5** Thread-safety policy: one archive handle plus a reader lock, or
+- [x] **T1.5** Thread-safety policy: one archive handle plus a reader lock, or
       per-request handles; benchmark both.
-- [ ] **T1.6** Unit tests with the small fixture: read article, read image,
+- [x] **T1.6** Unit tests with the small fixture: read article, read image,
       reject `../` paths, missing entries.
 
 **Acceptance:** serving an article image and the largest available asset works
@@ -352,14 +352,14 @@ Response:
       "citation": {
         "article": "Aspirin",
         "section": "Heart attack and stroke",
-        "path": "A/Aspirin",
+        "path": "Aspirin",
         "anchor": "Heart_attack_and_stroke",
-        "url": "/article/A/Aspirin#Heart_attack_and_stroke",
+        "url": "/article/Aspirin#Heart_attack_and_stroke",
         "source_url": "https://en.wikipedia.org/wiki/Aspirin#Heart_attack_and_stroke"
       },
       "image": {
-        "path": "I/…",
-        "url": "/api/asset/I/…",
+        "path": "_assets_/…",
+        "url": "/api/asset/_assets_/…",
         "caption": "…verbatim…",
         "license": "CC BY-SA 4.0",
         "attribution": "…"
@@ -383,6 +383,10 @@ Refusal:
   ]
 }
 ```
+
+Implemented in M1: `GET /api/health`, `GET /api/search?q=…&limit=…`,
+`GET /api/asset/{path}` (MIME whitelist, `ETag`, `Range`). `POST /api/ask` is the
+M3 deliverable; this contract is frozen before M7 starts.
 
 Rules:
 
@@ -419,7 +423,7 @@ against the small fixture and before every release against the full archive.
 | Table extraction loses header context | Misleading answer | Store header cells with each row; render headers with the excerpt |
 | Math rendered as image only | Unreadable formulas | Detect math nodes; prefer MathML; label SVG fallback |
 | Release archive availability (119 GiB) | Blocks scale validation, not feature work | Phase 1 runs on `wikipedia_en_medicine_maxi` (1.9 GB); the release archive is provisioned in M9 with checksum and ≥350 GB free; CI uses the small fixture |
-| `libzim` access not thread-safe | Race conditions | Lock or per-request handles; stress test before release |
+| `libzim` access not thread-safe | Race conditions | Single handle behind a reader lock; 4-way benchmark and full-content integrity check (docs/performance.md) |
 | Untrusted HTML in reader | XSS | Sandboxed iframe, CSP, script stripping, asset MIME whitelist |
 | Media licensing | Legal exposure | Per-file attribution; do not bundle ZIM inside the package |
 | Low recall on paraphrased questions | Refusals look bad | Normalization, synonyms, threshold calibration on the golden set |

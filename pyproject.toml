@@ -48,6 +48,10 @@ strict = true
 packages = ["grounded_wiki"]
 mypy_path = "src"
 
+[[tool.mypy.overrides]]
+module = ["libzim.*", "selectolax.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"

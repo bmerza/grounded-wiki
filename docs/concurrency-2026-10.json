@@ -1,0 +1,62 @@
+{
+  "archive": {
+    "title": "WikiMed Medical Encyclopedia",
+    "uuid": "f0902c7c-81ad-0490-6f91-fecc14810992",
+    "snapshot_date": "2026-10-10",
+    "file_size": 1864210320
+  },
+  "policy": "single Archive handle + re-entrant reader lock",
+  "workload": {
+    "search": 480,
+    "article": 360,
+    "asset": 360
+  },
+  "runs": [
+    {
+      "workers": 1,
+      "handles": 1,
+      "operations": 1200,
+      "seconds": 7.56,
+      "throughput_per_second": 158.74,
+      "p50_ms": 0.15,
+      "p95_ms": 22.46,
+      "p99_ms": 22.68,
+      "max_ms": 22.81,
+      "mismatches": 0,
+      "errors": []
+    },
+    {
+      "workers": 4,
+      "handles": 1,
+      "operations": 1200,
+      "seconds": 6.932,
+      "throughput_per_second": 173.12,
+      "p50_ms": 18.14,
+      "p95_ms": 58.37,
+      "p99_ms": 93.57,
+      "max_ms": 151.95,
+      "mismatches": 0,
+      "errors": []
+    },
+    {
+      "workers": 4,
+      "handles": 4,
+      "operations": 1200,
+      "seconds": 7.879,
+      "throughput_per_second": 152.3,
+      "p50_ms": 24.43,
+      "p95_ms": 65.85,
+      "p99_ms": 74.25,
+      "max_ms": 96.81,
+      "mismatches": 0,
+      "errors": []
+    }
+  ],
+  "integrity_problems": [],
+  "cache": {
+    "entries": 3,
+    "bytes": 1620463,
+    "hits": 3,
+    "misses": 3
+  }
+}

@@ -6,8 +6,8 @@ that are **verbatim source spans** and links back to the exact article section.
 No LLM, no generation, no paraphrase: if a sentence cannot be matched to a cited
 source, it is not shown.
 
-**Status:** M0 — foundations and archive gate. The web UI and reader do not
-exist yet.
+**Status:** M1 — ZIM access layer. Health, search, and asset endpoints work;
+article rendering and answers arrive in M2–M3.
 
 ## Documents
 
@@ -18,6 +18,7 @@ exist yet.
 | [docs/issues-m0-m2.md](docs/issues-m0-m2.md) | Tracker-ready issues for M0–M2 |
 | [docs/archive.md](docs/archive.md) | Active ZIM archive metadata and verification |
 | [docs/archive-gate-2026-10.md](docs/archive-gate-2026-10.md) | M0 archive gate report and measurements |
+| [docs/performance.md](docs/performance.md) | Concurrency policy, benchmark numbers, memory bounds |
 
 ## Requirements
 
@@ -31,6 +32,25 @@ exist yet.
 uv sync
 uv run pytest
 ```
+
+## Run
+
+```bash
+uv run grounded-wiki --zim data/zim/wikipedia_en_medicine_maxi_2026-10.zim
+```
+
+Opens on `http://127.0.0.1:8080`. `--check` prints archive metadata and exits.
+The archive can also come from `GROUNDED_WIKI_ZIM`; config precedence is flag,
+environment, default.
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` | Archive metadata, index availability, cache stats |
+| `GET /api/search?q=…&limit=10` | Full-text search with plain-text snippets |
+| `GET /api/asset/{path}` | Images, CSS, fonts from the archive, with `ETag` and `Range` |
+
+Both listen on loopback by default. `--host 0.0.0.0` exposes the service on the
+network and is the operator's decision, not a default.
 
 ## Project layout
 

@@ -215,7 +215,8 @@ paragraphs, lists, tables, figures, formulas, redirects, and disambiguation.
 - Resolve article path ↔ display title, including namespace prefixes.
 - Detect and follow redirects with a loop limit.
 - URL-decode and normalize paths consistently; reject empty and root paths.
-- Document the path format used in citations (`A/Aspirin`).
+- Document the path format used in citations. This archive uses the new
+  namespace scheme: bare paths (`Aspirin`), no `A/` prefix.
 
 **Acceptance**
 - Redirect chains resolve to the final article.
@@ -236,7 +237,10 @@ paragraphs, lists, tables, figures, formulas, redirects, and disambiguation.
 - Add unit tests for HTML, image, and missing entry.
 
 **Acceptance**
-- Reading a 5 MB image does not exceed a documented memory ceiling.
+- Reading an image does not exceed a documented memory ceiling. Measured: memory
+  is bounded by the single entry being served, because `Item.content` is a
+  `memoryview` and chunks are zero-copy. The 5 MB case moves to M9 (this archive
+  contains no asset that large).
 - LRU hit/miss counters exposed for debugging.
 
 ---
