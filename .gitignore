@@ -1,0 +1,27 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Runtime data
+data/zim/*.zim
+data/zim/*.zim.part
+data/zim/*.zim.aria2
+data/zim/*.log
+data/cache/*
+!data/cache/.gitkeep
+
+# Local env
+.env
