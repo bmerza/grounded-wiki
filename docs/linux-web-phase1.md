@@ -148,29 +148,31 @@ traversal attempts return 404.
 
 ### M2 — Content extraction (6 d)
 
-- [ ] **T2.1** Parse article HTML into sections using heading tags; capture the
+- [x] **T2.1** Parse article HTML into sections using heading tags; capture the
       real `id` attribute for each heading as the anchor.
-- [ ] **T2.2** Build `section_path` (e.g. `Medical use > Heart attack and
+- [x] **T2.2** Build `section_path` (e.g. `Medical use > Heart attack and
       stroke`) and a stable `unit_id`.
-- [ ] **T2.3** Unit extraction: paragraphs, list items, table rows (with
+- [x] **T2.3** Unit extraction: paragraphs, list items, table rows (with
       headers), figure captions, formula nodes.
-- [ ] **T2.4** Sentence segmentation per unit; keep original text spans with
+- [x] **T2.4** Sentence segmentation per unit; keep original text spans with
       character offsets so the verbatim check is exact.
-- [ ] **T2.5** Figure association: nearest preceding figure in the same section
+- [x] **T2.5** Figure association: nearest preceding figure in the same section
       when a paragraph references a figure; always attach infobox/lead image to
       the lead unit.
-- [ ] **T2.6** Formula handling: keep MathML/SVG asset, alt text, and LaTeX when
+- [x] **T2.6** Formula handling: keep MathML/SVG asset, alt text, and LaTeX when
       present.
-- [ ] **T2.7** Filter noise: navigation boxes, "References", "External links",
+- [x] **T2.7** Filter noise: navigation boxes, "References", "External links",
       edit links, disambiguation pages.
-- [ ] **T2.8** Cache extracted units in SQLite keyed by `zim_uuid + entry_path`;
+- [x] **T2.8** Cache extracted units in SQLite keyed by `zim_uuid + entry_path`;
       invalidate on archive UUID change.
-- [ ] **T2.9** Property tests: every extracted unit's text is a substring of the
+- [x] **T2.9** Property tests: every extracted unit's text is a substring of the
       normalized source HTML text.
 
 **Acceptance:** for 50 sample articles, extraction covers ≥95% of visible
 paragraph text, every heading anchor matches the source `id`, and no unit
-crosses a section boundary.
+crosses a section boundary. Result: **pass** — 50 articles, 529 anchored
+sections, 1,716 units, 99.7% paragraph coverage, zero anchor/offset/substring
+failures. Report: [`docs/extraction-quality.md`](extraction-quality.md).
 
 ---
 

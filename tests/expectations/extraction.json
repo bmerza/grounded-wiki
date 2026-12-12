@@ -1,0 +1,32 @@
+{
+  "Aspirin": {
+    "sections": 11,
+    "unit_types": {
+      "paragraph": 7,
+      "list_item": 2,
+      "caption": 1,
+      "blockquote": 1,
+      "table_row": 1,
+      "formula": 1
+    },
+    "citable": 11,
+    "sentences": 12
+  },
+  "Ibuprofen": {
+    "sections": 1,
+    "unit_types": {
+      "paragraph": 1
+    },
+    "citable": 1,
+    "sentences": 1
+  },
+  "Burn_(disambiguation)": {
+    "sections": 1,
+    "unit_types": {
+      "paragraph": 1,
+      "list_item": 2
+    },
+    "citable": 3,
+    "sentences": 3
+  }
+}

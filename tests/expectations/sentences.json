@@ -1,0 +1,332 @@
+[
+  {
+    "text": "Dr. Smith prescribed 1.5 mg of aspirin.",
+    "sentences": [
+      "Dr. Smith prescribed 1.5 mg of aspirin."
+    ]
+  },
+  {
+    "text": "The U.S. trial ended in 2020. It enrolled 1,234 patients.",
+    "sentences": [
+      "The U.S. trial ended in 2020.",
+      "It enrolled 1,234 patients."
+    ]
+  },
+  {
+    "text": "Use e.g. 300 mg for adults, i.e. one tablet.",
+    "sentences": [
+      "Use e.g. 300 mg for adults, i.e. one tablet."
+    ]
+  },
+  {
+    "text": "See Fig. 2 for the dose-response curve.",
+    "sentences": [
+      "See Fig. 2 for the dose-response curve."
+    ]
+  },
+  {
+    "text": "Results were mixed (p < 0.05. The effect was small.) in both groups.",
+    "sentences": [
+      "Results were mixed (p < 0.05. The effect was small.) in both groups."
+    ]
+  },
+  {
+    "text": "She said, \"Aspirin works. Take it early.\" The trial confirmed this.",
+    "sentences": [
+      "She said, \"Aspirin works. Take it early.\"",
+      "The trial confirmed this."
+    ]
+  },
+  {
+    "text": "The book \"A History of Aspirin. Volume Two\" was published in 1999.",
+    "sentences": [
+      "The book \"A History of Aspirin. Volume Two\" was published in 1999."
+    ]
+  },
+  {
+    "text": "Take 81 mg daily. Do not exceed 4 g per day.",
+    "sentences": [
+      "Take 81 mg daily.",
+      "Do not exceed 4 g per day."
+    ]
+  },
+  {
+    "text": "Patients with St. Louis encephalitis were excluded.",
+    "sentences": [
+      "Patients with St. Louis encephalitis were excluded."
+    ]
+  },
+  {
+    "text": "Approximately 2.5 million people take it. That number is growing.",
+    "sentences": [
+      "Approximately 2.5 million people take it.",
+      "That number is growing."
+    ]
+  },
+  {
+    "text": "Is aspirin safe? Yes, for most adults.",
+    "sentences": [
+      "Is aspirin safe?",
+      "Yes, for most adults."
+    ]
+  },
+  {
+    "text": "Stop immediately! Call a doctor. Bring the bottle.",
+    "sentences": [
+      "Stop immediately!",
+      "Call a doctor.",
+      "Bring the bottle."
+    ]
+  },
+  {
+    "text": "Et al. is used in citations. It is Latin.",
+    "sentences": [
+      "Et al. is used in citations.",
+      "It is Latin."
+    ]
+  },
+  {
+    "text": "An initial dose of 300 mg is followed by 75 mg. The maintenance dose is lower.",
+    "sentences": [
+      "An initial dose of 300 mg is followed by 75 mg.",
+      "The maintenance dose is lower."
+    ]
+  },
+  {
+    "text": "Serum concentration (C max. measured at peak) predicts effect.",
+    "sentences": [
+      "Serum concentration (C max. measured at peak) predicts effect."
+    ]
+  },
+  {
+    "text": "The dose was 0.5 mg/kg. No adverse events occurred.",
+    "sentences": [
+      "The dose was 0.5 mg/kg.",
+      "No adverse events occurred."
+    ]
+  },
+  {
+    "text": "He earned his Ph.D. in 1997. His thesis concerned salicylates.",
+    "sentences": [
+      "He earned his Ph.D. in 1997.",
+      "His thesis concerned salicylates."
+    ]
+  },
+  {
+    "text": "Use the U.S. formulation. The U.K. formulation differs.",
+    "sentences": [
+      "Use the U.S. formulation.",
+      "The U.K. formulation differs."
+    ]
+  },
+  {
+    "text": "Compare with ibuprofen (see Chapter 3. It is also an NSAID.) before switching.",
+    "sentences": [
+      "Compare with ibuprofen (see Chapter 3. It is also an NSAID.) before switching."
+    ]
+  },
+  {
+    "text": "The quotation \"To be, or not to be.\" is from Hamlet.",
+    "sentences": [
+      "The quotation \"To be, or not to be.\" is from Hamlet."
+    ]
+  },
+  {
+    "text": "Rates fell from 12.4% to 8.1% between 2000 and 2010.",
+    "sentences": [
+      "Rates fell from 12.4% to 8.1% between 2000 and 2010."
+    ]
+  },
+  {
+    "text": "Three doses were tested: 75 mg, 150 mg, and 300 mg. All were safe.",
+    "sentences": [
+      "Three doses were tested: 75 mg, 150 mg, and 300 mg.",
+      "All were safe."
+    ]
+  },
+  {
+    "text": "The trial (NCT01234567. It was placebo-controlled) ended early.",
+    "sentences": [
+      "The trial (NCT01234567. It was placebo-controlled) ended early."
+    ]
+  },
+  {
+    "text": "Ask the patient about allergies; then prescribe. Document the response.",
+    "sentences": [
+      "Ask the patient about allergies; then prescribe.",
+      "Document the response."
+    ]
+  },
+  {
+    "text": "Dr. Jones, Ph.D., reviewed the case.",
+    "sentences": [
+      "Dr. Jones, Ph.D., reviewed the case."
+    ]
+  },
+  {
+    "text": "No period follows this sentence",
+    "sentences": [
+      "No period follows this sentence"
+    ]
+  },
+  {
+    "text": "Wait... What happened next? Nobody knew.",
+    "sentences": [
+      "Wait...",
+      "What happened next?",
+      "Nobody knew."
+    ]
+  },
+  {
+    "text": "The dosage is 1,000 mg (not 1.5 g. That is different.) per day.",
+    "sentences": [
+      "The dosage is 1,000 mg (not 1.5 g. That is different.) per day."
+    ]
+  },
+  {
+    "text": "See the package insert (rev. 2021. It lists contraindications.) for details.",
+    "sentences": [
+      "See the package insert (rev. 2021. It lists contraindications.) for details."
+    ]
+  },
+  {
+    "text": "\"Aspirin\" is the generic name. \"Bayer\" is a brand.",
+    "sentences": [
+      "\"Aspirin\" is the generic name.",
+      "\"Bayer\" is a brand."
+    ]
+  },
+  {
+    "text": "Aspirin was first sold by Bayer in 1899. It became widely available after 1915.",
+    "sentences": [
+      "Aspirin was first sold by Bayer in 1899.",
+      "It became widely available after 1915."
+    ]
+  },
+  {
+    "text": "The formula is C9H8O4. Its molar mass is 180.16 g/mol.",
+    "sentences": [
+      "The formula is C9H8O4.",
+      "Its molar mass is 180.16 g/mol."
+    ]
+  },
+  {
+    "text": "Use 2-3 tablets. Do not take more than 4,000 mg daily.",
+    "sentences": [
+      "Use 2-3 tablets.",
+      "Do not take more than 4,000 mg daily."
+    ]
+  },
+  {
+    "text": "Ms. Doe reported nausea. Mr. Roe reported none.",
+    "sentences": [
+      "Ms. Doe reported nausea.",
+      "Mr. Roe reported none."
+    ]
+  },
+  {
+    "text": "The study by Smith et al. (2020. It was randomized) found a benefit.",
+    "sentences": [
+      "The study by Smith et al. (2020. It was randomized) found a benefit."
+    ]
+  },
+  {
+    "text": "Children under 16 should avoid it. Reye syndrome is rare but serious.",
+    "sentences": [
+      "Children under 16 should avoid it.",
+      "Reye syndrome is rare but serious."
+    ]
+  },
+  {
+    "text": "In the U.S., the label warns about bleeding. In Europe, it also warns about asthma.",
+    "sentences": [
+      "In the U.S., the label warns about bleeding.",
+      "In Europe, it also warns about asthma."
+    ]
+  },
+  {
+    "text": "The result (95% CI 0.8-1.2. p = 0.4) was not significant.",
+    "sentences": [
+      "The result (95% CI 0.8-1.2. p = 0.4) was not significant."
+    ]
+  },
+  {
+    "text": "He said the dose was \"about 300 mg. Maybe more.\" Nobody recorded it.",
+    "sentences": [
+      "He said the dose was \"about 300 mg. Maybe more.\"",
+      "Nobody recorded it."
+    ]
+  },
+  {
+    "text": "Approximately 10-15% of patients stop treatment. Most restart later.",
+    "sentences": [
+      "Approximately 10-15% of patients stop treatment.",
+      "Most restart later."
+    ]
+  },
+  {
+    "text": "Take with food. Take with water. Never on an empty stomach.",
+    "sentences": [
+      "Take with food.",
+      "Take with water.",
+      "Never on an empty stomach."
+    ]
+  },
+  {
+    "text": "St. John's wort interacts with aspirin.",
+    "sentences": [
+      "St. John's wort interacts with aspirin."
+    ]
+  },
+  {
+    "text": "The abbreviation i.e. means that is; e.g. means for example.",
+    "sentences": [
+      "The abbreviation i.e. means that is; e.g. means for example."
+    ]
+  },
+  {
+    "text": "The sample (n = 42. Ages 18-65.) was small.",
+    "sentences": [
+      "The sample (n = 42. Ages 18-65.) was small."
+    ]
+  },
+  {
+    "text": "Question: does aspirin prevent stroke? Answer: sometimes.",
+    "sentences": [
+      "Question: does aspirin prevent stroke?",
+      "Answer: sometimes."
+    ]
+  },
+  {
+    "text": "Prof. A. B. Smith Jr. led the review.",
+    "sentences": [
+      "Prof. A. B. Smith Jr. led the review."
+    ]
+  },
+  {
+    "text": "Aspirin (acetylsalicylic acid. Formula C9H8O4.) is an NSAID.",
+    "sentences": [
+      "Aspirin (acetylsalicylic acid. Formula C9H8O4.) is an NSAID."
+    ]
+  },
+  {
+    "text": "The dose is 300 mg. (A loading dose. Not a maintenance dose.)",
+    "sentences": [
+      "The dose is 300 mg.",
+      "(A loading dose. Not a maintenance dose.)"
+    ]
+  },
+  {
+    "text": "They used 0.9% saline. The control group received placebo.",
+    "sentences": [
+      "They used 0.9% saline.",
+      "The control group received placebo."
+    ]
+  },
+  {
+    "text": "Final sentence without punctuation",
+    "sentences": [
+      "Final sentence without punctuation"
+    ]
+  }
+]

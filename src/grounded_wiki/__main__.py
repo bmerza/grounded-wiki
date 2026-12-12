@@ -25,7 +25,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--cache-dir",
         metavar="PATH",
-        help="directory for the unit cache (created later; unused until M2)",
+        help="directory for the SQLite article cache (default: data/cache)",
+    )
+    parser.add_argument(
+        "--rebuild-cache",
+        action="store_true",
+        help="discard cached parses for this archive before serving",
     )
     parser.add_argument("--host", default=None, help=f"bind address (default: {DEFAULT_HOST})")
     parser.add_argument(
@@ -96,15 +101,32 @@ def main(argv: list[str] | None = None) -> int:
         print("check: ok")
         return 0
 
+    import sqlite3
+
     import uvicorn
 
     from grounded_wiki.api import create_app
+    from grounded_wiki.cache import ArticleCache
 
-    app = create_app(service)
+    try:
+        cache = ArticleCache(settings.cache_dir / "articles.sqlite3", info.uuid)
+    except (OSError, sqlite3.Error) as exc:
+        print(f"error: cannot open article cache: {exc}", file=sys.stderr)
+        service.close()
+        return 1
+    if args.rebuild_cache:
+        cache.clear()
+        print("cache: rebuilt")
+    else:
+        stats = cache.stats
+        print(f"cache: {stats['articles']} articles, {stats['units']} units")
+
+    app = create_app(service, cache=cache)
     print(f"serving on http://{settings.host}:{settings.port}")
     try:
         uvicorn.run(app, host=settings.host, port=settings.port, log_level="info")
     finally:
+        cache.close()
         service.close()
     return 0
 

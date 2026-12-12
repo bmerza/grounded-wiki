@@ -8,17 +8,22 @@ future Android WebView will reuse unchanged.
 from __future__ import annotations
 
 import hashlib
+from dataclasses import asdict
 from typing import TYPE_CHECKING
+from urllib.parse import quote
 
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from grounded_wiki import __version__
 from grounded_wiki.errors import GroundedWikiError, RangeNotSatisfiable, UnsupportedMediaType
+from grounded_wiki.extract import parse_article
 from grounded_wiki.zim import EntryData, ZimService
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+    from grounded_wiki.cache import ArticleCache
 
 ASSET_CHUNK_SIZE = 256 * 1024
 IMMUTABLE = "public, max-age=31536000, immutable"
@@ -44,7 +49,12 @@ ASSET_MEDIA_TYPES = frozenset(
 )
 
 
-def create_app(service: ZimService, *, chunk_size: int = ASSET_CHUNK_SIZE) -> FastAPI:
+def create_app(
+    service: ZimService,
+    *,
+    cache: ArticleCache | None = None,
+    chunk_size: int = ASSET_CHUNK_SIZE,
+) -> FastAPI:
     """Build the FastAPI application around an open archive."""
     app = FastAPI(
         title="Grounded Wiki",
@@ -52,6 +62,7 @@ def create_app(service: ZimService, *, chunk_size: int = ASSET_CHUNK_SIZE) -> Fa
         description="Citation-only question answering over an offline Wikipedia ZIM.",
     )
     app.state.zim = service
+    app.state.article_cache = cache
 
     @app.exception_handler(GroundedWikiError)
     async def handle_domain_error(_: Request, exc: GroundedWikiError) -> JSONResponse:
@@ -90,6 +101,7 @@ def create_app(service: ZimService, *, chunk_size: int = ASSET_CHUNK_SIZE) -> Fa
                 "title": info.has_title_index,
             },
             "cache": service.cache_stats,
+            "article_cache": cache.stats if cache is not None else None,
         }
 
     @app.get("/api/search")
@@ -105,6 +117,26 @@ def create_app(service: ZimService, *, chunk_size: int = ASSET_CHUNK_SIZE) -> Fa
                 {"path": hit.path, "title": hit.title, "snippet": hit.snippet} for hit in page.hits
             ],
         }
+
+    @app.get("/api/article/{path:path}")
+    async def article(path: str) -> dict[str, object]:
+        data = service.read(path)
+        if "html" not in data.mimetype:
+            raise UnsupportedMediaType(
+                f"entry {data.path!r} is {data.mimetype}, not an article",
+            )
+        parsed = cache.get(data.path) if cache is not None else None
+        if parsed is None:
+            parsed = parse_article(bytes(data.content), path=data.path)
+            if cache is not None:
+                cache.put(parsed)
+        payload = asdict(parsed)
+        payload["snapshot"] = {
+            "uuid": service.info.uuid,
+            "date": service.info.snapshot_date,
+        }
+        payload["url"] = "/api/article/" + quote(data.path, safe="/")
+        return payload
 
     @app.get("/api/asset/{path:path}")
     async def asset(request: Request, path: str) -> Response:
