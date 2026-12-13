@@ -178,19 +178,19 @@ failures. Report: [`docs/extraction-quality.md`](extraction-quality.md).
 
 ### M3 — Retrieval and ranking (5 d)
 
-- [ ] **T3.1** Query normalization: lowercase, strip punctuation, expand a small
+- [x] **T3.1** Query normalization: lowercase, strip punctuation, expand a small
       acronym dictionary (e.g. `MI` → `myocardial infarction`), optional
       spelling tolerance.
-- [ ] **T3.2** Call `libzim` search, take top N articles, fetch and extract
+- [x] **T3.2** Call `libzim` search, take top N articles, fetch and extract
       units.
-- [ ] **T3.3** Unit scoring: BM25 signal from the search result, query-term
+- [x] **T3.3** Unit scoring: BM25 signal from the search result, query-term
       coverage, proximity, section-heading match, lead-paragraph boost.
-- [ ] **T3.4** Deduplicate near-identical units across articles (normalized text
+- [x] **T3.4** Deduplicate near-identical units across articles (normalized text
       hash + shingle similarity).
-- [ ] **T3.5** Diversity rule: at most two units per article unless the question
+- [x] **T3.5** Diversity rule: at most two units per article unless the question
       names a single concept.
-- [ ] **T3.6** Refusal threshold in config; return nearby articles when below.
-- [ ] **T3.7** Benchmark harness: 50 questions, report p50/p95 latency and
+- [x] **T3.6** Refusal threshold in config; return nearby articles when below.
+- [x] **T3.7** Benchmark harness: 50 questions, report p50/p95 latency and
       top-1/top-3 article hit rate.
 
 **Acceptance:** p95 retrieval < 800 ms on the small ZIM; hit rate on the

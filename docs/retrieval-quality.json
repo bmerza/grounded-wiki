@@ -1,0 +1,784 @@
+{
+  "archive": "data/zim/wikipedia_en_medicine_maxi_2026-10.zim",
+  "uuid": "f0902c7c-81ad-0490-6f91-fecc14810992",
+  "snapshot": "2026-10-10",
+  "questions": 50,
+  "refusals": 10,
+  "hit1": 0.9,
+  "hit3": 1.0,
+  "refusal_accuracy": 1.0,
+  "p50_ms": 303.2,
+  "p95_ms": 535.5,
+  "max_ms": 715.4,
+  "rows": [
+    {
+      "question": "What is aspirin used to treat?",
+      "target": "Aspirin",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 267.1,
+      "articles": [
+        "Aspirin",
+        "Hydrocodone/aspirin"
+      ]
+    },
+    {
+      "question": "What are the side effects of ibuprofen?",
+      "target": "Ibuprofen",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.728,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 259.0,
+      "articles": [
+        "Ibuprofen",
+        "Hydrocodone/ibuprofen"
+      ]
+    },
+    {
+      "question": "What is paracetamol used for?",
+      "target": "Paracetamol",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 126.7,
+      "articles": [
+        "Paracetamol"
+      ]
+    },
+    {
+      "question": "What are the symptoms of a heart attack?",
+      "target": "Myocardial_infarction",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 475.4,
+      "articles": [
+        "Myocardial_infarction"
+      ]
+    },
+    {
+      "question": "What causes high blood pressure?",
+      "target": "Hypertension",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.81,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 411.0,
+      "articles": [
+        "Hypertension",
+        "Secondary_hypertension"
+      ]
+    },
+    {
+      "question": "How is type 2 diabetes treated?",
+      "target": "Type_2_diabetes",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.73,
+      "hit1": false,
+      "hit3": true,
+      "latency_ms": 715.4,
+      "articles": [
+        "Diabetes",
+        "Type_2_diabetes"
+      ]
+    },
+    {
+      "question": "What are the symptoms of asthma?",
+      "target": "Asthma",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.74,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 331.2,
+      "articles": [
+        "Asthma",
+        "Occupational_asthma"
+      ]
+    },
+    {
+      "question": "How is pneumonia diagnosed?",
+      "target": "Pneumonia",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.665714,
+      "hit1": false,
+      "hit3": true,
+      "latency_ms": 257.2,
+      "articles": [
+        "Eosinophilic_pneumonia",
+        "Pneumonia",
+        "Hospital-acquired_pneumonia"
+      ]
+    },
+    {
+      "question": "How is tuberculosis spread?",
+      "target": "Tuberculosis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.81,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 234.1,
+      "articles": [
+        "Tuberculosis",
+        "Mycobacterium_tuberculosis"
+      ]
+    },
+    {
+      "question": "How is malaria transmitted?",
+      "target": "Malaria",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 245.2,
+      "articles": [
+        "Malaria",
+        "Target_Malaria"
+      ]
+    },
+    {
+      "question": "What is HIV?",
+      "target": "HIV",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.88,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 525.6,
+      "articles": [
+        "HIV"
+      ]
+    },
+    {
+      "question": "What are the signs of a stroke?",
+      "target": "Stroke",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 293.7,
+      "articles": [
+        "Stroke",
+        "Perinatal_stroke"
+      ]
+    },
+    {
+      "question": "What is Alzheimer's disease?",
+      "target": "Alzheimer's_disease",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.88,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 331.2,
+      "articles": [
+        "Alzheimer's_disease",
+        "Early-onset_Alzheimer's_disease"
+      ]
+    },
+    {
+      "question": "What causes Parkinson's disease?",
+      "target": "Parkinson's_disease",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 437.2,
+      "articles": [
+        "Parkinson's_disease",
+        "Causes_of_Parkinson's_disease"
+      ]
+    },
+    {
+      "question": "How is epilepsy treated?",
+      "target": "Epilepsy",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 421.2,
+      "articles": [
+        "Epilepsy",
+        "Epilepsy_Action"
+      ]
+    },
+    {
+      "question": "What triggers a migraine?",
+      "target": "Migraine",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.793333,
+      "hit1": false,
+      "hit3": true,
+      "latency_ms": 154.0,
+      "articles": [
+        "Migraine_surgery",
+        "Migraine_trigger",
+        "Migraine"
+      ]
+    },
+    {
+      "question": "What are the symptoms of depression?",
+      "target": "Depression_(mood)",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.673333,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 511.2,
+      "articles": [
+        "Depression_(mood)",
+        "Catatonic_depression"
+      ]
+    },
+    {
+      "question": "What is an anxiety disorder?",
+      "target": "Anxiety_disorder",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 282.1,
+      "articles": [
+        "Anxiety_disorder",
+        "Anxiety"
+      ]
+    },
+    {
+      "question": "What are the symptoms of schizophrenia?",
+      "target": "Schizophrenia",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.728,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 535.5,
+      "articles": [
+        "Schizophrenia",
+        "Basic_symptoms_of_schizophrenia"
+      ]
+    },
+    {
+      "question": "How is bipolar disorder treated?",
+      "target": "Bipolar_disorder",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.73,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 464.4,
+      "articles": [
+        "Bipolar_disorder",
+        "Treatment_of_bipolar_disorder"
+      ]
+    },
+    {
+      "question": "What is cancer?",
+      "target": "Cancer",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.88,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 314.0,
+      "articles": [
+        "Cancer"
+      ]
+    },
+    {
+      "question": "How is breast cancer treated?",
+      "target": "Breast_cancer",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 616.4,
+      "articles": [
+        "Breast_cancer",
+        "Breast_cancer_awareness"
+      ]
+    },
+    {
+      "question": "What causes lung cancer?",
+      "target": "Lung_cancer",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.83,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 503.9,
+      "articles": [
+        "Lung_cancer",
+        "Non-small-cell_lung_cancer"
+      ]
+    },
+    {
+      "question": "What are the symptoms of leukemia?",
+      "target": "Leukemia",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.733333,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 458.3,
+      "articles": [
+        "Leukemia",
+        "Childhood_leukemia"
+      ]
+    },
+    {
+      "question": "What is anemia?",
+      "target": "Anemia",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 180.0,
+      "articles": [
+        "Anemia"
+      ]
+    },
+    {
+      "question": "How is sickle cell disease inherited?",
+      "target": "Sickle_cell_disease",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 225.2,
+      "articles": [
+        "Sickle_cell_disease",
+        "Sickle_cell_nephropathy"
+      ]
+    },
+    {
+      "question": "How is haemophilia inherited?",
+      "target": "Haemophilia",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 118.3,
+      "articles": [
+        "Haemophilia",
+        "Haemophilia_B"
+      ]
+    },
+    {
+      "question": "What causes sepsis?",
+      "target": "Sepsis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.81,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 415.1,
+      "articles": [
+        "Sepsis",
+        "Neonatal_sepsis"
+      ]
+    },
+    {
+      "question": "What are the symptoms of meningitis?",
+      "target": "Meningitis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.733333,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 251.7,
+      "articles": [
+        "Meningitis",
+        "Mollaret's_meningitis"
+      ]
+    },
+    {
+      "question": "How is hepatitis B transmitted?",
+      "target": "Hepatitis_B",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 284.4,
+      "articles": [
+        "Hepatitis_B",
+        "Hepatitis"
+      ]
+    },
+    {
+      "question": "What causes cirrhosis?",
+      "target": "Cirrhosis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 387.5,
+      "articles": [
+        "Cirrhosis",
+        "Familial_cirrhosis"
+      ]
+    },
+    {
+      "question": "What are the symptoms of appendicitis?",
+      "target": "Appendicitis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.74,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 202.3,
+      "articles": [
+        "Appendicitis",
+        "Rovsing's_sign"
+      ]
+    },
+    {
+      "question": "What is COPD?",
+      "target": "Chronic_obstructive_pulmonary_disease",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.88,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 212.6,
+      "articles": [
+        "Chronic_obstructive_pulmonary_disease"
+      ]
+    },
+    {
+      "question": "What causes a pulmonary embolism?",
+      "target": "Pulmonary_embolism",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.68,
+      "hit1": false,
+      "hit3": true,
+      "latency_ms": 322.9,
+      "articles": [
+        "Paradoxical_embolism",
+        "Pulmonary_embolism"
+      ]
+    },
+    {
+      "question": "What are the symptoms of deep vein thrombosis?",
+      "target": "Deep_vein_thrombosis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 288.7,
+      "articles": [
+        "Deep_vein_thrombosis",
+        "Homans_sign",
+        "Thrombosis"
+      ]
+    },
+    {
+      "question": "How is atrial fibrillation treated?",
+      "target": "Atrial_fibrillation",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.73,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 312.7,
+      "articles": [
+        "Atrial_fibrillation",
+        "Atrial_flutter"
+      ]
+    },
+    {
+      "question": "What causes heart failure?",
+      "target": "Heart_failure",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.88,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 416.3,
+      "articles": [
+        "Heart_failure",
+        "Heart"
+      ]
+    },
+    {
+      "question": "What is angina?",
+      "target": "Angina",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 103.6,
+      "articles": [
+        "Angina"
+      ]
+    },
+    {
+      "question": "What causes obesity?",
+      "target": "Obesity",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 534.8,
+      "articles": [
+        "Obesity",
+        "Obesity_medicine"
+      ]
+    },
+    {
+      "question": "What are the symptoms of malnutrition?",
+      "target": "Malnutrition",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.623333,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 465.5,
+      "articles": [
+        "Malnutrition",
+        "Anorexia_(symptom)"
+      ]
+    },
+    {
+      "question": "What causes vitamin D deficiency?",
+      "target": "Vitamin_D_deficiency",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.7,
+      "hit1": false,
+      "hit3": true,
+      "latency_ms": 495.0,
+      "articles": [
+        "Vitamin_D",
+        "Vitamin_deficiency",
+        "Vitamin_D_deficiency"
+      ]
+    },
+    {
+      "question": "How is hypothyroidism treated?",
+      "target": "Hypothyroidism",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.81,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 280.2,
+      "articles": [
+        "Hypothyroidism",
+        "Congenital_hypothyroidism"
+      ]
+    },
+    {
+      "question": "What is osteoporosis?",
+      "target": "Osteoporosis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 142.6,
+      "articles": [
+        "Osteoporosis"
+      ]
+    },
+    {
+      "question": "What are the symptoms of rheumatoid arthritis?",
+      "target": "Rheumatoid_arthritis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 276.6,
+      "articles": [
+        "Rheumatoid_arthritis",
+        "Arthritis"
+      ]
+    },
+    {
+      "question": "What causes gout?",
+      "target": "Gout",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.71,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 245.2,
+      "articles": [
+        "Gout",
+        "Visceral_gout"
+      ]
+    },
+    {
+      "question": "What is lupus?",
+      "target": "Lupus",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.93,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 189.8,
+      "articles": [
+        "Lupus"
+      ]
+    },
+    {
+      "question": "What are the symptoms of multiple sclerosis?",
+      "target": "Multiple_sclerosis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 425.6,
+      "articles": [
+        "Multiple_sclerosis",
+        "Tumefactive_multiple_sclerosis"
+      ]
+    },
+    {
+      "question": "How is psoriasis treated?",
+      "target": "Psoriasis",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.76,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 195.5,
+      "articles": [
+        "Psoriasis",
+        "Guttate_psoriasis"
+      ]
+    },
+    {
+      "question": "What causes acne?",
+      "target": "Acne",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.83,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 314.8,
+      "articles": [
+        "Acne",
+        "Acne_mechanica",
+        "Acne_medicamentosa"
+      ]
+    },
+    {
+      "question": "How is influenza spread?",
+      "target": "Influenza",
+      "accepted": true,
+      "reason": "accepted",
+      "confidence": 0.77,
+      "hit1": true,
+      "hit3": true,
+      "latency_ms": 227.1,
+      "articles": [
+        "Influenza"
+      ]
+    }
+  ],
+  "refusal_rows": [
+    {
+      "question": "What is the capital of France?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "Who won the 1998 FIFA World Cup?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "When did the Roman Empire fall?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "What is the population of Tokyo?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "How does a combustion engine work?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "What is the plot of Hamlet?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "Who wrote Pride and Prejudice?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "What is the tallest mountain in Africa?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    },
+    {
+      "question": "How do you play the guitar?",
+      "refused": true,
+      "reason": "off_topic",
+      "confidence": 0.0,
+      "top_articles": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

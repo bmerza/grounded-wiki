@@ -78,7 +78,7 @@ def test_second_request_uses_cache(
     def explode(*args: object, **kwargs: object) -> None:
         raise AssertionError("article was re-parsed despite a warm cache")
 
-    monkeypatch.setattr("grounded_wiki.api.parse_article", explode)
+    monkeypatch.setattr("grounded_wiki.reader.parse_article", explode)
     second = client.get("/api/article/Aspirin").json()
     assert second == first
 

@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from grounded_wiki import __version__
 from grounded_wiki.errors import GroundedWikiError, RangeNotSatisfiable, UnsupportedMediaType
-from grounded_wiki.extract import parse_article
+from grounded_wiki.reader import read_article
 from grounded_wiki.zim import EntryData, ZimService
 
 if TYPE_CHECKING:
@@ -120,22 +120,13 @@ def create_app(
 
     @app.get("/api/article/{path:path}")
     async def article(path: str) -> dict[str, object]:
-        data = service.read(path)
-        if "html" not in data.mimetype:
-            raise UnsupportedMediaType(
-                f"entry {data.path!r} is {data.mimetype}, not an article",
-            )
-        parsed = cache.get(data.path) if cache is not None else None
-        if parsed is None:
-            parsed = parse_article(bytes(data.content), path=data.path)
-            if cache is not None:
-                cache.put(parsed)
+        parsed = read_article(service, cache, path)
         payload = asdict(parsed)
         payload["snapshot"] = {
             "uuid": service.info.uuid,
             "date": service.info.snapshot_date,
         }
-        payload["url"] = "/api/article/" + quote(data.path, safe="/")
+        payload["url"] = "/api/article/" + quote(parsed.path, safe="/")
         return payload
 
     @app.get("/api/asset/{path:path}")
