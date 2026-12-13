@@ -18,11 +18,12 @@ never an unsupported answer.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 from urllib.parse import quote
 
-from grounded_wiki.errors import GroundedWikiError
+from grounded_wiki.errors import GroundedWikiError, QueryTimeout
 from grounded_wiki.extract import Article, Section, Sentence, Unit
 from grounded_wiki.reader import read_article
 from grounded_wiki.zim import SearchHit
@@ -472,6 +473,11 @@ class Citation:
         base = "/api/article/" + quote(self.path, safe="/")
         return f"{base}#{self.anchor}" if self.anchor else base
 
+    @property
+    def source_url(self) -> str:
+        base = "https://en.wikipedia.org/wiki/" + quote(self.path, safe="/")
+        return f"{base}#{self.anchor}" if self.anchor else base
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -524,6 +530,10 @@ class RetrievalConfig:
     # Near-duplicate guard, 3-token shingle Jaccard. Exact duplicates are
     # always removed; this catches paraphrases with a shared opening clause.
     dedup_similarity: float = 0.80
+    # Cooperative deadline for one question. Parsing is local and fast; this
+    # exists so a poisoned archive or pathological article cannot hold a request
+    # open forever.
+    timeout_seconds: float = 10.0
 
 
 class Retriever:
@@ -540,16 +550,19 @@ class Retriever:
         self.config = config or RetrievalConfig()
 
     def retrieve(self, question: str, limit: int = 5) -> RetrievalResult:
+        started = time.monotonic()
         query = analyze_query(question)
         if query.empty:
             return RetrievalResult(question, False, 0.0, "empty_query", ())
         hits = self._search(query)
         if not hits:
             return RetrievalResult(question, False, 0.0, "no_results", ())
+        self._check_deadline(started)
 
         scored: list[Candidate] = []
         off_topic = False
         for rank, hit in hits:
+            self._check_deadline(started)
             article = self._article(hit.path)
             if article is None or article.is_disambiguation:
                 continue
@@ -571,6 +584,7 @@ class Retriever:
                 off_topic = True
                 continue
             for unit in article.citable_units():
+                self._check_deadline(started)
                 section = article.section(unit)
                 body = _tokenize(unit.text)
                 heading = _tokenize(" ".join((*section.path, section.heading)))
@@ -691,6 +705,13 @@ class Retriever:
             if len(hits) >= 3:
                 break
         return tuple(hits)
+
+    def _check_deadline(self, started: float) -> None:
+        if time.monotonic() - started > self.config.timeout_seconds:
+            raise QueryTimeout(
+                "retrieval exceeded its time budget",
+                detail=f"{self.config.timeout_seconds:.1f}s",
+            )
 
     def _article(self, path: str) -> Article | None:
         try:

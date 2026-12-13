@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from grounded_wiki.errors import QueryTimeout
 from grounded_wiki.extract import Section, Unit
 from grounded_wiki.retrieve import (
     Candidate,
@@ -117,6 +118,12 @@ def test_config_floors_can_force_refusal(service) -> None:  # type: ignore[no-un
     assert not result.accepted
     assert result.reason == "low_coverage"
     assert result.nearby
+
+
+def test_timeout_raises_query_timeout(service) -> None:  # type: ignore[no-untyped-def]
+    strict = Retriever(service, config=RetrievalConfig(timeout_seconds=-1))
+    with pytest.raises(QueryTimeout):
+        strict.retrieve("What is aspirin used for?")
 
 
 def _candidate(text: str, path: str = "A", index: int = 0, score: float = 1.0) -> Candidate:

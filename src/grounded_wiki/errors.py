@@ -62,3 +62,24 @@ class RangeNotSatisfiable(GroundedWikiError):
 
     status_code = 416
     code = "range_not_satisfiable"
+
+
+class InvariantViolation(GroundedWikiError):
+    """A unit failed the verbatim check; it must never reach the client."""
+
+    status_code = 500
+    code = "invariant_violation"
+
+
+class EntryUnreadable(GroundedWikiError):
+    """The archive entry exists but cannot be parsed into an article."""
+
+    status_code = 500
+    code = "entry_unreadable"
+
+
+class QueryTimeout(GroundedWikiError):
+    """Retrieval exceeded its cooperative deadline."""
+
+    status_code = 504
+    code = "query_timeout"

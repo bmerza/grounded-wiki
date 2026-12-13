@@ -16,6 +16,7 @@ from fastapi import FastAPI, Query, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from grounded_wiki import __version__
+from grounded_wiki.answer import Answerer, AskRequest, AskResponse
 from grounded_wiki.errors import GroundedWikiError, RangeNotSatisfiable, UnsupportedMediaType
 from grounded_wiki.reader import read_article
 from grounded_wiki.zim import EntryData, ZimService
@@ -54,6 +55,7 @@ def create_app(
     *,
     cache: ArticleCache | None = None,
     chunk_size: int = ASSET_CHUNK_SIZE,
+    answerer: Answerer | None = None,
 ) -> FastAPI:
     """Build the FastAPI application around an open archive."""
     app = FastAPI(
@@ -63,6 +65,8 @@ def create_app(
     )
     app.state.zim = service
     app.state.article_cache = cache
+    if answerer is None:
+        answerer = Answerer(service, cache)
 
     @app.exception_handler(GroundedWikiError)
     async def handle_domain_error(_: Request, exc: GroundedWikiError) -> JSONResponse:
@@ -117,6 +121,10 @@ def create_app(
                 {"path": hit.path, "title": hit.title, "snippet": hit.snippet} for hit in page.hits
             ],
         }
+
+    @app.post("/api/ask", response_model=AskResponse)
+    async def ask(request: AskRequest) -> AskResponse:
+        return answerer.ask(request)
 
     @app.get("/api/article/{path:path}")
     async def article(path: str) -> dict[str, object]:

@@ -200,15 +200,15 @@ development question set ≥ 80% before tuning.
 
 ### M4 — Answer API (3 d)
 
-- [ ] **T4.1** Define the JSON contract (see Section 5) with Pydantic models and
+- [x] **T4.1** Define the JSON contract (see Section 5) with Pydantic models and
       publish OpenAPI.
-- [ ] **T4.2** `POST /api/ask`: assemble 1–3 cited units, attach images and
+- [x] **T4.2** `POST /api/ask`: assemble 1–3 cited units, attach images and
       captions, include snapshot date and per-source license metadata.
-- [ ] **T4.3** Enforce the golden rule server-side: reject any unit whose text
+- [x] **T4.3** Enforce the golden rule server-side: reject any unit whose text
       is not a normalized substring of its source.
-- [ ] **T4.4** Refusal response with nearby article suggestions.
-- [ ] **T4.5** Error model: no archive, corrupt entry, unreadable image, timeout.
-- [ ] **T4.6** Tests: contract snapshot, refusal path, invariant violation
+- [x] **T4.4** Refusal response with nearby article suggestions.
+- [x] **T4.5** Error model: no archive, corrupt entry, unreadable image, timeout.
+- [x] **T4.6** Tests: contract snapshot, refusal path, invariant violation
       returns 500 and logs the offending unit.
 
 **Acceptance:** every response validates against the contract and passes the
@@ -341,12 +341,15 @@ Response:
 ```json
 {
   "query": "What dose of aspirin is taken during a heart attack?",
+  "language": "en",
   "snapshot": {
-    "archive": "wikipedia_en_all_maxi",
-    "date": "2026-11",
-    "title": "Wikipedia (English)"
+    "archive": "wikipedia_en_medicine_maxi",
+    "title": "Wikipedia (English)",
+    "date": "2026-10-10",
+    "uuid": "f0902c7c-81ad-0490-6f91-fecc14810992"
   },
   "refused": false,
+  "reason": null,
   "units": [
     {
       "unit_type": "paragraph",
@@ -354,18 +357,27 @@ Response:
       "citation": {
         "article": "Aspirin",
         "section": "Heart attack and stroke",
+        "section_path": "Medical use > Heart attack and stroke",
         "path": "Aspirin",
         "anchor": "Heart_attack_and_stroke",
-        "url": "/article/Aspirin#Heart_attack_and_stroke",
-        "source_url": "https://en.wikipedia.org/wiki/Aspirin#Heart_attack_and_stroke"
+        "url": "/api/article/Aspirin#Heart_attack_and_stroke",
+        "source_url": "https://en.wikipedia.org/wiki/Aspirin#Heart_attack_and_stroke",
+        "snapshot_uuid": "…",
+        "snapshot_date": "2026-10-10"
       },
-      "image": {
-        "path": "_assets_/…",
-        "url": "/api/asset/_assets_/…",
-        "caption": "…verbatim…",
-        "license": "CC BY-SA 4.0",
-        "attribution": "…"
-      }
+      "images": [
+        {
+          "path": "_assets_/…",
+          "url": "/api/asset/_assets_/…",
+          "kind": "image",
+          "caption": "…verbatim, empty if the source has none…",
+          "alt": "…verbatim…",
+          "license": "unknown",
+          "attribution": ""
+        }
+      ],
+      "formulas": [],
+      "table": null
     }
   ],
   "nearby": []
@@ -377,25 +389,29 @@ Refusal:
 ```json
 {
   "query": "…",
+  "snapshot": { "…": "…" },
   "refused": true,
-  "reason": "no_relevant_unit",
+  "reason": "off_topic",
   "units": [],
   "nearby": [
-    { "title": "…", "url": "/article/…" }
+    { "title": "…", "path": "…", "url": "/api/article/…", "snippet": "…" }
   ]
 }
 ```
 
-Implemented in M1: `GET /api/health`, `GET /api/search?q=…&limit=…`,
-`GET /api/asset/{path}` (MIME whitelist, `ETag`, `Range`). `POST /api/ask` is the
-M3 deliverable; this contract is frozen before M7 starts.
+Implemented before M4: `GET /api/health`, `GET /api/search?q=…&limit=…`,
+`GET /api/asset/{path}` (MIME whitelist, `ETag`, `Range`). `POST /api/ask` is
+the M4 deliverable; this contract is frozen before M7 starts.
 
 Rules:
 
 - `units[].text` must be a normalized substring of the source at
   `citation.path` + `anchor`. Enforced in code, not by convention.
-- Every unit has a citation; every image has caption and license.
+- Every unit has a citation; every image has a license field and either a
+  caption or alt text taken verbatim from the source.
 - No field is ever filled from model output.
+- Table rows keep `cells` and `headers`; the `text` field remains the verbatim
+  row text and is the field checked by the invariant.
 
 ---
 

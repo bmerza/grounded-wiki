@@ -1,0 +1,41 @@
+{
+  "query": "What is aspirin used for?",
+  "language": "en",
+  "snapshot": {
+    "archive": "maxi",
+    "title": "Grounded Wiki Fixture",
+    "date": "2026-01-01",
+    "uuid": "<uuid>"
+  },
+  "refused": false,
+  "reason": null,
+  "unit_count": 3,
+  "first_unit": {
+    "unit_type": "paragraph",
+    "text": "Aspirin is a medication used to reduce pain, fever, or inflammation.",
+    "citation": {
+      "article": "Aspirin",
+      "section": "Aspirin",
+      "section_path": "",
+      "path": "Aspirin",
+      "anchor": null,
+      "url": "/api/article/Aspirin",
+      "source_url": "https://en.wikipedia.org/wiki/Aspirin",
+      "snapshot_uuid": "<uuid>",
+      "snapshot_date": "2026-01-01"
+    },
+    "images": [
+      {
+        "path": "_assets_/abc/Lead.png",
+        "url": "/api/asset/_assets_/abc/Lead.png",
+        "kind": "image",
+        "caption": "",
+        "alt": "Aspirin molecule",
+        "license": "unknown",
+        "attribution": ""
+      }
+    ],
+    "formulas": [],
+    "table": null
+  }
+}
