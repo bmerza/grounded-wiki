@@ -181,7 +181,7 @@ class Answerer:
                 snapshot_uuid=citation.snapshot_uuid,
                 snapshot_date=citation.snapshot_date,
             ),
-            images=[_image(media) for media in unit.media if _displayable(media)],
+            images=[_image(media) for media in unit.media],
             formulas=[_formula(formula) for formula in unit.formulas],
             table=table,
         )
@@ -238,11 +238,6 @@ class Answerer:
             snapshot_date=self._service.info.snapshot_date,
         )
         return _Verified(article=article, unit=unit, citation=citation)
-
-
-def _displayable(media: Media) -> bool:
-    # An image without caption or alt text carries no source words to show.
-    return bool(media.caption or media.alt)
 
 
 def _image(media: Media) -> AnswerImage:

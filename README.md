@@ -6,8 +6,9 @@ that are **verbatim source spans** and links back to the exact article section.
 No LLM, no generation, no paraphrase: if a sentence cannot be matched to a cited
 source, it is not shown.
 
-**Status:** M1 — ZIM access layer. Health, search, and asset endpoints work;
-article rendering and answers arrive in M2–M3.
+**Status:** M5 — web chat UI. `POST /api/ask` returns 1–3 verbatim units with
+citations; the React UI renders quotes, media, tables, formulas, and refusals.
+The article reader (M6) is next.
 
 ## Documents
 
@@ -30,7 +31,8 @@ article rendering and answers arrive in M2–M3.
 
 ```bash
 uv sync
-uv run pytest
+npm --prefix web install
+npm --prefix web run build
 ```
 
 ## Run
@@ -39,14 +41,20 @@ uv run pytest
 uv run grounded-wiki --zim data/zim/wikipedia_en_medicine_maxi_2026-10.zim
 ```
 
-Opens on `http://127.0.0.1:8080`. `--check` prints archive metadata and exits.
-The archive can also come from `GROUNDED_WIKI_ZIM`; config precedence is flag,
-environment, default.
+Opens on `http://127.0.0.1:8080` with the chat UI when `web/dist` exists
+(`--web-dist` overrides the path). Without a build, the server runs API-only at
+`/api/*`. `--check` prints archive metadata and exits. The archive can also come
+from `GROUNDED_WIKI_ZIM`; config precedence is flag, environment, default.
+
+Frontend development: `npm --prefix web run dev` serves Vite on port 5173 and
+proxies `/api` to the Python server on port 8080.
 
 | Endpoint | Purpose |
 | --- | --- |
+| `POST /api/ask` | Citation-only answer: 1–3 verbatim units, or an explicit refusal |
 | `GET /api/health` | Archive metadata, index availability, cache stats |
 | `GET /api/search?q=…&limit=10` | Full-text search with plain-text snippets |
+| `GET /api/article/{path}` | Parsed article JSON (units, sections, media) |
 | `GET /api/asset/{path}` | Images, CSS, fonts from the archive, with `ETag` and `Range` |
 
 Both listen on loopback by default. `--host 0.0.0.0` exposes the service on the
@@ -57,7 +65,7 @@ network and is the operator's decision, not a default.
 ```
 src/grounded_wiki/   Python package
 tests/               unit and contract tests
-web/                 frontend (React + Vite), later phase
+web/                 React + Vite chat UI, built into web/dist
 scripts/             helper scripts (ZIM fetch, fixtures)
 data/zim/            ZIM archives (git-ignored)
 data/cache/          SQLite unit cache (git-ignored)

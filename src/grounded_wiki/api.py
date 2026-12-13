@@ -9,15 +9,22 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import asdict
+from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import quote
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 from grounded_wiki import __version__
 from grounded_wiki.answer import Answerer, AskRequest, AskResponse
-from grounded_wiki.errors import GroundedWikiError, RangeNotSatisfiable, UnsupportedMediaType
+from grounded_wiki.errors import (
+    EntryNotFound,
+    GroundedWikiError,
+    RangeNotSatisfiable,
+    UnsupportedMediaType,
+)
 from grounded_wiki.reader import read_article
 from grounded_wiki.zim import EntryData, ZimService
 
@@ -56,6 +63,7 @@ def create_app(
     cache: ArticleCache | None = None,
     chunk_size: int = ASSET_CHUNK_SIZE,
     answerer: Answerer | None = None,
+    web_dist: Path | None = None,
 ) -> FastAPI:
     """Build the FastAPI application around an open archive."""
     app = FastAPI(
@@ -77,9 +85,15 @@ def create_app(
             error["detail"] = exc.detail
         return JSONResponse(body, status_code=exc.status_code)
 
-    @app.get("/")
-    async def root() -> dict[str, str]:
-        return {"service": "grounded-wiki", "version": __version__, "health": "/api/health"}
+    if web_dist is None:
+
+        @app.get("/")
+        async def root() -> dict[str, str]:
+            return {
+                "service": "grounded-wiki",
+                "version": __version__,
+                "health": "/api/health",
+            }
 
     @app.get("/api/health")
     async def health() -> dict[str, object]:
@@ -185,6 +199,24 @@ def create_app(
             media_type=data.mimetype,
             headers=headers,
         )
+
+    if web_dist is not None and (web_dist / "index.html").is_file():
+        assets = web_dist / "assets"
+        if assets.is_dir():
+            app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+        @app.get("/", include_in_schema=False)
+        async def ui_index() -> FileResponse:
+            return FileResponse(web_dist / "index.html")
+
+        @app.get("/{path:path}", include_in_schema=False)
+        async def ui_fallback(path: str) -> FileResponse:
+            if path.startswith("api/"):
+                raise EntryNotFound(f"unknown API path {path!r}")
+            candidate = (web_dist / path).resolve()
+            if candidate.is_file() and web_dist.resolve() in candidate.parents:
+                return FileResponse(candidate)
+            return FileResponse(web_dist / "index.html")
 
     return app
 

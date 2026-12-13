@@ -218,20 +218,20 @@ substring invariant; refusal is explicit, never an empty 200.
 
 ### M5 — Web UI: chat (8 d)
 
-- [ ] **T5.1** Vite + React + Tailwind scaffold; build served by FastAPI at `/`.
-- [ ] **T5.2** Chat shell: input, submit, streaming-style loading state, history
+- [x] **T5.1** Vite + React + Tailwind scaffold; build served by FastAPI at `/`.
+- [x] **T5.2** Chat shell: input, submit, streaming-style loading state, history
       in `localStorage`, clear conversation.
-- [ ] **T5.3** Answer card: verbatim spans inside quotes, superscript citations,
+- [x] **T5.3** Answer card: verbatim spans inside quotes, superscript citations,
       source chips with article and section.
-- [ ] **T5.4** Inline media: figure with caption and license line, tap to open
+- [x] **T5.4** Inline media: figure with caption and license line, tap to open
       full size.
-- [ ] **T5.5** Table rendering: header plus matching rows, no reformatting.
-- [ ] **T5.6** Formula rendering: MathML or source SVG; label reconstructions.
-- [ ] **T5.7** Refusal card: "I couldn't find a passage", list of nearby
+- [x] **T5.5** Table rendering: header plus matching rows, no reformatting.
+- [x] **T5.6** Formula rendering: MathML or source SVG; label reconstructions.
+- [x] **T5.7** Refusal card: "I couldn't find a passage", list of nearby
       articles with links.
-- [ ] **T5.8** Snapshot banner: archive title, date, language, article count.
-- [ ] **T5.9** Empty/error states, keyboard shortcuts, mobile-responsive layout.
-- [ ] **T5.10** Accessibility pass: focus order, ARIA labels, contrast, no
+- [x] **T5.8** Snapshot banner: archive title, date, language, article count.
+- [x] **T5.9** Empty/error states, keyboard shortcuts, mobile-responsive layout.
+- [x] **T5.10** Accessibility pass: focus order, ARIA labels, contrast, no
       layout shift when images load.
 
 **Acceptance:** the Section 3.1 example renders exactly as specified in

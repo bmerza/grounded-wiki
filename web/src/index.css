@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* MathML from the archive: keep it inline and readable without affecting the
+   surrounding quote. The markup is checked before insertion in App.tsx. */
+.mathml math {
+  font-size: 1.05rem;
+}
+
+.mathml mtext,
+.mathml mi,
+.mathml mn {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
+::selection {
+  background: rgb(167 243 208);
+  color: rgb(6 78 59);
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from grounded_wiki import __version__
 from grounded_wiki.config import DEFAULT_HOST, DEFAULT_PORT, Settings
@@ -53,7 +54,23 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="number of parsed HTML entries to keep in memory (default: 64)",
     )
+    parser.add_argument(
+        "--web-dist",
+        metavar="PATH",
+        help="built frontend directory (default: web/dist when present)",
+    )
     return parser
+
+
+def _default_web_dist() -> Path:
+    candidates = [
+        Path.cwd() / "web" / "dist",
+        Path(__file__).resolve().parents[2] / "web" / "dist",
+    ]
+    for candidate in candidates:
+        if (candidate / "index.html").is_file():
+            return candidate
+    return candidates[-1]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -108,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     from grounded_wiki.api import create_app
     from grounded_wiki.cache import ArticleCache
 
+    web_dist: Path | None = Path(args.web_dist) if args.web_dist else _default_web_dist()
+    if web_dist is not None and not (web_dist / "index.html").is_file():
+        print(f"warning: web UI not found at {web_dist}; API-only mode", file=sys.stderr)
+        web_dist = None
+
     try:
         cache = ArticleCache(settings.cache_dir / "articles.sqlite3", info.uuid)
     except (OSError, sqlite3.Error) as exc:
@@ -121,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         stats = cache.stats
         print(f"cache: {stats['articles']} articles, {stats['units']} units")
 
-    app = create_app(service, cache=cache)
+    app = create_app(service, cache=cache, web_dist=web_dist)
     print(f"serving on http://{settings.host}:{settings.port}")
     try:
         uvicorn.run(app, host=settings.host, port=settings.port, log_level="info")
