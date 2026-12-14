@@ -8,11 +8,14 @@ future Android WebView will reuse unchanged.
 from __future__ import annotations
 
 import hashlib
+import logging
+import time
 from dataclasses import asdict
 from html import escape
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import quote
+from uuid import uuid4
 
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import (
@@ -33,12 +36,13 @@ from grounded_wiki.errors import (
     RangeNotSatisfiable,
     UnsupportedMediaType,
 )
+from grounded_wiki.logconfig import ACCESS_LOGGER
 from grounded_wiki.reader import read_article
 from grounded_wiki.reader_view import Reader
 from grounded_wiki.zim import EntryData, ZimService
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Awaitable, Callable, Iterator
 
     from grounded_wiki.cache import ArticleCache
 
@@ -106,6 +110,38 @@ def create_app(
     if reader is None:
         reader = Reader(service, cache)
     app.state.reader = reader
+
+    access_log = logging.getLogger(ACCESS_LOGGER)
+
+    @app.middleware("http")
+    async def log_request(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        request_id = request.headers.get("x-request-id") or uuid4().hex[:16]
+        started = time.perf_counter()
+        fields: dict[str, object] = {
+            "request_id": request_id,
+            "method": request.method,
+            # The path only: query strings can contain the user's question.
+            "path": request.url.path,
+        }
+        try:
+            response = await call_next(request)
+        except Exception:
+            fields["status"] = 500
+            fields["duration_ms"] = round((time.perf_counter() - started) * 1000, 1)
+            access_log.exception("request", extra=fields)
+            raise
+        fields["status"] = response.status_code
+        fields["duration_ms"] = round((time.perf_counter() - started) * 1000, 1)
+        access_log.log(
+            logging.WARNING if response.status_code >= 400 else logging.INFO,
+            "request",
+            extra=fields,
+        )
+        response.headers["X-Request-ID"] = request_id
+        response.headers["Server-Timing"] = f"app;dur={fields['duration_ms']}"
+        return response
 
     if READER_STATIC.is_dir():
         app.mount("/static", StaticFiles(directory=READER_STATIC), name="reader-static")

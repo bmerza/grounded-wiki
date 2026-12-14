@@ -348,17 +348,35 @@ TOPICS = [
 # article wins, so a disease gets signs and symptoms before history, and a drug
 # gets medical use before pharmacokinetics.
 TEMPLATES: list[tuple[str, re.Pattern[str]]] = [
-    ("What are the signs and symptoms of {title}?", re.compile(r"^(signs and symptoms|symptoms|clinical features|presentation)$")),
+    (
+        "What are the signs and symptoms of {title}?",
+        re.compile(r"^(signs and symptoms|symptoms|clinical features|presentation)$"),
+    ),
     ("What causes {title}?", re.compile(r"^(causes?|etiology|aetiology|risk factors)$")),
-    ("How is {title} diagnosed?", re.compile(r"^(diagnosis|diagnostic .+|diagnosis .+)$")),
+    (
+        "How is {title} diagnosed?",
+        re.compile(r"^(diagnosis|diagnostic .+|diagnosis .+)$"),
+    ),
     ("How is {title} treated?", re.compile(r"^(treatment|management|therapy|treatments)$")),
     ("How can {title} be prevented?", re.compile(r"^prevention$")),
     ("How common is {title}?", re.compile(r"^epidemiology$")),
     ("What is the prognosis of {title}?", re.compile(r"^(prognosis|outlook)$")),
-    ("What is {title} used for?", re.compile(r"^(medical use|medical uses|uses|indications)$")),
-    ("What are the side effects of {title}?", re.compile(r"^(adverse effects|side effects|adverse reactions)$")),
-    ("What is the mechanism of {title}?", re.compile(r"^(mechanism|mechanism of action|pathophysiology|pathogenesis)$")),
-    ("What is the dose of {title}?", re.compile(r"^(dosage|dosage and administration|dose|dosing)$")),
+    (
+        "What is {title} used for?",
+        re.compile(r"^(medical use|medical uses|uses|indications)$"),
+    ),
+    (
+        "What are the side effects of {title}?",
+        re.compile(r"^(adverse effects|side effects|adverse reactions)$"),
+    ),
+    (
+        "What is the mechanism of {title}?",
+        re.compile(r"^(mechanism|mechanism of action|pathophysiology|pathogenesis)$"),
+    ),
+    (
+        "What is the dose of {title}?",
+        re.compile(r"^(dosage|dosage and administration|dose|dosing)$"),
+    ),
     ("How is {title} metabolized?", re.compile(r"^pharmacokinetics$")),
     ("When should {title} be avoided?", re.compile(r"^contraindications$")),
     ("How is {title} classified?", re.compile(r"^classification$")),

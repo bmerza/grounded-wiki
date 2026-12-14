@@ -37,7 +37,12 @@ def test_environment_fallback(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -
 
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    for name in ("GROUNDED_WIKI_CACHE", "GROUNDED_WIKI_HOST", "GROUNDED_WIKI_PORT"):
+    for name in (
+        "GROUNDED_WIKI_CACHE",
+        "GROUNDED_WIKI_HOST",
+        "GROUNDED_WIKI_PORT",
+        "GROUNDED_WIKI_THRESHOLD",
+    ):
         monkeypatch.delenv(name, raising=False)
     settings = Settings.resolve(zim=str(tmp_path / "a.zim"))
     assert settings.host == DEFAULT_HOST
@@ -45,6 +50,25 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     assert settings.port == DEFAULT_PORT
     assert settings.cache_dir == Path("data/cache")
     assert settings.require_index is True
+    assert settings.threshold is None
+
+
+def test_threshold_from_flag_and_environment(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("GROUNDED_WIKI_THRESHOLD", "0.4")
+    assert Settings.resolve(zim=str(tmp_path / "a.zim")).threshold == 0.4
+    assert Settings.resolve(zim=str(tmp_path / "a.zim"), threshold=0.8).threshold == 0.8
+
+
+@pytest.mark.parametrize("raw", ["high", "-0.2", "1.2"])
+def test_bad_threshold_from_environment(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, raw: str
+) -> None:
+    monkeypatch.setenv("GROUNDED_WIKI_ZIM", str(tmp_path / "a.zim"))
+    monkeypatch.setenv("GROUNDED_WIKI_THRESHOLD", raw)
+    with pytest.raises(ValueError, match="THRESHOLD|between 0 and 1"):
+        Settings.resolve()
 
 
 def test_missing_archive_is_an_error(monkeypatch: pytest.MonkeyPatch) -> None:

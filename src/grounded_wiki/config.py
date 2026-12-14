@@ -10,6 +10,7 @@ ENV_ZIM = "GROUNDED_WIKI_ZIM"
 ENV_CACHE = "GROUNDED_WIKI_CACHE"
 ENV_HOST = "GROUNDED_WIKI_HOST"
 ENV_PORT = "GROUNDED_WIKI_PORT"
+ENV_THRESHOLD = "GROUNDED_WIKI_THRESHOLD"
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8080
@@ -24,6 +25,7 @@ class Settings:
     host: str = DEFAULT_HOST
     port: int = DEFAULT_PORT
     require_index: bool = True
+    threshold: float | None = None
 
     @classmethod
     def resolve(
@@ -33,13 +35,14 @@ class Settings:
         cache_dir: str | None = None,
         host: str | None = None,
         port: int | None = None,
+        threshold: float | None = None,
         require_index: bool = True,
     ) -> Settings:
         """Apply precedence: explicit argument, environment, default.
 
         Raises:
-            ValueError: if no archive path is provided anywhere, or if the port
-                is out of range.
+            ValueError: if no archive path is provided anywhere, the port is
+                out of range, or the refusal threshold is not in 0..1.
         """
         resolved_zim = zim or os.environ.get(ENV_ZIM)
         if not resolved_zim:
@@ -53,6 +56,7 @@ class Settings:
             host=host or os.environ.get(ENV_HOST) or DEFAULT_HOST,
             port=_port(port),
             require_index=require_index,
+            threshold=_threshold(threshold),
         )
 
 
@@ -72,4 +76,23 @@ def _port(explicit: int | None) -> int:
             raise ValueError(f"{ENV_PORT} must be an integer, got {raw!r}") from exc
     if not 1 <= value <= 65535:
         raise ValueError(f"{source} must be 1-65535, got {value}")
+    return value
+
+
+def _threshold(explicit: float | None) -> float | None:
+    """Resolve the optional refusal threshold, checking the 0..1 range."""
+    if explicit is not None:
+        value = explicit
+        source = "--threshold"
+    else:
+        raw = os.environ.get(ENV_THRESHOLD)
+        if not raw:
+            return None
+        source = ENV_THRESHOLD
+        try:
+            value = float(raw)
+        except ValueError as exc:
+            raise ValueError(f"{ENV_THRESHOLD} must be a number, got {raw!r}") from exc
+    if not 0.0 <= value <= 1.0:
+        raise ValueError(f"{source} must be between 0 and 1, got {value}")
     return value

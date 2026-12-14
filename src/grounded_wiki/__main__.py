@@ -38,6 +38,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--port", type=int, default=None, help=f"bind port (default: {DEFAULT_PORT})"
     )
     parser.add_argument(
+        "--threshold",
+        type=float,
+        default=None,
+        metavar="FLOAT",
+        help="minimum retrieval score to answer instead of refusing (0-1; default: 0.55)",
+    )
+    parser.add_argument(
+        "--log-level",
+        default="info",
+        choices=("debug", "info", "warning", "error", "critical"),
+        help="log verbosity (default: info)",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="open the archive, print its metadata, and exit",
@@ -82,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
             cache_dir=args.cache_dir,
             host=args.host,
             port=args.port,
+            threshold=args.threshold,
             require_index=not args.allow_no_index,
         )
     except ValueError as exc:
@@ -114,16 +128,33 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  uuid:     {info.uuid}")
 
     if args.check:
+        from grounded_wiki.doctor import run_doctor
+
+        checks = run_doctor(settings, service, strict_port=args.port is not None)
+        failed = False
+        for check in checks:
+            if check.ok:
+                status = "ok"
+            elif check.warning:
+                status = "warn"
+            else:
+                status = "fail"
+                failed = True
+            print(f"  {check.name:<8} {status:<4}  {check.detail}")
         service.close()
-        print("check: ok")
-        return 0
+        print("check: failed" if failed else "check: ok")
+        return 1 if failed else 0
 
     import sqlite3
+    from dataclasses import replace
 
     import uvicorn
 
+    from grounded_wiki.answer import Answerer
     from grounded_wiki.api import create_app
     from grounded_wiki.cache import ArticleCache
+    from grounded_wiki.logconfig import configure_logging
+    from grounded_wiki.retrieve import RetrievalConfig, Retriever
 
     web_dist: Path | None = Path(args.web_dist) if args.web_dist else _default_web_dist()
     if web_dist is not None and not (web_dist / "index.html").is_file():
@@ -143,10 +174,25 @@ def main(argv: list[str] | None = None) -> int:
         stats = cache.stats
         print(f"cache: {stats['articles']} articles, {stats['units']} units")
 
-    app = create_app(service, cache=cache, web_dist=web_dist)
+    config = RetrievalConfig()
+    if settings.threshold is not None:
+        config = replace(config, min_score=settings.threshold)
+        print(f"threshold: {settings.threshold}")
+    answerer = Answerer(service, cache, Retriever(service, cache, config))
+
+    configure_logging(args.log_level)
+    app = create_app(service, cache=cache, answerer=answerer, web_dist=web_dist)
     print(f"serving on http://{settings.host}:{settings.port}")
     try:
-        uvicorn.run(app, host=settings.host, port=settings.port, log_level="info")
+        # Keep our JSON logging config: uvicorn's default dictConfig would
+        # re-enable its plain-text access log and reset the root handler.
+        uvicorn.run(
+            app,
+            host=settings.host,
+            port=settings.port,
+            log_level=args.log_level,
+            log_config=None,
+        )
     finally:
         cache.close()
         service.close()

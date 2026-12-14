@@ -47,7 +47,7 @@ from grounded_wiki.answer import (  # noqa: E402 - path set above
 )
 from grounded_wiki.cache import ArticleCache  # noqa: E402
 from grounded_wiki.errors import GroundedWikiError, InvariantViolation  # noqa: E402
-from grounded_wiki.extract import Article, Unit  # noqa: E402
+from grounded_wiki.extract import Article  # noqa: E402
 from grounded_wiki.reader import read_article  # noqa: E402
 from grounded_wiki.zim import ZimService  # noqa: E402
 

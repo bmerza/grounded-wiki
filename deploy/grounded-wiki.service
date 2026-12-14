@@ -1,0 +1,36 @@
+[Unit]
+Description=Grounded Wiki — offline citation-only Q&A
+Documentation=https://github.com/storytold/grounded-wiki
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=grounded
+Group=grounded
+WorkingDirectory=/opt/grounded-wiki
+EnvironmentFile=/etc/grounded-wiki.env
+ExecStart=/opt/grounded-wiki/.venv/bin/grounded-wiki \
+  --zim ${GROUNDED_WIKI_ZIM} \
+  --cache-dir /var/lib/grounded-wiki/cache \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --log-level info
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+
+# The service only needs its installation, the archive, and its cache.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/grounded-wiki
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

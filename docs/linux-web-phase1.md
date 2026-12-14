@@ -282,14 +282,17 @@ behavior reviewed on all adversarial cases.
 
 ### M8 — Packaging and operations (3 d)
 
-- [ ] **T8.1** CLI: `grounded-wiki --zim PATH --host 127.0.0.1 --port 8080
-      --cache-dir PATH --threshold FLOAT`.
-- [ ] **T8.2** `--check` doctor: archive present and readable, index available,
-      disk space, cache writable, port free.
-- [ ] **T8.3** `systemd` unit example and a Dockerfile (optional, CPU-only).
-- [ ] **T8.4** Logging: structured, request ID, no article contents in logs at
-      info level.
-- [ ] **T8.5** README: install, first run, where to get a ZIM, troubleshooting,
+- [x] **T8.1** CLI: `grounded-wiki --zim PATH --host 127.0.0.1 --port 8080
+      --cache-dir PATH --threshold FLOAT`. — also `--log-level`.
+- [x] **T8.2** `--check` doctor: archive present and readable, index available,
+      disk space, cache writable, port free. — `src/grounded_wiki/doctor.py`.
+- [x] **T8.3** `systemd` unit example and a Dockerfile (optional, CPU-only).
+      — `deploy/grounded-wiki.service`, `deploy/grounded-wiki.env.example`,
+      `Dockerfile`, `.dockerignore`.
+- [x] **T8.4** Logging: structured, request ID, no article contents in logs at
+      info level. — `src/grounded_wiki/logconfig.py`, access middleware,
+      `X-Request-ID`, `Server-Timing`.
+- [x] **T8.5** README: install, first run, where to get a ZIM, troubleshooting,
       attribution requirements.
 
 **Acceptance:** fresh machine install → answer served in under 5 minutes,
