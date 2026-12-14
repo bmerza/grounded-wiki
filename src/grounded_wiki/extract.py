@@ -51,15 +51,14 @@ SECTION_SKIP_TITLES = frozenset(
     }
 )
 
-# Classes whose subtrees are never answer material. Infoboxes are skipped as
-# units but still scanned for the lead image.
+# Classes whose subtrees are never answer material. Infoboxes are not walked as
+# prose; only selected factual rows are quoted (see INFOBOX_LABELS).
 NOISE_CLASSES = frozenset(
     {
         "navbox",
         "vertical-navbox",
         "navbox-inner",
         "navbox-subgroup",
-        "infobox",
         "infobox-image",
         "metadata",
         "ambox",
@@ -141,6 +140,27 @@ MEANINGFUL_TEXT = re.compile(r"[A-Za-z0-9]")
 # Tables that carry layout or navigation rather than article data.
 SKIP_TABLE_CLASSES = frozenset(
     {"navbox", "vertical-navbox", "infobox", "metadata", "ambox", "mbox", "sidebar"}
+)
+
+# Infobox rows that are factual answers, not branding or maintenance. They stay
+# structured (label + value) and are quoted like any other table row.
+INFOBOX_LABELS = frozenset(
+    {
+        "formula",
+        "chemical formula",
+        "molecular formula",
+        "routes of administration",
+        "route of administration",
+        "metabolism",
+        "elimination half-life",
+        "half-life",
+        "excretion",
+        "bioavailability",
+        "atc code",
+        "legal status",
+        "pregnancy category",
+        "addiction liability",
+    }
 )
 
 
@@ -821,7 +841,10 @@ class _Parser:
     def add_table(self, table: LexborNode) -> None:
         if not self._active():
             return
-        if _classes(table) & SKIP_TABLE_CLASSES:
+        classes = _classes(table)
+        if classes & SKIP_TABLE_CLASSES:
+            if "infobox" in classes:
+                self.add_infobox(table)
             return
         rows, caption = _table_units(table)
         for row in rows:
@@ -833,6 +856,33 @@ class _Parser:
                 context=row.context or caption,
                 has_inline_math=row.has_inline_math,
                 citable=row.citable,
+            )
+
+    def add_infobox(self, table: LexborNode) -> None:
+        """Keep the factual rows a reader would quote, not the whole infobox."""
+        for row in table.css("tr"):
+            cells = [cell for cell in _children(row) if cell.tag in {"th", "td"}]
+            if len(cells) < 2:
+                continue
+            label, _ = _collect(cells[0])
+            label = normalize_ws(label)
+            if label.casefold() not in INFOBOX_LABELS:
+                continue
+            value, math_nodes = _collect(cells[1])
+            for extra in cells[2:]:
+                more, more_math = _collect(extra)
+                if more:
+                    value = f"{value} {more}".strip()
+                math_nodes = [*math_nodes, *more_math]
+            if not value:
+                continue
+            self.add(
+                "table_row",
+                f"{label} | {value}",
+                cells=(label, value),
+                context="Infobox",
+                has_inline_math=bool(math_nodes),
+                citable=not math_nodes,
             )
 
     def add_formula(self, node: LexborNode) -> None:

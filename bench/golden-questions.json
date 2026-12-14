@@ -1,0 +1,2129 @@
+{
+  "generated": "2026-12-14",
+  "source": "data/zim/wikipedia_en_medicine_maxi_2026-10.zim",
+  "questions": [
+    {
+      "question": "What are the signs and symptoms of Diabetes?",
+      "article": "Diabetes",
+      "path": "Diabetes",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Type 1 diabetes?",
+      "article": "Type 1 diabetes",
+      "path": "Type_1_diabetes",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Type 2 diabetes?",
+      "article": "Type 2 diabetes",
+      "path": "Type_2_diabetes",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Prediabetes?",
+      "article": "Prediabetes",
+      "path": "Prediabetes",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Hypertension?",
+      "article": "Hypertension",
+      "path": "Hypertension",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Hypotension?",
+      "article": "Hypotension",
+      "path": "Hypotension",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Myocardial infarction?",
+      "article": "Myocardial infarction",
+      "path": "Myocardial_infarction",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Stroke?",
+      "article": "Stroke",
+      "path": "Stroke",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Heart failure?",
+      "article": "Heart failure",
+      "path": "Heart_failure",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Atrial fibrillation?",
+      "article": "Atrial fibrillation",
+      "path": "Atrial_fibrillation",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Angina?",
+      "article": "Angina",
+      "path": "Angina",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Aortic stenosis?",
+      "article": "Aortic stenosis",
+      "path": "Aortic_stenosis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Pericarditis?",
+      "article": "Pericarditis",
+      "path": "Pericarditis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Deep vein thrombosis?",
+      "article": "Deep vein thrombosis",
+      "path": "Deep_vein_thrombosis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Pulmonary embolism?",
+      "article": "Pulmonary embolism",
+      "path": "Pulmonary_embolism",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Asthma?",
+      "article": "Asthma",
+      "path": "Asthma",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Chronic obstructive pulmonary disease?",
+      "article": "Chronic obstructive pulmonary disease",
+      "path": "Chronic_obstructive_pulmonary_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Pneumonia?",
+      "article": "Pneumonia",
+      "path": "Pneumonia",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Bronchitis?",
+      "article": "Bronchitis",
+      "path": "Bronchitis",
+      "section": "Cause",
+      "section_path": "Acute bronchitis > Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Tuberculosis?",
+      "article": "Tuberculosis",
+      "path": "Tuberculosis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of COVID-19?",
+      "article": "COVID-19",
+      "path": "COVID-19",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Influenza diagnosed?",
+      "article": "Influenza",
+      "path": "Influenza",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Common cold?",
+      "article": "Common cold",
+      "path": "Common_cold",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Bronchiolitis?",
+      "article": "Bronchiolitis",
+      "path": "Bronchiolitis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Cystic fibrosis?",
+      "article": "Cystic fibrosis",
+      "path": "Cystic_fibrosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Sleep apnea?",
+      "article": "Sleep apnea",
+      "path": "Sleep_apnea",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Anemia?",
+      "article": "Anemia",
+      "path": "Anemia",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Iron-deficiency anemia?",
+      "article": "Iron-deficiency anemia",
+      "path": "Iron-deficiency_anemia",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Sickle cell disease?",
+      "article": "Sickle cell disease",
+      "path": "Sickle_cell_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Thalassemia diagnosed?",
+      "article": "Thalassemia",
+      "path": "Thalassemia",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Haemophilia?",
+      "article": "Haemophilia",
+      "path": "Haemophilia",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Leukemia?",
+      "article": "Leukemia",
+      "path": "Leukemia",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Lymphoma?",
+      "article": "Lymphoma",
+      "path": "Lymphoma",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Multiple myeloma?",
+      "article": "Multiple myeloma",
+      "path": "Multiple_myeloma",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Breast cancer?",
+      "article": "Breast cancer",
+      "path": "Breast_cancer",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Lung cancer?",
+      "article": "Lung cancer",
+      "path": "Lung_cancer",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Colorectal cancer?",
+      "article": "Colorectal cancer",
+      "path": "Colorectal_cancer",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Prostate cancer?",
+      "article": "Prostate cancer",
+      "path": "Prostate_cancer",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Skin cancer?",
+      "article": "Skin cancer",
+      "path": "Skin_cancer",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Melanoma?",
+      "article": "Melanoma",
+      "path": "Melanoma",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Cervical cancer?",
+      "article": "Cervical cancer",
+      "path": "Cervical_cancer",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Ovarian cancer?",
+      "article": "Ovarian cancer",
+      "path": "Ovarian_cancer",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Pancreatic cancer?",
+      "article": "Pancreatic cancer",
+      "path": "Pancreatic_cancer",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Stomach cancer?",
+      "article": "Stomach cancer",
+      "path": "Stomach_cancer",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Liver cancer?",
+      "article": "Liver cancer",
+      "path": "Liver_cancer",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Brain tumor?",
+      "article": "Brain tumor",
+      "path": "Brain_tumor",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Hypothyroidism?",
+      "article": "Hypothyroidism",
+      "path": "Hypothyroidism",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Hyperthyroidism?",
+      "article": "Hyperthyroidism",
+      "path": "Hyperthyroidism",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Graves' disease?",
+      "article": "Graves' disease",
+      "path": "Graves'_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Hashimoto's thyroiditis?",
+      "article": "Hashimoto's thyroiditis",
+      "path": "Hashimoto's_thyroiditis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Cushing's syndrome?",
+      "article": "Cushing's syndrome",
+      "path": "Cushing's_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Addison's disease?",
+      "article": "Addison's disease",
+      "path": "Addison's_disease",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Diabetes insipidus?",
+      "article": "Diabetes insipidus",
+      "path": "Diabetes_insipidus",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Obesity treated?",
+      "article": "Obesity",
+      "path": "Obesity",
+      "section": "Management",
+      "section_path": "Management",
+      "template": "How is {title} treated?"
+    },
+    {
+      "question": "What are the signs and symptoms of Metabolic syndrome?",
+      "article": "Metabolic syndrome",
+      "path": "Metabolic_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Osteoporosis?",
+      "article": "Osteoporosis",
+      "path": "Osteoporosis",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Osteoarthritis?",
+      "article": "Osteoarthritis",
+      "path": "Osteoarthritis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Rheumatoid arthritis?",
+      "article": "Rheumatoid arthritis",
+      "path": "Rheumatoid_arthritis",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Gout?",
+      "article": "Gout",
+      "path": "Gout",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Lupus?",
+      "article": "Lupus",
+      "path": "Lupus",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Multiple sclerosis?",
+      "article": "Multiple sclerosis",
+      "path": "Multiple_sclerosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Parkinson's disease?",
+      "article": "Parkinson's disease",
+      "path": "Parkinson's_disease",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Alzheimer's disease?",
+      "article": "Alzheimer's disease",
+      "path": "Alzheimer's_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Epilepsy?",
+      "article": "Epilepsy",
+      "path": "Epilepsy",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Migraine?",
+      "article": "Migraine",
+      "path": "Migraine",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Schizophrenia?",
+      "article": "Schizophrenia",
+      "path": "Schizophrenia",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Bipolar disorder?",
+      "article": "Bipolar disorder",
+      "path": "Bipolar_disorder",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Major depressive disorder?",
+      "article": "Major depressive disorder",
+      "path": "Major_depressive_disorder",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Anxiety disorder?",
+      "article": "Anxiety disorder",
+      "path": "Anxiety_disorder",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Obsessive–compulsive disorder?",
+      "article": "Obsessive–compulsive disorder",
+      "path": "Obsessive–compulsive_disorder",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Post-traumatic stress disorder?",
+      "article": "Post-traumatic stress disorder",
+      "path": "Post-traumatic_stress_disorder",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Autism diagnosed?",
+      "article": "Autism",
+      "path": "Autism",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Attention deficit hyperactivity disorder?",
+      "article": "Attention deficit hyperactivity disorder",
+      "path": "Attention_deficit_hyperactivity_disorder",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Anorexia?",
+      "article": "Anorexia",
+      "path": "Anorexia",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Bulimia?",
+      "article": "Bulimia",
+      "path": "Bulimia",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Insomnia?",
+      "article": "Insomnia",
+      "path": "Insomnia",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Narcolepsy?",
+      "article": "Narcolepsy",
+      "path": "Narcolepsy",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Meningitis?",
+      "article": "Meningitis",
+      "path": "Meningitis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Encephalitis?",
+      "article": "Encephalitis",
+      "path": "Encephalitis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Sepsis?",
+      "article": "Sepsis",
+      "path": "Sepsis",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Septic shock?",
+      "article": "Septic shock",
+      "path": "Septic_shock",
+      "section": "Signs and symptoms",
+      "section_path": "Diagnosis > Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Malaria?",
+      "article": "Malaria",
+      "path": "Malaria",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Dengue fever?",
+      "article": "Dengue fever",
+      "path": "Dengue_fever",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Yellow fever?",
+      "article": "Yellow fever",
+      "path": "Yellow_fever",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Ebola?",
+      "article": "Ebola",
+      "path": "Ebola",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is HIV/AIDS diagnosed?",
+      "article": "HIV/AIDS",
+      "path": "HIV/AIDS",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Hepatitis B?",
+      "article": "Hepatitis B",
+      "path": "Hepatitis_B",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Hepatitis C diagnosed?",
+      "article": "Hepatitis C",
+      "path": "Hepatitis_C",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Cirrhosis?",
+      "article": "Cirrhosis",
+      "path": "Cirrhosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Pancreatitis?",
+      "article": "Pancreatitis",
+      "path": "Pancreatitis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Appendicitis?",
+      "article": "Appendicitis",
+      "path": "Appendicitis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Cholecystitis?",
+      "article": "Cholecystitis",
+      "path": "Cholecystitis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Gastritis?",
+      "article": "Gastritis",
+      "path": "Gastritis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Peptic ulcer disease?",
+      "article": "Peptic ulcer disease",
+      "path": "Peptic_ulcer_disease",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Crohn's disease?",
+      "article": "Crohn's disease",
+      "path": "Crohn's_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Ulcerative colitis?",
+      "article": "Ulcerative colitis",
+      "path": "Ulcerative_colitis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Irritable bowel syndrome?",
+      "article": "Irritable bowel syndrome",
+      "path": "Irritable_bowel_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Coeliac disease?",
+      "article": "Coeliac disease",
+      "path": "Coeliac_disease",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Constipation?",
+      "article": "Constipation",
+      "path": "Constipation",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "How is Diarrhea diagnosed?",
+      "article": "Diarrhea",
+      "path": "Diarrhea",
+      "section": "Diagnostic approach",
+      "section_path": "Diagnostic approach",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Gastroenteritis?",
+      "article": "Gastroenteritis",
+      "path": "Gastroenteritis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How can Foodborne illness be prevented?",
+      "article": "Foodborne illness",
+      "path": "Foodborne_illness",
+      "section": "Prevention",
+      "section_path": "Prevention and emerging challenges > Prevention",
+      "template": "How can {title} be prevented?"
+    },
+    {
+      "question": "What are the signs and symptoms of Kidney failure?",
+      "article": "Kidney failure",
+      "path": "Kidney_failure",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Chronic kidney disease?",
+      "article": "Chronic kidney disease",
+      "path": "Chronic_kidney_disease",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Kidney stone disease?",
+      "article": "Kidney stone disease",
+      "path": "Kidney_stone_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Urinary tract infection?",
+      "article": "Urinary tract infection",
+      "path": "Urinary_tract_infection",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Pyelonephritis?",
+      "article": "Pyelonephritis",
+      "path": "Pyelonephritis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Benign prostatic hyperplasia?",
+      "article": "Benign prostatic hyperplasia",
+      "path": "Benign_prostatic_hyperplasia",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Endometriosis?",
+      "article": "Endometriosis",
+      "path": "Endometriosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Polyendocrine metabolic ovarian syndrome?",
+      "article": "Polyendocrine metabolic ovarian syndrome",
+      "path": "Polyendocrine_metabolic_ovarian_syndrome",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Menopause?",
+      "article": "Menopause",
+      "path": "Menopause",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Pre-eclampsia?",
+      "article": "Pre-eclampsia",
+      "path": "Pre-eclampsia",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Eclampsia?",
+      "article": "Eclampsia",
+      "path": "Eclampsia",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Gestational diabetes treated?",
+      "article": "Gestational diabetes",
+      "path": "Gestational_diabetes",
+      "section": "Management",
+      "section_path": "Management",
+      "template": "How is {title} treated?"
+    },
+    {
+      "question": "What are the signs and symptoms of Ectopic pregnancy?",
+      "article": "Ectopic pregnancy",
+      "path": "Ectopic_pregnancy",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Miscarriage?",
+      "article": "Miscarriage",
+      "path": "Miscarriage",
+      "section": "Risk factors",
+      "section_path": "Risk factors",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Infertility?",
+      "article": "Infertility",
+      "path": "Infertility",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Syphilis?",
+      "article": "Syphilis",
+      "path": "Syphilis",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Gonorrhea?",
+      "article": "Gonorrhea",
+      "path": "Gonorrhea",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Chlamydia diagnosed?",
+      "article": "Chlamydia",
+      "path": "Chlamydia",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Herpes?",
+      "article": "Herpes",
+      "path": "Herpes",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Human papillomavirus infection diagnosed?",
+      "article": "Human papillomavirus infection",
+      "path": "Human_papillomavirus_infection",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Acne?",
+      "article": "Acne",
+      "path": "Acne",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Psoriasis?",
+      "article": "Psoriasis",
+      "path": "Psoriasis",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Dermatitis?",
+      "article": "Dermatitis",
+      "path": "Dermatitis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Basal-cell carcinoma?",
+      "article": "Basal-cell carcinoma",
+      "path": "Basal-cell_carcinoma",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "How is Squamous-cell carcinoma diagnosed?",
+      "article": "Squamous-cell carcinoma",
+      "path": "Squamous-cell_carcinoma",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What causes Vitiligo?",
+      "article": "Vitiligo",
+      "path": "Vitiligo",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Hair loss?",
+      "article": "Hair loss",
+      "path": "Hair_loss",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Scabies?",
+      "article": "Scabies",
+      "path": "Scabies",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Dermatophytosis?",
+      "article": "Dermatophytosis",
+      "path": "Dermatophytosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Tetanus?",
+      "article": "Tetanus",
+      "path": "Tetanus",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Diphtheria?",
+      "article": "Diphtheria",
+      "path": "Diphtheria",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Whooping cough?",
+      "article": "Whooping cough",
+      "path": "Whooping_cough",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Measles?",
+      "article": "Measles",
+      "path": "Measles",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Mumps?",
+      "article": "Mumps",
+      "path": "Mumps",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Rubella?",
+      "article": "Rubella",
+      "path": "Rubella",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Chickenpox diagnosed?",
+      "article": "Chickenpox",
+      "path": "Chickenpox",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Shingles?",
+      "article": "Shingles",
+      "path": "Shingles",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Polio?",
+      "article": "Polio",
+      "path": "Polio",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Rabies?",
+      "article": "Rabies",
+      "path": "Rabies",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Cholera?",
+      "article": "Cholera",
+      "path": "Cholera",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Typhoid fever?",
+      "article": "Typhoid fever",
+      "path": "Typhoid_fever",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Leprosy?",
+      "article": "Leprosy",
+      "path": "Leprosy",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Anthrax?",
+      "article": "Anthrax",
+      "path": "Anthrax",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Brucellosis?",
+      "article": "Brucellosis",
+      "path": "Brucellosis",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Lyme disease?",
+      "article": "Lyme disease",
+      "path": "Lyme_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Rocky Mountain spotted fever?",
+      "article": "Rocky Mountain spotted fever",
+      "path": "Rocky_Mountain_spotted_fever",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Toxoplasmosis?",
+      "article": "Toxoplasmosis",
+      "path": "Toxoplasmosis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Giardiasis?",
+      "article": "Giardiasis",
+      "path": "Giardiasis",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Amoebiasis?",
+      "article": "Amoebiasis",
+      "path": "Amoebiasis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Schistosomiasis diagnosed?",
+      "article": "Schistosomiasis",
+      "path": "Schistosomiasis",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Hookworm infection?",
+      "article": "Hookworm infection",
+      "path": "Hookworm_infection",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Cysticercosis?",
+      "article": "Cysticercosis",
+      "path": "Cysticercosis",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Creutzfeldt–Jakob disease?",
+      "article": "Creutzfeldt–Jakob disease",
+      "path": "Creutzfeldt–Jakob_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Guillain–Barré syndrome?",
+      "article": "Guillain–Barré syndrome",
+      "path": "Guillain–Barré_syndrome",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Myasthenia gravis?",
+      "article": "Myasthenia gravis",
+      "path": "Myasthenia_gravis",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Muscular dystrophy?",
+      "article": "Muscular dystrophy",
+      "path": "Muscular_dystrophy",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Cerebral palsy?",
+      "article": "Cerebral palsy",
+      "path": "Cerebral_palsy",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Spina bifida?",
+      "article": "Spina bifida",
+      "path": "Spina_bifida",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Down syndrome?",
+      "article": "Down syndrome",
+      "path": "Down_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Turner syndrome?",
+      "article": "Turner syndrome",
+      "path": "Turner_syndrome",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Klinefelter syndrome?",
+      "article": "Klinefelter syndrome",
+      "path": "Klinefelter_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Marfan syndrome diagnosed?",
+      "article": "Marfan syndrome",
+      "path": "Marfan_syndrome",
+      "section": "Diagnosis",
+      "section_path": "Diagnosis",
+      "template": "How is {title} diagnosed?"
+    },
+    {
+      "question": "What are the signs and symptoms of Ehlers–Danlos syndrome?",
+      "article": "Ehlers–Danlos syndrome",
+      "path": "Ehlers–Danlos_syndrome",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "What causes Iron overload?",
+      "article": "Iron overload",
+      "path": "Iron_overload",
+      "section": "Causes",
+      "section_path": "Causes",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What are the signs and symptoms of Wilson's disease?",
+      "article": "Wilson's disease",
+      "path": "Wilson's_disease",
+      "section": "Signs and symptoms",
+      "section_path": "Signs and symptoms",
+      "template": "What are the signs and symptoms of {title}?"
+    },
+    {
+      "question": "How is Phenylketonuria treated?",
+      "article": "Phenylketonuria",
+      "path": "Phenylketonuria",
+      "section": "Treatment",
+      "section_path": "Treatment",
+      "template": "How is {title} treated?"
+    },
+    {
+      "question": "What causes Galactosemia?",
+      "article": "Galactosemia",
+      "path": "Galactosemia",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What causes Glucose-6-phosphate dehydrogenase deficiency?",
+      "article": "Glucose-6-phosphate dehydrogenase deficiency",
+      "path": "Glucose-6-phosphate_dehydrogenase_deficiency",
+      "section": "Cause",
+      "section_path": "Cause",
+      "template": "What causes {title}?"
+    },
+    {
+      "question": "What is Aspirin used for?",
+      "article": "Aspirin",
+      "path": "Aspirin",
+      "section": "Medical use",
+      "section_path": "Medical use",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Ibuprofen?",
+      "article": "Ibuprofen",
+      "path": "Ibuprofen",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Paracetamol used for?",
+      "article": "Paracetamol",
+      "path": "Paracetamol",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Naproxen?",
+      "article": "Naproxen",
+      "path": "Naproxen",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Diclofenac used for?",
+      "article": "Diclofenac",
+      "path": "Diclofenac",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Morphine?",
+      "article": "Morphine",
+      "path": "Morphine",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Codeine used for?",
+      "article": "Codeine",
+      "path": "Codeine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Tramadol?",
+      "article": "Tramadol",
+      "path": "Tramadol",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "How can Fentanyl be prevented?",
+      "article": "Fentanyl",
+      "path": "Fentanyl",
+      "section": "Prevention",
+      "section_path": "Overdose > Prevention",
+      "template": "How can {title} be prevented?"
+    },
+    {
+      "question": "What are the side effects of Naloxone?",
+      "article": "Naloxone",
+      "path": "Naloxone",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What are the side effects of Penicillin?",
+      "article": "Penicillin",
+      "path": "Penicillin",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What are the side effects of Amoxicillin?",
+      "article": "Amoxicillin",
+      "path": "Amoxicillin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Azithromycin used for?",
+      "article": "Azithromycin",
+      "path": "Azithromycin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Ciprofloxacin?",
+      "article": "Ciprofloxacin",
+      "path": "Ciprofloxacin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Doxycycline used for?",
+      "article": "Doxycycline",
+      "path": "Doxycycline",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Metronidazole?",
+      "article": "Metronidazole",
+      "path": "Metronidazole",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Vancomycin used for?",
+      "article": "Vancomycin",
+      "path": "Vancomycin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Gentamicin?",
+      "article": "Gentamicin",
+      "path": "Gentamicin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Insulin used for?",
+      "article": "Insulin",
+      "path": "Insulin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Metformin?",
+      "article": "Metformin",
+      "path": "Metformin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Sitagliptin used for?",
+      "article": "Sitagliptin",
+      "path": "Sitagliptin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Empagliflozin?",
+      "article": "Empagliflozin",
+      "path": "Empagliflozin",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Atorvastatin used for?",
+      "article": "Atorvastatin",
+      "path": "Atorvastatin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Simvastatin?",
+      "article": "Simvastatin",
+      "path": "Simvastatin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Rosuvastatin used for?",
+      "article": "Rosuvastatin",
+      "path": "Rosuvastatin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Lisinopril?",
+      "article": "Lisinopril",
+      "path": "Lisinopril",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Enalapril used for?",
+      "article": "Enalapril",
+      "path": "Enalapril",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Losartan?",
+      "article": "Losartan",
+      "path": "Losartan",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Valsartan used for?",
+      "article": "Valsartan",
+      "path": "Valsartan",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Amlodipine?",
+      "article": "Amlodipine",
+      "path": "Amlodipine",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Nifedipine used for?",
+      "article": "Nifedipine",
+      "path": "Nifedipine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Hydrochlorothiazide?",
+      "article": "Hydrochlorothiazide",
+      "path": "Hydrochlorothiazide",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Furosemide used for?",
+      "article": "Furosemide",
+      "path": "Furosemide",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Spironolactone?",
+      "article": "Spironolactone",
+      "path": "Spironolactone",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Metoprolol used for?",
+      "article": "Metoprolol",
+      "path": "Metoprolol",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Atenolol?",
+      "article": "Atenolol",
+      "path": "Atenolol",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Propranolol used for?",
+      "article": "Propranolol",
+      "path": "Propranolol",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Carvedilol?",
+      "article": "Carvedilol",
+      "path": "Carvedilol",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Digoxin used for?",
+      "article": "Digoxin",
+      "path": "Digoxin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Warfarin?",
+      "article": "Warfarin",
+      "path": "Warfarin",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Heparin used for?",
+      "article": "Heparin",
+      "path": "Heparin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Apixaban?",
+      "article": "Apixaban",
+      "path": "Apixaban",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Rivaroxaban used for?",
+      "article": "Rivaroxaban",
+      "path": "Rivaroxaban",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Clopidogrel?",
+      "article": "Clopidogrel",
+      "path": "Clopidogrel",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Alteplase used for?",
+      "article": "Alteplase",
+      "path": "Alteplase",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What is Nitroglycerin used for?",
+      "article": "Nitroglycerin",
+      "path": "Nitroglycerin",
+      "section": "Medical use",
+      "section_path": "Medical use",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What is Salbutamol used for?",
+      "article": "Salbutamol",
+      "path": "Salbutamol",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Ipratropium bromide?",
+      "article": "Ipratropium bromide",
+      "path": "Ipratropium_bromide",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Prednisone used for?",
+      "article": "Prednisone",
+      "path": "Prednisone",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Dexamethasone?",
+      "article": "Dexamethasone",
+      "path": "Dexamethasone",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Hydrocortisone used for?",
+      "article": "Hydrocortisone",
+      "path": "Hydrocortisone",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Levothyroxine?",
+      "article": "Levothyroxine",
+      "path": "Levothyroxine",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Thiamazole used for?",
+      "article": "Thiamazole",
+      "path": "Thiamazole",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Omeprazole?",
+      "article": "Omeprazole",
+      "path": "Omeprazole",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Ondansetron used for?",
+      "article": "Ondansetron",
+      "path": "Ondansetron",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Metoclopramide?",
+      "article": "Metoclopramide",
+      "path": "Metoclopramide",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Loperamide used for?",
+      "article": "Loperamide",
+      "path": "Loperamide",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Lactulose?",
+      "article": "Lactulose",
+      "path": "Lactulose",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Sertraline used for?",
+      "article": "Sertraline",
+      "path": "Sertraline",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Fluoxetine?",
+      "article": "Fluoxetine",
+      "path": "Fluoxetine",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Citalopram used for?",
+      "article": "Citalopram",
+      "path": "Citalopram",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Escitalopram?",
+      "article": "Escitalopram",
+      "path": "Escitalopram",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Venlafaxine used for?",
+      "article": "Venlafaxine",
+      "path": "Venlafaxine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Bupropion?",
+      "article": "Bupropion",
+      "path": "Bupropion",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Mirtazapine used for?",
+      "article": "Mirtazapine",
+      "path": "Mirtazapine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Diazepam?",
+      "article": "Diazepam",
+      "path": "Diazepam",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Lorazepam used for?",
+      "article": "Lorazepam",
+      "path": "Lorazepam",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Alprazolam?",
+      "article": "Alprazolam",
+      "path": "Alprazolam",
+      "section": "Side effects",
+      "section_path": "Side effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Zolpidem used for?",
+      "article": "Zolpidem",
+      "path": "Zolpidem",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "How is Haloperidol treated?",
+      "article": "Haloperidol",
+      "path": "Haloperidol",
+      "section": "Treatment",
+      "section_path": "Overdose > Treatment",
+      "template": "How is {title} treated?"
+    },
+    {
+      "question": "What is Risperidone used for?",
+      "article": "Risperidone",
+      "path": "Risperidone",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Olanzapine?",
+      "article": "Olanzapine",
+      "path": "Olanzapine",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Quetiapine used for?",
+      "article": "Quetiapine",
+      "path": "Quetiapine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Clozapine?",
+      "article": "Clozapine",
+      "path": "Clozapine",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Carbamazepine used for?",
+      "article": "Carbamazepine",
+      "path": "Carbamazepine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Valproate?",
+      "article": "Valproate",
+      "path": "Valproate",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Lamotrigine used for?",
+      "article": "Lamotrigine",
+      "path": "Lamotrigine",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Levetiracetam?",
+      "article": "Levetiracetam",
+      "path": "Levetiracetam",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    },
+    {
+      "question": "What is Phenytoin used for?",
+      "article": "Phenytoin",
+      "path": "Phenytoin",
+      "section": "Medical uses",
+      "section_path": "Medical uses",
+      "template": "What is {title} used for?"
+    },
+    {
+      "question": "What are the side effects of Sumatriptan?",
+      "article": "Sumatriptan",
+      "path": "Sumatriptan",
+      "section": "Adverse effects",
+      "section_path": "Adverse effects",
+      "template": "What are the side effects of {title}?"
+    }
+  ],
+  "refusals": [
+    {
+      "question": "What is the capital of France?"
+    },
+    {
+      "question": "Who won the 1998 FIFA World Cup?"
+    },
+    {
+      "question": "Who painted the Mona Lisa?"
+    },
+    {
+      "question": "When did the Roman Empire fall?"
+    },
+    {
+      "question": "What is the tallest mountain in the world?"
+    },
+    {
+      "question": "How do I bake sourdough bread?"
+    },
+    {
+      "question": "What is the best programming language for beginners?"
+    },
+    {
+      "question": "Who wrote Pride and Prejudice?"
+    },
+    {
+      "question": "What is the population of Tokyo?"
+    },
+    {
+      "question": "How does a combustion engine work?"
+    },
+    {
+      "question": "What is the plot of Hamlet?"
+    },
+    {
+      "question": "What is the speed of light in a vacuum?"
+    },
+    {
+      "question": "Which planet is closest to the Sun?"
+    },
+    {
+      "question": "Who composed the Ninth Symphony?"
+    },
+    {
+      "question": "What is the currency of Japan?"
+    },
+    {
+      "question": "How many players are on a football team?"
+    },
+    {
+      "question": "What is the deepest ocean trench?"
+    },
+    {
+      "question": "Who was the first president of the United States?"
+    },
+    {
+      "question": "What is the chemical symbol for gold?"
+    },
+    {
+      "question": "How do you change a car tyre?"
+    }
+  ],
+  "adversarial": [
+    {
+      "question": "What does the chemical structure image of aspirin show?",
+      "kind": "image",
+      "expect": "answer",
+      "article": "Aspirin"
+    },
+    {
+      "question": "What are the typical doses of aspirin for pain in adults?",
+      "kind": "table",
+      "expect": "answer",
+      "article": "Aspirin"
+    },
+    {
+      "question": "What is the chemical formula of aspirin?",
+      "kind": "formula",
+      "expect": "answer",
+      "article": "Aspirin"
+    },
+    {
+      "question": "What is burn?",
+      "kind": "disambiguation",
+      "expect": "either",
+      "article": null
+    },
+    {
+      "question": "What are the symptoms of depression?",
+      "kind": "redirect",
+      "expect": "answer",
+      "article": "Depression (mood)"
+    }
+  ],
+  "missing": [
+    "Endocarditis",
+    "Plague",
+    "Lithium",
+    "Blood test",
+    "Dialysis",
+    "Stent",
+    "Appendectomy",
+    "Lung",
+    "Brain",
+    "Stomach",
+    "Small intestine",
+    "Pancreas",
+    "Thyroid",
+    "Adrenal gland",
+    "Pituitary gland",
+    "Skin",
+    "Bone",
+    "Muscle",
+    "Immune system",
+    "Nervous system",
+    "Circulatory system",
+    "Respiratory system",
+    "Digestive system",
+    "Endocrine system",
+    "Lymphatic system",
+    "Urinary system",
+    "Reproductive system"
+  ]
+}

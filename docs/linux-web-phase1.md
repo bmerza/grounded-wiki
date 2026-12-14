@@ -260,17 +260,19 @@ the quoted span; images inside the article load.
 
 ### M7 — Quality and evaluation (5 d)
 
-- [ ] **T7.1** Build a golden set of 200–300 real questions with expected
-      article(s) and section(s).
-- [ ] **T7.2** Automated invariant suite: for every answer in the eval run,
+- [x] **T7.1** Build a golden set of 200–300 real questions with expected
+      article(s) and section(s). — `scripts/build_golden_set.py`,
+      `bench/golden-questions.json` (250 questions, 250 articles, 20 refusals).
+- [x] **T7.2** Automated invariant suite: for every answer in the eval run,
       assert every displayed unit is a verbatim substring of its cited source.
-- [ ] **T7.3** Link integrity suite: every citation resolves to an existing
+      — `scripts/eval_golden.py`, re-reads each article independently.
+- [x] **T7.3** Link integrity suite: every citation resolves to an existing
       article path and heading anchor.
-- [ ] **T7.4** Metrics report: answer rate, refusal rate, section accuracy,
-      citation validity, p50/p95 latency, peak RSS.
-- [ ] **T7.5** Tune the refusal threshold and boosting weights against the
-      golden set; record results in the repo.
-- [ ] **T7.6** Adversarial cases: questions about images only, tables, formulas,
+- [x] **T7.4** Metrics report: answer rate, refusal rate, section accuracy,
+      citation validity, p50/p95 latency, peak RSS. — `docs/golden-eval.md`.
+- [x] **T7.5** Tune the refusal threshold and boosting weights against the
+      golden set; record results in the repo. — `docs/retrieval-tuning.md`.
+- [x] **T7.6** Adversarial cases: questions about images only, tables, formulas,
       disambiguation titles, redirects.
 
 **Acceptance:** zero invariant violations, 100% citation link validity, refusal

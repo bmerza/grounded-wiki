@@ -77,15 +77,15 @@ def test_empty_question_is_refused_without_search(retriever: Retriever) -> None:
     assert result.candidates == ()
 
 
-def test_fixture_question_returns_cited_lead(retriever: Retriever) -> None:
+def test_fixture_question_prefers_matching_section(retriever: Retriever) -> None:
     result = retriever.retrieve("What is aspirin used for?")
     assert result.accepted, result.reason
     best = result.candidates[0]
     assert best.article_path == "Aspirin"
-    assert best.unit.text.startswith("Aspirin is a medication")
+    assert best.unit.text.startswith("Aspirin is used to prevent")
     assert best.coverage == 1.0
-    assert best.citation.anchor is None
-    assert best.citation.url == "/article/Aspirin?unit=0"
+    assert best.citation.anchor == "Medical_use"
+    assert best.citation.url == "/article/Aspirin?unit=2#Medical_use"
     assert best.citation.snapshot_uuid
 
 

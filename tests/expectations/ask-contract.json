@@ -12,25 +12,25 @@
   "unit_count": 3,
   "first_unit": {
     "unit_type": "paragraph",
-    "text": "Aspirin is a medication used to reduce pain, fever, or inflammation.",
+    "text": "Aspirin is used to prevent heart attacks and strokes, as shown in the figure.",
     "citation": {
       "article": "Aspirin",
-      "section": "Aspirin",
-      "section_path": "",
+      "section": "Medical use",
+      "section_path": "Medical use",
       "path": "Aspirin",
-      "anchor": null,
-      "url": "/article/Aspirin?unit=0",
-      "source_url": "https://en.wikipedia.org/wiki/Aspirin",
+      "anchor": "Medical_use",
+      "url": "/article/Aspirin?unit=2#Medical_use",
+      "source_url": "https://en.wikipedia.org/wiki/Aspirin#Medical_use",
       "snapshot_uuid": "<uuid>",
       "snapshot_date": "2026-01-01"
     },
     "images": [
       {
-        "path": "_assets_/abc/Lead.png",
-        "url": "/api/asset/_assets_/abc/Lead.png",
+        "path": "_assets_/abc/Figure.png",
+        "url": "/api/asset/_assets_/abc/Figure.png",
         "kind": "image",
-        "caption": "",
-        "alt": "Aspirin molecule",
+        "caption": "Structure of aspirin.",
+        "alt": "Chemical structure",
         "license": "unknown",
         "attribution": ""
       }

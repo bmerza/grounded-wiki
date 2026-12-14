@@ -32,9 +32,12 @@ def test_answer_returns_cited_verbatim_units(client: TestClient) -> None:
     assert body["refused"] is False
     assert body["units"]
     first = body["units"][0]
-    assert first["text"].startswith("Aspirin is a medication")
+    assert first["text"].startswith("Aspirin is used to prevent")
     assert first["citation"]["path"] == "Aspirin"
-    assert first["citation"]["source_url"] == "https://en.wikipedia.org/wiki/Aspirin"
+    assert (
+        first["citation"]["source_url"]
+        == "https://en.wikipedia.org/wiki/Aspirin#Medical_use"
+    )
     assert body["snapshot"]["title"] == "Grounded Wiki Fixture"
     assert body["snapshot"]["date"] == "2026-01-01"
 

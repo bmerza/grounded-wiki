@@ -60,12 +60,19 @@ STOPWORDS = frozenset(
         "can",
         "could",
         "describe",
+        "diagram",
+        "diagrams",
         "did",
+        "display",
+        "displays",
         "do",
+        "doe",
         "does",
         "done",
         "during",
         "explain",
+        "figure",
+        "figures",
         "for",
         "from",
         "he",
@@ -75,6 +82,8 @@ STOPWORDS = frozenset(
         "how",
         "i",
         "if",
+        "image",
+        "images",
         "in",
         "into",
         "is",
@@ -90,10 +99,18 @@ STOPWORDS = frozenset(
         "or",
         "our",
         "over",
+        "photo",
+        "photos",
+        "picture",
+        "pictures",
         "please",
         "shall",
         "she",
         "should",
+        "show",
+        "showing",
+        "shown",
+        "shows",
         "such",
         "tell",
         "than",
@@ -105,6 +122,7 @@ STOPWORDS = frozenset(
         "there",
         "these",
         "they",
+        "thi",
         "this",
         "those",
         "to",
@@ -140,6 +158,8 @@ GENERIC_TERMS = frozenset(
     {
         "cause",
         "causes",
+        "common",
+        "commonly",
         "complication",
         "complications",
         "definition",
@@ -168,6 +188,11 @@ GENERIC_TERMS = frozenset(
         "works",
     }
 )
+
+# Units that carry an explanatory answer. Captions and formulas may be the
+# right answer to a narrow question, but they must not win a broad one merely
+# because they sit under the matching heading.
+PROSE_UNITS = frozenset({"paragraph", "list_item", "blockquote", "table_row"})
 
 # Multi-word phrases mapped to the vocabulary Wikipedia is more likely to use.
 # Keys and values are raw token sequences; they are normalized at import.
@@ -200,6 +225,72 @@ PHRASE_SYNONYMS: dict[tuple[str, ...], tuple[tuple[str, ...], ...]] = {
     ("water", "pill"): (("diuretic",),),
     ("pain", "killer"): (("analgesic",),),
 }
+
+# Question shape -> headings that answer it. Question words are often dropped
+# as stopwords ("used", "diagnosed"), so intent has to be read from the raw
+# question and matched against section headings separately.
+_MEDIA_WORDS = re.compile(
+    r"\b(?:images?|pictures?|photos?|figures?|diagrams?|illustrations?)\b"
+)
+_FORMULA_WORDS = re.compile(r"\b(?:formulas?|chemical formula|molecular formula)\b")
+_HEADING_INTENTS: tuple[tuple[re.Pattern[str], tuple[str, ...]], ...] = (
+    (
+        re.compile(r"\b(?:used?|uses?|using|indicated?|indications?|prescribed)\b"),
+        ("medical use", "medical uses", "clinical use", "indication", "indications"),
+    ),
+    (
+        re.compile(r"\b(?:side[ -]effects?|adverse[ -](?:effects?|reactions?)|safety)\b"),
+        ("adverse effects", "side effects", "adverse reactions", "adverse effect"),
+    ),
+    (
+        re.compile(r"\b(?:signs?|symptoms?|present(?:s|ing|ation)?|manifestations?)\b"),
+        ("signs and symptoms", "symptoms", "signs", "presentation", "clinical features"),
+    ),
+    (
+        re.compile(r"\b(?:causes?|caused|etiology|aetiology|why)\b"),
+        ("causes", "cause", "etiology", "aetiology", "risk factors", "pathogenesis"),
+    ),
+    (
+        re.compile(r"\b(?:diagnosed?|diagnosis|diagnostic|detect(?:ed|ion)?)\b"),
+        ("diagnosis", "diagnostic approach", "diagnostic criteria", "detection"),
+    ),
+    (
+        re.compile(r"\b(?:treated?|treats?|treating|treatment|management|managed|therapy)\b"),
+        ("treatment", "management", "therapy", "treatments"),
+    ),
+    (
+        re.compile(r"\b(?:prevent(?:ed|ion|ing)?|avoid(?:ed|ing)?|prophylaxis)\b"),
+        ("prevention", "prevent", "prophylaxis"),
+    ),
+    (
+        re.compile(r"\b(?:prognosis|outlook|survival|fatal)\b"),
+        ("prognosis", "outlook"),
+    ),
+    (
+        re.compile(r"\b(?:common|prevalence|incidence|epidemiology)\b"),
+        ("epidemiology", "prevalence", "incidence"),
+    ),
+    (
+        re.compile(r"\b(?:classified?|classification|types?|subtypes?)\b"),
+        ("classification", "types", "subtypes"),
+    ),
+    (
+        re.compile(r"\b(?:metaboli[sz]ed?|metabolism|pharmacokinetics)\b"),
+        ("pharmacokinetics", "metabolism"),
+    ),
+    (
+        re.compile(r"\b(?:doses?|dosage|dosing)\b"),
+        ("dosage", "dose", "dosing", "dosage and administration"),
+    ),
+    (
+        re.compile(r"\b(?:mechanism|works?|pharmacodynamics)\b"),
+        ("mechanism", "mechanism of action", "pharmacodynamics"),
+    ),
+    (
+        re.compile(r"\b(?:contraindications?|avoided?)\b"),
+        ("contraindications", "contraindication"),
+    ),
+)
 
 # Single-word medical acronyms and lay terms.
 TOKEN_SYNONYMS: dict[str, tuple[tuple[str, ...], ...]] = {
@@ -235,6 +326,15 @@ TOKEN_SYNONYMS: dict[str, tuple[tuple[str, ...], ...]] = {
     "treatments": (("management",), ("therapies",)),
     "cause": (("etiology",), ("aetiology",)),
     "causes": (("etiology",), ("aetiology",)),
+    "caused": (("etiology",), ("aetiology",)),
+    "diagnose": (("diagnosis",), ("diagnostic",)),
+    "diagnoses": (("diagnosis",), ("diagnostic",)),
+    "diagnosed": (("diagnosis",), ("diagnostic",)),
+    "diagnosing": (("diagnosis",), ("diagnostic",)),
+    "prevent": (("prevention",), ("prophylaxis",)),
+    "prevents": (("prevention",), ("prophylaxis",)),
+    "prevented": (("prevention",), ("prophylaxis",)),
+    "preventing": (("prevention",), ("prophylaxis",)),
     "treat": (("treatment",), ("management",)),
     "treats": (("treatment",), ("management",)),
     "treated": (("treatment",), ("management",)),
@@ -291,6 +391,9 @@ class Query:
     terms: tuple[str, ...]
     concepts: tuple[tuple[tuple[str, ...], ...], ...]
     content_tokens: tuple[str, ...]
+    intent_phrases: tuple[tuple[str, ...], ...] = ()
+    media_intent: bool = False
+    formula_intent: bool = False
 
     @property
     def empty(self) -> bool:
@@ -338,7 +441,27 @@ def analyze_query(text: str) -> Query:
         terms=tuple(terms),
         concepts=tuple(concepts),
         content_tokens=tuple(content),
+        intent_phrases=_intent_phrases(text),
+        media_intent=bool(_MEDIA_WORDS.search(text)),
+        formula_intent=bool(_FORMULA_WORDS.search(text)),
     )
+
+
+def _intent_phrases(text: str) -> tuple[tuple[str, ...], ...]:
+    """Section-heading phrases implied by the question's shape."""
+    lowered = text.casefold()
+    phrases: list[tuple[str, ...]] = []
+    seen: set[tuple[str, ...]] = set()
+    for pattern, headings in _HEADING_INTENTS:
+        if not pattern.search(lowered):
+            continue
+        for heading in headings:
+            phrase = _tokenize(heading)
+            if phrase and phrase not in seen:
+                seen.add(phrase)
+                phrases.append(phrase)
+    return tuple(phrases)
+
 
 
 def _longest_match(
@@ -411,6 +534,16 @@ def _title_candidates(query: Query) -> tuple[str, ...]:
     return tuple(ordered)
 
 
+def _title_tokens(title: str) -> tuple[str, ...]:
+    """Title tokens for matching, without a disambiguator.
+
+    "Depression (mood)" is the article about depression; the parenthetical names
+    the sense, not an extra topic. Counting it would halve the title focus for
+    the most obvious article while a narrower "Catatonic depression" ties it.
+    """
+    return _tokenize(re.sub(r"\s*\([^)]*\)\s*$", "", title))
+
+
 def _contains(tokens: tuple[str, ...], sequence: tuple[str, ...]) -> bool:
     return _find(tokens, sequence) is not None
 
@@ -426,17 +559,26 @@ def _find(tokens: tuple[str, ...], sequence: tuple[str, ...]) -> int | None:
 
 
 def _title_focus(tokens: tuple[str, ...], query: Query) -> float:
-    """Share of title tokens covered by a fully matched query concept.
+    """Share of title tokens covered by a fully matched *subject* concept.
 
     A concept only counts when the whole alternative appears in the title, so
     generic pages do not qualify by sharing one word: "Cancer" has no "breast
     cancer" and scores 0 for that question, while "Aspirin" scores 1.0 for a
     question whose only title-supported concept is aspirin.
+
+    Question-shape words ("signs", "symptoms", "causes") are ignored for this
+    measure. Otherwise a page titled "Signs and symptoms" would look like a
+    perfect title match for every "signs and symptoms of X" question even
+    though it says nothing about X.
     """
     if not tokens:
         return 0.0
+    subject = [
+        concept for concept in query.concepts if not _generic_concept(concept)
+    ]
+    concepts = subject or list(query.concepts)
     covered = [False] * len(tokens)
-    for concept in query.concepts:
+    for concept in concepts:
         for alternative in concept:
             start = _find(tokens, alternative)
             if start is not None:
@@ -446,8 +588,48 @@ def _title_focus(tokens: tuple[str, ...], query: Query) -> float:
     return sum(covered) / len(tokens)
 
 
+def _generic_concept(concept: tuple[tuple[str, ...], ...]) -> bool:
+    """A concept describes the answer shape, not the subject."""
+    return any(token in GENERIC_TERMS for token in concept[0])
+
+
+def _subject_anchor(query: Query) -> tuple[tuple[str, ...], ...] | None:
+    """The concept that names the thing being asked about.
+
+    After "of"/"for" the subject follows ("symptoms of depression", "treatment
+    for acne"). Otherwise the first subject concept is the topic ("What causes
+    asthma?", "How is aspirin used..."). This keeps a shared adjective from
+    qualifying an off-topic page: "chemical symbol for gold" anchors on gold,
+    which "Chemical nomenclature" does not contain.
+    """
+    concepts = [concept for concept in query.concepts if not _generic_concept(concept)]
+    if not concepts:
+        return None
+    text = query.raw.casefold()
+    for match in re.finditer(r"\b(of|for)\b", text):
+        if match.group(1) == "for" and re.search(
+            r"\b(?:used?|uses?|using|indicated?|prescribed)\s+$", text[: match.start()]
+        ):
+            continue
+        after = _tokenize(text[match.end() :])
+        for concept in concepts:
+            if any(_contains(after, alternative) for alternative in concept):
+                return concept
+        break
+    return concepts[0]
+
+
 def _concept_matches(tokens: tuple[str, ...], concept: tuple[tuple[str, ...], ...]) -> bool:
     return any(_contains(tokens, alternative) for alternative in concept)
+
+
+def _coverage_concepts(
+    tokens: tuple[str, ...], concepts: tuple[tuple[tuple[str, ...], ...], ...]
+) -> float:
+    if not concepts:
+        return 0.0
+    matched = sum(1 for concept in concepts if _concept_matches(tokens, concept))
+    return matched / len(concepts)
 
 
 @dataclass(frozen=True)
@@ -499,6 +681,9 @@ class Candidate:
     search_rank: int
     sentence: SentenceMatch | None
     citation: Citation
+    intent_match: bool = False
+    media_match: bool = False
+    formula_match: bool = False
 
 
 @dataclass(frozen=True)
@@ -524,7 +709,7 @@ class RetrievalConfig:
     search_limit: int = 8
     max_per_article: int = 2
     min_coverage: float = 0.6
-    min_score: float = 0.45
+    min_score: float = 0.55
     # An article must be about the question, not merely mention its words in a
     # subsection: whole query concepts must cover this share of its title.
     # "Roman lead poisoning theory" fails "Roman Empire"; "Depression (mood)"
@@ -537,6 +722,19 @@ class RetrievalConfig:
     # exists so a poisoned archive or pathological article cannot hold a request
     # open forever.
     timeout_seconds: float = 10.0
+    # Explainable score weights. They are config so the golden-set evaluation
+    # can record exactly which ranking produced a metric.
+    body_weight: float = 0.45
+    heading_weight: float = 0.15
+    phrase_weight: float = 0.12
+    lead_weight: float = 0.04
+    title_weight: float = 0.18
+    exact_title_weight: float = 0.25
+    lead_coverage_weight: float = 0.06
+    search_weight: float = 0.04
+    intent_weight: float = 0.18
+    media_weight: float = 0.20
+    formula_weight: float = 0.25
 
 
 class Retriever:
@@ -569,41 +767,79 @@ class Retriever:
             article = self._article(hit.path)
             if article is None or article.is_disambiguation:
                 continue
-            title_tokens = _tokenize(article.title)
+            title_tokens = _title_tokens(article.title)
             title_coverage = self._coverage(title_tokens, query)
-            # Share of the title that a whole query concept accounts for. This
+            # Share of the title that a whole subject concept accounts for. This
             # separates "Breast cancer" from the generic "Cancer" page, and
             # drops "Roman lead poisoning theory" for "Roman Empire".
             title_focus = _title_focus(title_tokens, query)
-            lead_tokens = tuple(
-                token
-                for unit in article.units
-                if unit.section == 0
-                for token in _tokenize(unit.text)
+            lead_tokens = (
+                *title_tokens,
+                *(
+                    token
+                    for unit in article.units
+                    if unit.section == 0
+                    for token in _tokenize(unit.text)
+                ),
             )
             lead_coverage = self._coverage(lead_tokens, query)
             support = max(title_coverage, lead_coverage)
             if title_focus < self.config.min_support:
                 off_topic = True
                 continue
+            anchor = _subject_anchor(query)
+            if anchor is not None and not _concept_matches(title_tokens, anchor):
+                # A page that shares an adjective ("chemical nomenclature" for
+                # "chemical symbol for gold") is not about the question's
+                # subject. The last subject concept is the head noun in natural
+                # questions, so require it in the title.
+                off_topic = True
+                continue
+            # The title is context for every section. Without it, a section that
+            # says "Symptoms include..." scores as if it never mentioned the
+            # disease, and a related article that repeats the name wins.
+            heading_concepts = tuple(
+                concept
+                for concept in query.concepts
+                if not _concept_matches(title_tokens, concept)
+            )
             for unit in article.citable_units():
                 self._check_deadline(started)
                 section = article.section(unit)
                 body = _tokenize(unit.text)
                 heading = _tokenize(" ".join((*section.path, section.heading)))
-                coverage = self._coverage(body, query)
+                coverage = self._coverage((*body, *title_tokens, *heading), query)
                 if coverage <= 0.0:
                     continue
-                heading_coverage = self._coverage(heading, query)
+                heading_coverage = _coverage_concepts(heading, heading_concepts)
                 phrase_match = _contains(body, query.content_tokens)
+                intent_match = unit.unit_type in PROSE_UNITS and any(
+                    _contains(heading, phrase) for phrase in query.intent_phrases
+                )
+                media_match = query.media_intent and (
+                    bool(unit.media) or unit.unit_type == "caption"
+                )
+                formula_match = query.formula_intent and (
+                    bool(unit.formulas)
+                    or "formula" in _tokenize(unit.text)
+                    or (
+                        bool(unit.cells)
+                        and any(cell.casefold() == "formula" for cell in unit.cells)
+                    )
+                )
+                cfg = self.config
                 score = (
-                    0.45 * coverage
-                    + 0.12 * heading_coverage
-                    + 0.12 * (1.0 if phrase_match else 0.0)
-                    + 0.07 * (1.0 if unit.section == 0 else 0.0)
-                    + 0.12 * title_focus
-                    + 0.08 * lead_coverage
-                    + 0.04 * (1.0 / (rank + 1))
+                    cfg.body_weight * coverage
+                    + cfg.heading_weight * heading_coverage
+                    + cfg.phrase_weight * (1.0 if phrase_match else 0.0)
+                    + cfg.lead_weight * (1.0 if unit.section == 0 else 0.0)
+                    + cfg.title_weight * title_focus
+                    + cfg.exact_title_weight * (1.0 if title_focus >= 1.0 else 0.0)
+                    + cfg.lead_coverage_weight * lead_coverage
+                    + cfg.search_weight * (1.0 / (rank + 1))
+                    + cfg.intent_weight * (1.0 if intent_match else 0.0)
+                    + cfg.media_weight * (1.0 if media_match else 0.0)
+                    + cfg.formula_weight * (1.0 if formula_match else 0.0)
                 )
                 scored.append(
                     Candidate(
@@ -622,20 +858,27 @@ class Retriever:
                         search_rank=rank,
                         sentence=self._best_sentence(unit, query),
                         citation=self._citation(article, section, unit.index),
+                        intent_match=intent_match,
+                        media_match=media_match,
+                        formula_match=formula_match,
                     )
                 )
 
         scored.sort(key=_candidate_sort_key)
         best = scored[0] if scored else None
+        # An image question quotes the unit that carries the picture; that text
+        # may only name the article and one attribute, so a partial match is
+        # enough once title and media agree.
+        coverage_floor = 0.5 if query.media_intent else self.config.min_coverage
         accepted = (
             best is not None
-            and best.coverage >= self.config.min_coverage
+            and best.coverage >= coverage_floor
             and best.score >= self.config.min_score
         )
         if not accepted or best is None:
             if best is None:
                 reason = "off_topic" if off_topic else "no_matching_units"
-            elif best.coverage < self.config.min_coverage:
+            elif best.coverage < coverage_floor:
                 reason = "low_coverage"
             else:
                 reason = "low_score"
@@ -724,10 +967,7 @@ class Retriever:
 
     @staticmethod
     def _coverage(tokens: tuple[str, ...], query: Query) -> float:
-        if not query.concepts:
-            return 0.0
-        matched = sum(1 for concept in query.concepts if _concept_matches(tokens, concept))
-        return matched / len(query.concepts)
+        return _coverage_concepts(tokens, query.concepts)
 
     @staticmethod
     def _best_sentence(unit: Unit, query: Query) -> SentenceMatch | None:
