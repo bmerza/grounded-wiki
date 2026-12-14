@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 from urllib.parse import quote
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from grounded_wiki.errors import GroundedWikiError, InvariantViolation
 from grounded_wiki.extract import Article, Formula, Media, Unit
@@ -33,6 +33,13 @@ class AskRequest(BaseModel):
     query: str = Field(min_length=1, max_length=500)
     language: Literal["en"] = "en"
     limit: int = Field(default=3, ge=1, le=3)
+
+    @field_validator("query")
+    @classmethod
+    def _query_text(cls, value: str) -> str:
+        if any((ord(ch) < 32 and ch not in "\t\n\r") or ord(ch) == 127 for ch in value):
+            raise ValueError("query contains control characters")
+        return value
 
 
 class Snapshot(BaseModel):
