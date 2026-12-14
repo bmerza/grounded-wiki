@@ -14,7 +14,6 @@ small HTML cache, which is bounded by entry count.
 from __future__ import annotations
 
 import threading
-from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -30,6 +29,7 @@ from grounded_wiki.errors import (
     InvalidPath,
     RedirectLoop,
 )
+from grounded_wiki.lru import LruCache
 from grounded_wiki.paths import entry_path
 
 if TYPE_CHECKING:
@@ -85,67 +85,8 @@ class SearchPage:
     hits: tuple[SearchHit, ...]
 
 
-class _LruBytes:
-    """Bounded LRU cache of decoded HTML, with hit/miss counters.
-
-    Bounded by both entry count and total bytes: article sizes in the real
-    archive range from a few KB to nearly 1 MB, so an entry cap alone would let
-    64 articles occupy tens of megabytes. A single entry larger than the byte
-    budget is not cached at all.
-
-    Only HTML entries are cached, and only as ``bytes``: keeping a `libzim`
-    memoryview alive would pin whole decompressed clusters for an unbounded set
-    of entries.
-    """
-
-    def __init__(self, max_entries: int, max_bytes: int = DEFAULT_HTML_CACHE_BYTES) -> None:
-        if max_entries < 0:
-            raise ValueError("max_entries must be >= 0")
-        if max_bytes < 0:
-            raise ValueError("max_bytes must be >= 0")
-        self._max_entries = max_entries
-        self._max_bytes = max_bytes
-        self._data: OrderedDict[str, bytes] = OrderedDict()
-        self._bytes = 0
-        self.hits = 0
-        self.misses = 0
-
-    def get(self, key: str) -> bytes | None:
-        value = self._data.get(key)
-        if value is None:
-            self.misses += 1
-            return None
-        self._data.move_to_end(key)
-        self.hits += 1
-        return value
-
-    def put(self, key: str, value: bytes) -> None:
-        if self._max_entries == 0 or self._max_bytes == 0:
-            return
-        if len(value) > self._max_bytes:
-            # Caching it would evict everything else and still not fit.
-            return
-        previous = self._data.pop(key, None)
-        if previous is not None:
-            self._bytes -= len(previous)
-        self._data[key] = value
-        self._bytes += len(value)
-        while len(self._data) > self._max_entries or self._bytes > self._max_bytes:
-            _, evicted = self._data.popitem(last=False)
-            self._bytes -= len(evicted)
-
-    def clear(self) -> None:
-        self._data.clear()
-        self._bytes = 0
-        self.hits = 0
-        self.misses = 0
-
-    def __len__(self) -> int:
-        return len(self._data)
-
-    @property
-    def size_bytes(self) -> int:
-        return self._bytes
+class _LruBytes(LruCache[bytes]):
+    """Backwards-compatible name for the HTML byte cache."""
 
 
 def follow_redirects(entry: Any, limit: int = REDIRECT_LIMIT) -> Any:

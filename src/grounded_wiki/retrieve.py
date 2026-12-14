@@ -467,10 +467,13 @@ class Citation:
     anchor: str | None
     snapshot_uuid: str
     snapshot_date: str
+    unit_index: int | None = None
 
     @property
     def url(self) -> str:
-        base = "/api/article/" + quote(self.path, safe="/")
+        base = "/article/" + quote(self.path, safe="/")
+        if self.unit_index is not None:
+            base += f"?unit={self.unit_index}"
         return f"{base}#{self.anchor}" if self.anchor else base
 
     @property
@@ -618,7 +621,7 @@ class Retriever:
                         phrase_match=phrase_match,
                         search_rank=rank,
                         sentence=self._best_sentence(unit, query),
-                        citation=self._citation(article, section),
+                        citation=self._citation(article, section, unit.index),
                     )
                 )
 
@@ -737,7 +740,7 @@ class Retriever:
                 best = SentenceMatch(sentence, coverage)
         return best
 
-    def _citation(self, article: Article, section: Section) -> Citation:
+    def _citation(self, article: Article, section: Section, unit_index: int) -> Citation:
         info = self._service.info
         return Citation(
             path=article.path,
@@ -747,6 +750,7 @@ class Retriever:
             anchor=section.anchor,
             snapshot_uuid=info.uuid,
             snapshot_date=info.snapshot_date,
+            unit_index=unit_index,
         )
 
 

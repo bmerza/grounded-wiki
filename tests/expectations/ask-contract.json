@@ -19,7 +19,7 @@
       "section_path": "",
       "path": "Aspirin",
       "anchor": null,
-      "url": "/api/article/Aspirin",
+      "url": "/article/Aspirin?unit=0",
       "source_url": "https://en.wikipedia.org/wiki/Aspirin",
       "snapshot_uuid": "<uuid>",
       "snapshot_date": "2026-01-01"

@@ -55,6 +55,8 @@ proxies `/api` to the Python server on port 8080.
 | `GET /api/health` | Archive metadata, index availability, cache stats |
 | `GET /api/search?q=…&limit=10` | Full-text search with plain-text snippets |
 | `GET /api/article/{path}` | Parsed article JSON (units, sections, media) |
+| `GET /article/{path}?unit=N#anchor` | Reader page: rewritten archive HTML, cited unit highlighted |
+| `GET /search?q=…` | Reader search: redirects to the first article hit |
 | `GET /api/asset/{path}` | Images, CSS, fonts from the archive, with `ETag` and `Range` |
 
 Both listen on loopback by default. `--host 0.0.0.0` exposes the service on the

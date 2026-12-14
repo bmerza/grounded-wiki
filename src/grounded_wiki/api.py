@@ -9,12 +9,20 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import asdict
+from html import escape
 from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import quote
 
 from fastapi import FastAPI, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from fastapi.staticfiles import StaticFiles
 
 from grounded_wiki import __version__
@@ -26,6 +34,7 @@ from grounded_wiki.errors import (
     UnsupportedMediaType,
 )
 from grounded_wiki.reader import read_article
+from grounded_wiki.reader_view import Reader
 from grounded_wiki.zim import EntryData, ZimService
 
 if TYPE_CHECKING:
@@ -35,6 +44,24 @@ if TYPE_CHECKING:
 
 ASSET_CHUNK_SIZE = 256 * 1024
 IMMUTABLE = "public, max-age=31536000, immutable"
+READER_STATIC = Path(__file__).with_name("static")
+
+# The reader page is archive markup plus one first-party script. Everything the
+# archive needs (images, media, stylesheets, fonts) is served same-origin, so no
+# remote origin is ever allowed: the client stays offline.
+READER_CSP = "; ".join(
+    (
+        "default-src 'none'",
+        "img-src 'self' data:",
+        "media-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self'",
+        "script-src 'self'",
+        "base-uri 'none'",
+        "form-action 'self'",
+        "frame-ancestors 'self'",
+    )
+)
 
 # Only passive, same-origin asset types leave the archive. HTML is served by the
 # article endpoint (M2), never as an "asset", so it is not on this list.
@@ -63,6 +90,7 @@ def create_app(
     cache: ArticleCache | None = None,
     chunk_size: int = ASSET_CHUNK_SIZE,
     answerer: Answerer | None = None,
+    reader: Reader | None = None,
     web_dist: Path | None = None,
 ) -> FastAPI:
     """Build the FastAPI application around an open archive."""
@@ -75,6 +103,12 @@ def create_app(
     app.state.article_cache = cache
     if answerer is None:
         answerer = Answerer(service, cache)
+    if reader is None:
+        reader = Reader(service, cache)
+    app.state.reader = reader
+
+    if READER_STATIC.is_dir():
+        app.mount("/static", StaticFiles(directory=READER_STATIC), name="reader-static")
 
     @app.exception_handler(GroundedWikiError)
     async def handle_domain_error(_: Request, exc: GroundedWikiError) -> JSONResponse:
@@ -120,6 +154,7 @@ def create_app(
             },
             "cache": service.cache_stats,
             "article_cache": cache.stats if cache is not None else None,
+            "reader_cache": reader.stats(),
         }
 
     @app.get("/api/search")
@@ -150,6 +185,33 @@ def create_app(
         }
         payload["url"] = "/api/article/" + quote(parsed.path, safe="/")
         return payload
+
+    @app.get("/article/{path:path}", response_class=HTMLResponse, include_in_schema=False)
+    async def article_page(path: str, unit: int | None = Query(default=None, ge=0)) -> Response:
+        try:
+            page = reader.page(path, unit)
+        except GroundedWikiError as exc:
+            return HTMLResponse(
+                _error_page(exc),
+                status_code=exc.status_code,
+                headers=_reader_headers(),
+            )
+        return HTMLResponse(page.html, headers=_reader_headers())
+
+    @app.get("/search", response_class=HTMLResponse, include_in_schema=False)
+    async def reader_search(q: str = Query(min_length=1, max_length=200)) -> Response:
+        try:
+            hits = service.search(q, limit=1).hits
+        except GroundedWikiError:
+            hits = ()
+        if hits:
+            target = "/article/" + quote(hits[0].path, safe="/")
+            return RedirectResponse(target, status_code=302)
+        return HTMLResponse(
+            _no_results_page(q),
+            status_code=404,
+            headers=_reader_headers(),
+        )
 
     @app.get("/api/asset/{path:path}")
     async def asset(request: Request, path: str) -> Response:
@@ -219,6 +281,92 @@ def create_app(
             return FileResponse(web_dist / "index.html")
 
     return app
+
+
+def _reader_headers() -> dict[str, str]:
+    return {
+        "Content-Security-Policy": READER_CSP,
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "private, no-cache",
+    }
+
+
+def _page(title: str, body: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} — Grounded Wiki</title>
+<style>
+  body {{
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f8f9fa;
+    color: #202122;
+  }}
+  main {{
+    max-width: 40rem;
+    margin: 12vh auto;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #c8ccd1;
+    border-radius: 0.75rem;
+  }}
+  h1 {{ margin: 0 0 0.5rem; font-size: 1.25rem; }}
+  p {{ margin: 0 0 1rem; line-height: 1.6; }}
+  code {{ background: #eaecf0; padding: 0.1rem 0.3rem; border-radius: 0.25rem; }}
+  a {{ color: #1a6b3c; }}
+  form {{ display: flex; gap: 0.5rem; }}
+  input {{
+    flex: 1;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #a2a9b1;
+    border-radius: 0.5rem;
+    font: inherit;
+  }}
+  button {{
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #1a6b3c;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }}
+</style>
+</head>
+<body>
+<main>
+{body}
+</main>
+</body>
+</html>
+"""
+
+
+def _error_page(error: GroundedWikiError) -> str:
+    body = (
+        "<h1>Article unavailable</h1>"
+        f"<p>{escape(error.message)}</p>"
+        f"<p><code>{escape(error.code)}</code></p>"
+        '<p><a href="/">← Back to chat</a></p>'
+    )
+    return _page("Article unavailable", body)
+
+
+def _no_results_page(query: str) -> str:
+    body = (
+        "<h1>No article matches that search</h1>"
+        f"<p>Nothing in this archive matches <strong>{escape(query)}</strong>.</p>"
+        f'<form action="/search" method="get" role="search">'
+        f'<input type="search" name="q" value="{escape(query)}" aria-label="Search articles">'
+        '<button type="submit">Search</button></form>'
+        '<p><a href="/">← Back to chat</a></p>'
+    )
+    return _page("No results", body)
 
 
 def _stream(data: EntryData, chunk_size: int) -> Iterator[memoryview]:

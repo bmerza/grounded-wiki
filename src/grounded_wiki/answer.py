@@ -236,6 +236,7 @@ class Answerer:
             anchor=section.anchor,
             snapshot_uuid=self._service.info.uuid,
             snapshot_date=self._service.info.snapshot_date,
+            unit_index=unit.index,
         )
         return _Verified(article=article, unit=unit, citation=citation)
 
@@ -272,7 +273,7 @@ def _nearby(hits: tuple[SearchHit, ...]) -> list[NearbyArticle]:
             NearbyArticle(
                 title=hit.title or hit.path,
                 path=hit.path,
-                url="/api/article/" + quote(hit.path, safe="/"),
+                url="/article/" + quote(hit.path, safe="/"),
                 snippet=hit.snippet,
             )
         )

@@ -85,7 +85,7 @@ def test_fixture_question_returns_cited_lead(retriever: Retriever) -> None:
     assert best.unit.text.startswith("Aspirin is a medication")
     assert best.coverage == 1.0
     assert best.citation.anchor is None
-    assert best.citation.url == "/api/article/Aspirin"
+    assert best.citation.url == "/article/Aspirin?unit=0"
     assert best.citation.snapshot_uuid
 
 

@@ -1,0 +1,358 @@
+/* Reader chrome and safe overrides for archive article styles. Loaded after the
+   archive stylesheets so layout fixes and the dark palette win the cascade. */
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  color: #202122;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.gw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- toolbar ---------- */
+
+.gw-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #c8ccd1;
+  backdrop-filter: blur(8px);
+}
+
+.gw-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.55rem 1rem;
+}
+
+.gw-back,
+.gw-step {
+  color: #1a6b3c;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gw-back:hover,
+.gw-step:hover {
+  text-decoration: underline;
+}
+
+.gw-back {
+  border: 1px solid #c8ccd1;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.gw-heading {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.gw-article {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gw-section {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #54595d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gw-meta {
+  color: #72777d;
+}
+
+.gw-search {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1 1 15rem;
+  max-width: 24rem;
+}
+
+.gw-search input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #a2a9b1;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  background: #fff;
+  color: inherit;
+}
+
+.gw-search button {
+  border: 0;
+  border-radius: 0.5rem;
+  background: #1a6b3c;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.gw-theme {
+  border: 1px solid #a2a9b1;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+
+.gw-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.gw-step {
+  color: #54595d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 45%;
+}
+
+.gw-step-off {
+  opacity: 0.35;
+}
+
+/* ---------- article ---------- */
+
+.gw-main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 6rem;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.gw-main .mw-parser-output {
+  overflow-wrap: anywhere;
+}
+
+.gw-main .mw-parser-output img {
+  max-width: 100%;
+  height: auto;
+}
+
+.gw-main .mw-parser-output figure,
+.gw-main .mw-parser-output table {
+  max-width: 100%;
+}
+
+.gw-main .mw-parser-output .infobox {
+  max-width: min(22rem, 100%);
+}
+
+.gw-main h1,
+.gw-main h2,
+.gw-main h3,
+.gw-main h4,
+.gw-main h5,
+.gw-main h6,
+.gw-main [id] {
+  scroll-margin-top: 7rem;
+}
+
+/* The reader strips the site chrome, so the lead title is the page's h1. */
+.gw-main .mw-parser-output > h1:first-child,
+.gw-main .mw-parser-output > .mw-heading:first-child {
+  margin-top: 0;
+}
+
+/* ---------- cited span ---------- */
+
+.gw-cited {
+  background: #fff3a3;
+  outline: 2px solid #e0b400;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.gw-cited-figure {
+  outline: 2px solid #e0b400;
+  outline-offset: 4px;
+}
+
+.gw-cited-row > td,
+.gw-cited-row > th {
+  background: #fff3a3;
+}
+
+.gw-anchor {
+  background: #e8f5ec;
+}
+
+/* ---------- dark palette ---------- */
+
+html.gw-dark {
+  color-scheme: dark;
+  --background-color-base: #101418;
+  --background-color-neutral: #161a1f;
+  --background-color-neutral-subtle: #1b1f24;
+  --background-color-interactive: #272c33;
+  --background-color-interactive-subtle: #20252b;
+  --background-color-progressive-subtle: #1d2f4d;
+  --background-color-transparent: transparent;
+  --background-color-disabled-fixed: #2d3238;
+  --color-base: #eaecf0;
+  --color-emphasized: #f8f9fa;
+  --color-subtle: #b0b7bf;
+  --color-progressive: #8ab4f8;
+  --color-progressive--hover: #a8c7fa;
+  --color-progressive--active: #c2d7fb;
+  --color-visited: #b8a1e8;
+  --color-destructive: #ff8f86;
+  --border-color-base: #54595d;
+  --border-color-subtle: #434950;
+  --border-color-muted: #3a4046;
+  --border-color-interactive: #6b7279;
+}
+
+html.gw-dark body {
+  background: #101418;
+  color: #eaecf0;
+}
+
+html.gw-dark .gw-bar {
+  background: rgba(16, 20, 24, 0.96);
+  border-bottom-color: #3a4046;
+}
+
+html.gw-dark .gw-back,
+html.gw-dark .gw-step {
+  color: #9fd4b5;
+}
+
+html.gw-dark .gw-back,
+html.gw-dark .gw-theme,
+html.gw-dark .gw-search input {
+  border-color: #54595d;
+}
+
+html.gw-dark .gw-search input {
+  background: #1b1f24;
+  color: #eaecf0;
+}
+
+html.gw-dark .gw-section,
+html.gw-dark .gw-meta {
+  color: #a2a9b1;
+}
+
+html.gw-dark .mw-parser-output {
+  color: #eaecf0;
+}
+
+html.gw-dark .mw-parser-output a:not(.mw-selflink) {
+  color: #8ab4f8;
+}
+
+html.gw-dark .mw-parser-output .infobox,
+html.gw-dark .mw-parser-output .navbox,
+html.gw-dark .mw-parser-output .sidebar,
+html.gw-dark .mw-parser-output table,
+html.gw-dark .mw-parser-output th,
+html.gw-dark .mw-parser-output td {
+  color: #eaecf0;
+}
+
+html.gw-dark .mw-parser-output .infobox,
+html.gw-dark .mw-parser-output .navbox,
+html.gw-dark .mw-parser-output tbody,
+html.gw-dark .mw-parser-output th {
+  background-color: #1b1f24;
+}
+
+html.gw-dark .gw-cited {
+  background: #5a4a00;
+  outline-color: #e0b400;
+}
+
+html.gw-dark .gw-cited-row > td,
+html.gw-dark .gw-cited-row > th {
+  background: #5a4a00;
+}
+
+html.gw-dark .gw-anchor {
+  background: #1d3a2a;
+}
+
+@media (max-width: 640px) {
+  .gw-bar-row {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .gw-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .gw-main {
+    padding: 1rem 0.75rem 5rem;
+    font-size: 0.95rem;
+  }
+
+  .gw-steps {
+    padding: 0 0.75rem 0.5rem;
+  }
+
+  .gw-main .mw-parser-output .infobox {
+    float: none !important;
+    max-width: 100%;
+    margin: 1rem auto !important;
+  }
+}

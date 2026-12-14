@@ -36,7 +36,8 @@ are built so they can be reused inside a WebView.
 │                                                                      │
 │  Browser ──HTTP──> FastAPI (127.0.0.1:8080)                          │
 │                      ├── /api/ask        retrieval + answer assembly │
-│                      ├── /api/article/*  reader view (HTML rewrite)  │
+│                      ├── /article/*      reader page (HTML rewrite)  │
+│                      ├── /api/article/*  parsed article JSON         │
 │                      ├── /api/asset/*    images, CSS, media stream   │
 │                      └── /               SPA (React build)           │
 │                                                                      │
@@ -241,15 +242,15 @@ substring invariant; refusal is explicit, never an empty 200.
 
 ### M6 — Reader view (4 d)
 
-- [ ] **T6.1** `/article/{path}` serves ZIM HTML with rewritten asset and link
+- [x] **T6.1** `/article/{path}` serves ZIM HTML with rewritten asset and link
       URLs, scripts stripped, and a sandboxed CSP.
-- [ ] **T6.2** Anchor navigation: scroll to the cited `id`, highlight the cited
+- [x] **T6.2** Anchor navigation: scroll to the cited `id`, highlight the cited
       span and figure.
-- [ ] **T6.3** In-reader navigation: search box, back to chat, previous/next
+- [x] **T6.3** In-reader navigation: search box, back to chat, previous/next
       section, dark mode.
-- [ ] **T6.4** Cache rewritten HTML per article with LRU; invalidate on archive
+- [x] **T6.4** Cache rewritten HTML per article with LRU; invalidate on archive
       change.
-- [ ] **T6.5** Tests: link rewriting does not escape the archive; anchor scroll
+- [x] **T6.5** Tests: link rewriting does not escape the archive; anchor scroll
       works for 20 sample citations.
 
 **Acceptance:** clicking any citation lands on the exact section and highlights
@@ -360,7 +361,7 @@ Response:
         "section_path": "Medical use > Heart attack and stroke",
         "path": "Aspirin",
         "anchor": "Heart_attack_and_stroke",
-        "url": "/api/article/Aspirin#Heart_attack_and_stroke",
+        "url": "/article/Aspirin?unit=7#Heart_attack_and_stroke",
         "source_url": "https://en.wikipedia.org/wiki/Aspirin#Heart_attack_and_stroke",
         "snapshot_uuid": "…",
         "snapshot_date": "2026-10-10"
@@ -394,7 +395,7 @@ Refusal:
   "reason": "off_topic",
   "units": [],
   "nearby": [
-    { "title": "…", "path": "…", "url": "/api/article/…", "snippet": "…" }
+    { "title": "…", "path": "…", "url": "/article/…", "snippet": "…" }
   ]
 }
 ```
