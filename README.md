@@ -1,208 +1,216 @@
 # Grounded Wiki
 
-Offline question answering over an English Wikipedia ZIM archive, with answers
-that are **verbatim source spans** and links back to the exact article section.
+Grounded Wiki is an offline, citation-only question-answering app for Wikipedia ZIM archives.
 
-No LLM, no generation, no paraphrase: if a sentence cannot be matched to a cited
-source, it is not shown.
+It answers with **verbatim source spans** (paragraphs, list items, table rows, captions, formula context) and a citation link to the exact article/section inside the same local archive snapshot. If support is not strong enough, it refuses instead of guessing.
 
-**Status:** M9 measured on the full English Wikipedia archive; packaging ready
-for a local v0.1 release candidate.
+**Author:** Bogdan Merza  
+**License:** GPL-3.0-or-later (required because the app uses `libzim`)
 
-- Golden set (medicine archive, 250 questions): 100% answer rate, 99.6% section
-  accuracy, 100% refusal accuracy, 0 citation/invariant violations.
-- Full archive (`wikipedia_en_all_maxi_2026-08`, 119 GB, 30,142,521 entries):
-  83 mixed questions, p50 1637 ms / p95 2478 ms (sequential, cold-ish mix),
-  4 parallel clients p50 577 ms / p95 896 ms, 50-request burst (8 workers) 0
-  errors, RSS ~271 MB. Sequential p95 is above the 800 ms stretch target but
-  accepted for v0.1 (search-bound on 21M articles; warm/parallel within target).
-  See [`docs/performance.md`](docs/performance.md).
+## Screenshots
 
-This is a Linux/local-web phase-1 build. No model generates answer text.
-
-## Documents
-
-| Document | Purpose |
+| Chat answer (verbatim + citation) | Home |
 | --- | --- |
-| [docs/grounded-wikipedia-qa.md](docs/grounded-wikipedia-qa.md) | Golden rule, Level A rationale, examples, limits, media handling |
-| [docs/linux-web-phase1.md](docs/linux-web-phase1.md) | Phase 1 plan, milestones, risks, timeline |
-| [docs/issues-m0-m2.md](docs/issues-m0-m2.md) | Tracker-ready issues for M0–M2 |
-| [docs/archive.md](docs/archive.md) | Active ZIM archive metadata and verification |
-| [docs/archive-gate-2026-10.md](docs/archive-gate-2026-10.md) | M0 archive gate report and measurements |
-| [docs/performance.md](docs/performance.md) | Concurrency policy, benchmark numbers, memory bounds |
-| [docs/golden-eval.md](docs/golden-eval.md) | Latest golden-set metrics and failure cases |
-| [docs/retrieval-tuning.md](docs/retrieval-tuning.md) | Ranking features, thresholds, and tuning rationale |
+| ![Grounded Wiki answer screen](docs/screenshots/answer.jpg) | ![Grounded Wiki home screen](docs/screenshots/home.jpg) |
 
-## Requirements
+## What it does
 
-- Python 3.12 (see `.python-version`)
+- Runs fully offline against a local `.zim` Wikipedia archive.
+- Returns 1–3 verbatim units for a question, or an explicit refusal.
+- Every answer unit carries a citation (`article`, `section`, anchor, snapshot UUID/date, reader URL).
+- Re-verifies displayed text against the parsed source before returning it (invariant check).
+- Opens the cited article in a safe local reader view and highlights the cited unit.
+- Serves archive images/media locally; no remote asset fetch is required at runtime.
+- Logs requests as structured JSON without query strings or article text.
+
+## What it does not do
+
+- No LLM/model-generated answer text.
+- No paraphrase or summary in the answer path.
+- No online search.
+- No cloud dependency after the ZIM file is downloaded.
+- No automatic upload of ZIM archives (archives are large and user-provided).
+
+## Where to download ZIM archives (not included)
+
+ZIM archives are **not** stored in this repository. Download them from the official Kiwix/Wikipedia ZIM sources:
+
+- Wikipedia ZIM directory: <https://download.kiwix.org/zim/wikipedia/>
+- Kiwix library: <https://library.kiwix.org/>
+
+Recommended starting point for development/smoke tests:
+
+- `wikipedia_en_medicine_maxi_*.zim` (small, includes images) — example used by this repo's docs.
+
+For full English Wikipedia (large):
+
+- `wikipedia_en_all_maxi_*.zim` (very large; ~119 GB for the 2026-08 build used in validation)
+
+After download, verify checksum (see `docs/archive.md`) and place the file under `data/zim/` (or any local path).
+
+```bash
+mkdir -p data/zim
+# download a .zim from https://download.kiwix.org/zim/wikipedia/
+# then verify:
+shasum -a 256 data/zim/<archive>.zim
+```
+
+The helper script can download + verify a checksum:
+
+```bash
+scripts/fetch-zim.sh "<zim-url>" "<expected-sha256>"
+```
+
+## Quick start
+
+Requirements:
+
+- Python 3.12
 - [uv](https://docs.astral.sh/uv/)
-- A Kiwix ZIM archive (see [docs/archive.md](docs/archive.md))
-
-## Setup
+- Node.js (only to build the web UI)
 
 ```bash
 uv sync
 npm --prefix web install
 npm --prefix web run build
+
+uv run grounded-wiki --check --zim data/zim/<archive>.zim
+uv run grounded-wiki --zim data/zim/<archive>.zim --host 127.0.0.1 --port 8080
 ```
 
-## Run
+Open <http://127.0.0.1:8080>.
 
-```bash
-uv run grounded-wiki --zim data/zim/wikipedia_en_medicine_maxi_2026-10.zim
-```
-
-Opens on `http://127.0.0.1:8080` with the chat UI when `web/dist` exists
-(`--web-dist` overrides the path). Without a build, the server runs API-only at
-`/api/*`. The archive can also come from `GROUNDED_WIKI_ZIM`; config precedence
-is flag, environment, default.
-
-Useful flags:
+Useful options:
 
 | Flag | Purpose |
 | --- | --- |
-| `--check` | Doctor: archive, index, disk, cache, and port; exits non-zero on a real failure |
-| `--threshold FLOAT` | Refusal floor in `0..1` (default `0.55`); higher refuses more. Raised from 0.45 during M7 golden-set tuning; 0.55 kept as the v0.1 default because it improved section precision without regressing the golden set. |
-| `--host` / `--port` | Bind address (loopback by default) |
-| `--cache-dir PATH` | SQLite unit cache (default `data/cache`) |
-| `--rebuild-cache` | Discard cached parses for this archive before serving |
-| `--log-level` | `debug`, `info` (default), `warning`, `error`, `critical` |
-| `--allow-no-index` | Serve from an archive without a full-text index (search and answers off) |
+| `--check` | Doctor: archive/index/disk/cache/port readiness |
+| `--cache-dir PATH` | SQLite cache location (default `data/cache`) |
+| `--threshold FLOAT` | Refusal floor `0..1` (default `0.55`) |
+| `--host` / `--port` | Bind address/port (default `127.0.0.1:8080`) |
+| `--rebuild-cache` | Rebuild cached parses for this archive UUID |
+| `--allow-no-index` | API/reader only when full-text index is missing |
+| `--log-level` | `debug|info|warning|error|critical` |
 
-`--check` prints one line per probe:
+Config precedence: CLI flag > environment variable > default.
+Environment variables: `GROUNDED_WIKI_ZIM`, `GROUNDED_WIKI_CACHE`, `GROUNDED_WIKI_HOST`, `GROUNDED_WIKI_PORT`, `GROUNDED_WIKI_THRESHOLD`.
 
+## Why this architecture is optimal for this problem
+
+The problem is not "generate a nice answer". The problem is: **answer from a large offline Wikipedia corpus with zero hallucination and verifiable provenance**.
+
+This architecture is optimized for that constraint:
+
+1. **Verbatim-answer path (no generation).** The API returns source units copied from parsed archive content, then re-checks them against the source before sending. This makes hallucinated answer text structurally impossible in the normal response path.
+2. **Offline-first data format (ZIM).** ZIM gives compressed random access to a huge corpus plus built-in metadata/indexes. It avoids importing Wikipedia into a custom database and keeps the source snapshot immutable.
+3. **Transparent lexical retrieval.** Search uses the archive's full-text index (Xapian via libzim) plus explainable ranking features (concept coverage, title/section match, section-intent, exact title, media/formula intent). This is inspectable and does not require GPU/embedding services.
+4. **Source-of-truth discipline.** The ZIM is the source of truth. SQLite is only a rebuildable cache keyed by archive UUID.
+5. **Safe verification UI.** The reader rewrites archive HTML to local assets, strips active scripts/event handlers, applies CSP, and highlights the cited unit so users can verify context.
+6. **Operationally simple.** One Python process + static web assets + local archive file. Works on a laptop or Linux host; same API shape can be reused by a future Android/WebView client.
+7. **Privacy by default.** Access logs contain request IDs/paths/status/duration, not query strings or article text.
+
+### Trade-offs (intentional)
+
+- **Recall is lower than an LLM chat** when wording is unusual; the system refuses rather than inventing.
+- **Large-archive search is CPU/index-bound** (measured on full English Wikipedia). Correctness is preserved; performance tuning is a separate concern.
+- **Medical/full-archive behavior differs** because distractor volume differs; evaluation is reported per archive.
+
+## Architecture
+
+Detailed diagrams: [`docs/architecture.md`](docs/architecture.md)
+
+```mermaid
+flowchart LR
+    U[User browser] -->|question| API[FastAPI /api/ask]
+    API --> RET[Retriever]
+    RET --> ZIM[(ZIM archive\nlibzim + Xapian)]
+    RET --> CACHE[(SQLite cache\nby archive UUID)]
+    CACHE --> EXT[Extractor / normalizer]
+    ZIM --> EXT
+    RET --> ANS[Answer assembler\nverbatim + citations]
+    ANS --> VER[Invariant verifier\nre-read source]
+    VER --> API
+    API -->|JSON answer/refusal| U
+    U -->|open citation| RDR[/article reader/]
+    RDR --> SAFE[HTML rewrite + CSP]
+    SAFE --> ZIM
 ```
-  archive  ok    /srv/grounded-wiki/zim/…zim (1.7 GB)
-  index    ok    fulltext=True title=True
-  disk     ok    412.3 GB free on /srv/grounded-wiki
-  cache    ok    0 articles in /var/lib/grounded-wiki/cache/articles.sqlite3
-  port     ok    127.0.0.1:8080 free
-```
 
-A busy *default* port is a warning, because `--port` can move the service; a busy
-explicitly requested port is a failure.
-
-### Logs
-
-The service writes one JSON object per line to stderr. Access records carry a
-request id, method, path, status, and duration — never the query string or article
-text, so questions do not leak into logs at info level. Every HTTP response also
-carries `X-Request-ID` and `Server-Timing`.
-
-Frontend development: `npm --prefix web run dev` serves Vite on port 5173 and
-proxies `/api` to the Python server on port 8080.
+## API (v1)
 
 | Endpoint | Purpose |
 | --- | --- |
-| `POST /api/ask` | Citation-only answer: 1–3 verbatim units, or an explicit refusal |
-| `GET /api/health` | Archive metadata, index availability, cache stats |
-| `GET /api/search?q=…&limit=10` | Full-text search with plain-text snippets |
-| `GET /api/article/{path}` | Parsed article JSON (units, sections, media) |
-| `GET /article/{path}?unit=N#anchor` | Reader page: rewritten archive HTML, cited unit highlighted |
-| `GET /search?q=…` | Reader search: redirects to the first article hit |
-| `GET /api/asset/{path}` | Images, CSS, fonts from the archive, with `ETag` and `Range` |
+| `POST /api/ask` | Ask a question; returns verbatim cited units or explicit refusal |
+| `GET /api/health` | Archive metadata, index/cache stats |
+| `GET /api/search?q=...` | Search titles/snippets (debug/UX support) |
+| `GET /api/article/{path}` | Parsed article JSON |
+| `GET /article/{path}?unit=N#anchor` | Safe reader view with highlighted cited unit |
+| `GET /api/asset/{path}` | Local archive asset (image/css/font/media) |
 
-Both listen on loopback by default. `--host 0.0.0.0` exposes the service on the
-network and is the operator's decision, not a default.
+Example:
 
-## Deploy
+```bash
+curl -s http://127.0.0.1:8080/api/ask \
+  -H 'content-type: application/json' \
+  -d '{"query":"What is aspirin used for?"}' | jq .
+```
 
-Two supported shapes, both offline at runtime.
+## Evaluation / status
 
-### Docker (CPU only)
+Current measured status is documented, not claimed:
+
+- Medicine golden set (`docs/golden-eval.md`): 100% answer rate, 99.6% section accuracy, 100% refusal accuracy, 100% citation validity, 0 invariant violations.
+- Full archive validation (`docs/performance.md`): RSS ~271 MB, no crash in burst test; warm/parallel good; sequential mixed p95 is search-bound on 21M articles (accepted for v0.1, documented).
+- Full-archive drift check (`docs/golden-eval-full.md`): medicine-oriented golden set run against full Wikipedia as a drift check (not a release gate).
+
+## Repository layout
+
+```text
+src/grounded_wiki/   backend (ZIM, extract, retrieve, answer, API, reader)
+web/                 React + Vite UI
+tests/               pytest suite
+scripts/             fetch/bench/eval helpers
+docs/                architecture, plans, evaluation, operations
+deploy/              systemd unit + env example
+data/zim/            local ZIM files (gitignored, not committed)
+data/cache/          local SQLite cache (gitignored)
+```
+
+## Development
+
+```bash
+uv run ruff check .
+uv run mypy
+uv run pytest -q
+npm --prefix web run typecheck
+npm --prefix web run build
+```
+
+## Docker (local)
 
 ```bash
 docker build -t grounded-wiki .
 docker run --rm -p 8080:8080 \
-  -v /srv/grounded-wiki/zim:/data:ro \
-  -v grounded-wiki-cache:/data/cache \
-  grounded-wiki --zim /data/wikipedia_en_all_maxi_2026-08.zim --cache-dir /data/cache --host 0.0.0.0 --port 8080
+  -v /path/to/zim:/data:ro \
+  -v grounded-wiki-cache:/cache \
+  grounded-wiki --zim /data/<archive>.zim --cache-dir /cache --host 0.0.0.0 --port 8080
 ```
 
-The Docker build compiles `web/dist` inside the image. The Python wheel/sdist
-(`uv build`) contains the Python package and license, but **does not bundle the
-built web UI**; for a wheel-only install you must also provide `web/dist` (or run
-from source after `npm --prefix web run build`). Source checkout + Dockerfile
-are the supported v0.1 packaging paths.
+The Docker image builds the web UI inside the image. The Python wheel does not bundle `web/dist`.
 
-For the full archive, also mount a fast cache location with enough space (the
-cache is SQLite, proportional to articles actually opened):
+## Security / privacy notes
 
-The archive is a mounted volume, never baked into the image. The image default is
-`--host 0.0.0.0` *inside the container*; publish it only where you intend.
+- Treat archive HTML/content as untrusted; reader uses sanitization + CSP.
+- Do not expose the service publicly without an explicit auth/reverse-proxy decision.
+- Logs intentionally exclude query strings and article bodies.
+- ZIM files and caches are local data and are gitignored.
 
-### systemd
+## Contributing
 
-`deploy/grounded-wiki.service` and `deploy/grounded-wiki.env.example` are a
-starting point for a Linux host:
-
-1. Install the project at `/opt/grounded-wiki` and run `uv sync` there.
-2. Put the ZIM in `/srv/grounded-wiki/zim/` (read-only for the service).
-3. Copy the unit to `/etc/systemd/system/`, the env file to
-   `/etc/grounded-wiki.env`, then `systemctl daemon-reload && systemctl enable
-   --now grounded-wiki`.
-4. Verify with `curl http://127.0.0.1:8080/api/health` and
-   `journalctl -u grounded-wiki -f` (JSON lines).
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| `no archive configured` | Pass `--zim PATH` or set `GROUNDED_WIKI_ZIM`. |
-| `archive not found` | Path is wrong; `scripts/fetch-zim.sh` downloads an archive. |
-| `no full-text index` | Use a `maxi` archive, or `--allow-no-index` for reader-only. |
-| Every question refuses | Run `--check`; confirm the archive is the medical one, not a test fixture. |
-| Port already in use | Pass `--port 8081`; `--check` reports a busy explicit port as a failure. |
-| UI shows API-only | Build it: `npm --prefix web run build`, or pass `--web-dist`. |
-| Answers cite the wrong section | Re-run `scripts/eval_golden.py`; see `docs/retrieval-tuning.md`. |
-
-## Attribution
-
-Article text is CC BY-SA from the configured Wikipedia snapshot; each citation
-carries the snapshot date and archive UUID. Individual images may have their own
-(non-free) licenses: the archive does not expose per-file license metadata, so the
-UI labels them `unknown` and does not claim a license. Never redistribute ZIM
-assets outside the archive.
-
-## Project layout
-
-```
-src/grounded_wiki/   Python package
-tests/               unit and contract tests
-web/                 React + Vite chat UI, built into web/dist
-scripts/             helper scripts (ZIM fetch, fixtures, evaluation)
-deploy/              systemd unit and environment template
-data/zim/            ZIM archives (git-ignored)
-data/cache/          SQLite unit cache (git-ignored)
-docs/                design notes and plans
-```
-
-## Archive
-
-The archive is not part of the repository. Download it with:
-
-```bash
-scripts/fetch-zim.sh <url> <sha256>
-```
-
-Current phase-1 archive, its size, hashes, and verification status are recorded
-in [docs/archive.md](docs/archive.md). Health checks:
-
-```bash
-uv run python scripts/archive_gate.py data/zim/<archive>.zim
-```
-
-## Release
-
-v0.1 packaging is prepared in-repo (source, Dockerfile local, docs, wheel build).
-Tagging/publishing the release is left to the owner (no remote configured in this
-checkout).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Please also read [`SECURITY.md`](SECURITY.md) for reporting security issues.
 
 ## License
 
 Grounded Wiki — Copyright (c) 2026 Bogdan Merza.
 
-GPL-3.0-or-later, required because the app links against `libzim`. See
-[`LICENSE`](LICENSE). Source is intended to be distributed with the application
-so the GPL-3.0 source-availability obligation is met.
+Licensed under **GPL-3.0-or-later**. See [`LICENSE`](LICENSE).

@@ -25,3 +25,9 @@ data/cache/*
 
 # Local env
 .env
+.idea/
+android/
+
+# Local artifacts
+/tmp/
+*.log

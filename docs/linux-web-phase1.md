@@ -25,7 +25,7 @@ are built so they can be reused inside a WebView.
 - Android application.
 - Authentication, multi-user, remote access.
 - Content download/update management.
-- Maps, education, AI modules from NOMAD.
+- Maps, education modules, and online AI modules.
 
 ---
 

@@ -13,7 +13,7 @@ the commands below are the expected path.
 Example archives:
 
 - Medicine (small): `data/zim/wikipedia_en_medicine_maxi_2026-10.zim`
-- Full English Wikipedia: `/Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim`
+- Full English Wikipedia: `/path/to/wikipedia_en_all_maxi_2026-08.zim`
 
 ## 1. Install
 

@@ -2,7 +2,7 @@
 
 **Result: FAIL**
 
-- Archive: `/Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim`
+- Archive: `/path/to/wikipedia_en_all_maxi_2026-08.zim`
 - UUID: `50e94998-c1ec-b5e7-ec34-499f1d907c30`
 - Snapshot: 2026-08-25
 - Generated: 2026-12-16 08:46 UTC

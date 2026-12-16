@@ -60,23 +60,23 @@ chunked streaming happens outside the critical section.
 
 ## Full-archive validation (M9, 2026-12-16)
 
-Archive: `/Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim`
+Archive: `/path/to/wikipedia_en_all_maxi_2026-08.zim`
 (`Wikipedia`, 2026-08-25, `eng`, uuid `50e94998-c1ec-b5e7-ec34-499f1d907c30`,
 119 GB, 30,142,521 entries, 21,673,012 articles, 8,469,385 media, fulltext+title
 index). SHA-256 was verified by the operator before this run (not re-verified by
 this script). The archive was not modified.
 
 Hardware/baseline: macOS (Apple Silicon, 16 GB RAM), archive on local mounted
-volume (`/Volumes/Poze`), cache on the same volume
-(`/Volumes/Poze/models/wikipedia/grounded-wiki-cache`, 1.1 TB free reported by
+volume (`/path/to/local-volume`), cache on the same volume
+(`/path/to/grounded-wiki-cache`, 1.1 TB free reported by
 `--check`). Python 3.12.16, libzim 4.1.0.
 
 Command used:
 
 ```bash
 uv run grounded-wiki \
-  --zim /Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim \
-  --cache-dir /Volumes/Poze/models/wikipedia/grounded-wiki-cache \
+  --zim /path/to/wikipedia_en_all_maxi_2026-08.zim \
+  --cache-dir /path/to/grounded-wiki-cache \
   --host 127.0.0.1 --port 8115 --log-level warning
 ```
 
@@ -106,7 +106,7 @@ the extraction/asset tests; no crash observed.
 
 Golden-set evaluation on the full archive was run with the same 250-question
 medicine-oriented golden set (`scripts/eval_golden.py`, cache at
-`/Volumes/Poze/models/wikipedia/grounded-wiki-eval-full-cache`, report
+`/path/to/grounded-wiki-eval-full-cache`, report
 `docs/golden-eval-full.md`). Result: answer rate 90.8%, section accuracy 89.2%,
 citation validity 100%, invariant violations 0; but refusal accuracy 70.0% because
 the medicine-only "out-of-domain" probes (France, Tokyo, Hamlet, speed of light,
