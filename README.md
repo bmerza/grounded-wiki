@@ -14,7 +14,9 @@ for a local v0.1 release candidate.
 - Full archive (`wikipedia_en_all_maxi_2026-08`, 119 GB, 30,142,521 entries):
   83 mixed questions, p50 1637 ms / p95 2478 ms (sequential, cold-ish mix),
   4 parallel clients p50 577 ms / p95 896 ms, 50-request burst (8 workers) 0
-  errors, RSS ~271 MB. See [`docs/performance.md`](docs/performance.md).
+  errors, RSS ~271 MB. Sequential p95 is above the 800 ms stretch target but
+  accepted for v0.1 (search-bound on 21M articles; warm/parallel within target).
+  See [`docs/performance.md`](docs/performance.md).
 
 This is a Linux/local-web phase-1 build. No model generates answer text.
 
@@ -118,6 +120,12 @@ docker run --rm -p 8080:8080 \
   grounded-wiki --zim /data/wikipedia_en_all_maxi_2026-08.zim --cache-dir /data/cache --host 0.0.0.0 --port 8080
 ```
 
+The Docker build compiles `web/dist` inside the image. The Python wheel/sdist
+(`uv build`) contains the Python package and license, but **does not bundle the
+built web UI**; for a wheel-only install you must also provide `web/dist` (or run
+from source after `npm --prefix web run build`). Source checkout + Dockerfile
+are the supported v0.1 packaging paths.
+
 For the full archive, also mount a fast cache location with enough space (the
 cache is SQLite, proportional to articles actually opened):
 
@@ -184,6 +192,12 @@ in [docs/archive.md](docs/archive.md). Health checks:
 ```bash
 uv run python scripts/archive_gate.py data/zim/<archive>.zim
 ```
+
+## Release
+
+v0.1 packaging is prepared in-repo (source, Dockerfile local, docs, wheel build).
+Tagging/publishing the release is left to the owner (no remote configured in this
+checkout).
 
 ## License
 

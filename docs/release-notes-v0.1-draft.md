@@ -56,8 +56,10 @@ See `docs/performance.md`.
 - **Refusal threshold default is 0.55** (raised from 0.45 during M7 tuning; kept by
   product decision because it improved section precision without regressing the golden set).
 - **Full-archive sequential p95** is above the 800 ms stretch target on mixed cold-ish
-  queries because Xapian search dominates on 21M articles; warm/parallel/burst latencies
-  are much lower. This is a v0.2 performance item, not a grounding defect.
+  queries because Xapian search dominates on 21M articles (measured 2478 ms p95); warm
+  p50 91 ms and 4-parallel p95 896 ms. Accepted for v0.1 by product decision (2026-12-16);
+  tracked as a v0.2 performance item (narrower search/prewarm/process pool), not a
+  grounding defect.
 - **Per-image license metadata is not exposed by the ZIM**; UI shows `unknown` unless
   metadata is available. Article text is CC BY-SA; snapshot date/UUID are shown.
 - **English only**. No maps, no training, no Android packaging in v0.1.
@@ -75,6 +77,14 @@ question, the API returns an explicit refusal with nearby articles when availabl
 - Keep one archive version at a time. The cache DB is invalidated by archive UUID.
 - Use `--check` before first serve and after archive replacement.
 - Do not expose the service publicly without an explicit reverse-proxy/auth decision.
+
+## Packaging notes
+
+- Supported v0.1 packaging paths: source checkout (with `npm --prefix web run build`)
+  and the local CPU-only `Dockerfile` (builds `web/dist` in-image).
+- The Python wheel/sdist (`uv build`) ships the Python package + license metadata but
+  does **not** bundle `web/dist`; wheel-only installs need `web/dist` provided separately
+  or should use source/Docker. Release tagging/publishing is owner-managed.
 
 ## Not in v0.1
 

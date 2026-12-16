@@ -104,11 +104,20 @@ return 422; empty/NUL/control-char queries return 422; oversize query returns
 Huge-image and malformed-table cases are bounded by archive-reader behavior and
 the extraction/asset tests; no crash observed.
 
-Decision / note: RSS and crash-safety acceptance are met. Sequential mixed p95 on
-the 119 GB archive is above the 800 ms stretch target because full-archive
-Xapian search dominates; parallel/burst and warm-cache latencies are well below
-it for warmed working sets. This is recorded as a v0.2 performance item (narrower
-search, prewarm, or process pool) — not a correctness or grounding defect.
+Golden-set evaluation on the full archive was started with the same 250-question
+medicine-oriented golden set (`scripts/eval_golden.py`, cache at
+`/Volumes/Poze/models/wikipedia/grounded-wiki-eval-full-cache`). It is useful as a
+drift check, but it is **not a release gate** for the full archive because the
+questions are intentionally medicine-focused while the full archive contains many
+more distractors; expect lower section/answer rates than the medicine-archive
+golden run. The medicine-archive golden metrics remain the calibrated quality gate.
+
+Decision / note (accepted by Bogdan Merza, 2026-12-16): RSS and crash-safety
+acceptance are met. Sequential mixed p95 on the 119 GB archive is above the 800 ms
+stretch target because full-archive Xapian search dominates; parallel/burst and
+warm-cache latencies are well below it for warmed working sets. **Accepted for
+v0.1** as a known performance characteristic; recorded as a v0.2 performance item
+(narrower search, prewarm, or process pool) — not a correctness or grounding defect.
 
 ## Consequences for the design
 
