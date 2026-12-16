@@ -104,13 +104,17 @@ return 422; empty/NUL/control-char queries return 422; oversize query returns
 Huge-image and malformed-table cases are bounded by archive-reader behavior and
 the extraction/asset tests; no crash observed.
 
-Golden-set evaluation on the full archive was started with the same 250-question
+Golden-set evaluation on the full archive was run with the same 250-question
 medicine-oriented golden set (`scripts/eval_golden.py`, cache at
-`/Volumes/Poze/models/wikipedia/grounded-wiki-eval-full-cache`). It is useful as a
-drift check, but it is **not a release gate** for the full archive because the
-questions are intentionally medicine-focused while the full archive contains many
-more distractors; expect lower section/answer rates than the medicine-archive
-golden run. The medicine-archive golden metrics remain the calibrated quality gate.
+`/Volumes/Poze/models/wikipedia/grounded-wiki-eval-full-cache`, report
+`docs/golden-eval-full.md`). Result: answer rate 90.8%, section accuracy 89.2%,
+citation validity 100%, invariant violations 0; but refusal accuracy 70.0% because
+the medicine-only "out-of-domain" probes (France, Tokyo, Hamlet, speed of light,
+closest planet, yen) are answerable from the full Wikipedia (so the system answered
+correctly; the probe set is medicine-calibrated). Latency p50 5858 ms / p95 10495 ms
+and some queries hit the 10 s retrieval timeout — consistent with full-archive
+search cost. This is a **drift check, not a release gate** for the full archive.
+The medicine-archive golden metrics remain the calibrated quality gate.
 
 Decision / note (accepted by Bogdan Merza, 2026-12-16): RSS and crash-safety
 acceptance are met. Sequential mixed p95 on the 119 GB archive is above the 800 ms

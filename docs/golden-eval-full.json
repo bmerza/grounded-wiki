@@ -1,0 +1,4104 @@
+{
+  "archive": "/Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim",
+  "uuid": "50e94998-c1ec-b5e7-ec34-499f1d907c30",
+  "snapshot": "2026-08-25",
+  "generated": "2026-12-16 08:46 UTC",
+  "questions": 250,
+  "answered": 227,
+  "section_hits": 223,
+  "answer_rate": 0.908,
+  "section_accuracy": 0.892,
+  "refusals": 20,
+  "refusal_accuracy": 0.7,
+  "adversarial": 5,
+  "adversarial_correct": 1,
+  "invariant_checks": 663,
+  "link_checks": 663,
+  "violations": [],
+  "p50_ms": 5857.7,
+  "p95_ms": 10495.1,
+  "max_ms": 545983.2,
+  "peak_rss_mb": 288.4,
+  "rows": [
+    {
+      "question": "What are the signs and symptoms of Diabetes?",
+      "target_path": "Diabetes",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 545983.2,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Type 1 diabetes?",
+      "target_path": "Type_1_diabetes",
+      "target_section": "Causes",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 108178.6,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Type 2 diabetes?",
+      "target_path": "Type_2_diabetes",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10185.3,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Prediabetes?",
+      "target_path": "Prediabetes",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Prediabetes#4",
+        "Prediabetes#5"
+      ],
+      "units": 2,
+      "latency_ms": 6733.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Hypertension?",
+      "target_path": "Hypertension",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hypertension#4",
+        "Hypertension#5",
+        "Orthostatic_hypertension#8"
+      ],
+      "units": 3,
+      "latency_ms": 8251.6,
+      "error": null
+    },
+    {
+      "question": "What causes Hypotension?",
+      "target_path": "Hypotension",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hypotension#32",
+        "Hypotension#34",
+        "Orthostatic_hypotension#9"
+      ],
+      "units": 3,
+      "latency_ms": 4734.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Myocardial infarction?",
+      "target_path": "Myocardial_infarction",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Myocardial_infarction#7",
+        "Myocardial_infarction#8",
+        "Myocardial_rupture#2"
+      ],
+      "units": 3,
+      "latency_ms": 5776.4,
+      "error": null
+    },
+    {
+      "question": "What causes Stroke?",
+      "target_path": "Stroke",
+      "target_section": "Causes",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10050.4,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Heart failure?",
+      "target_path": "Heart_failure",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Heart_failure#8",
+        "Heart_failure#9",
+        "Acute_decompensated_heart_failure#2"
+      ],
+      "units": 3,
+      "latency_ms": 7773.0,
+      "error": null
+    },
+    {
+      "question": "What causes Atrial fibrillation?",
+      "target_path": "Atrial_fibrillation",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Atrial_fibrillation#14",
+        "Atrial_fibrillation#15",
+        "Familial_atrial_fibrillation#1"
+      ],
+      "units": 3,
+      "latency_ms": 7759.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Angina?",
+      "target_path": "Angina",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Angina#16",
+        "Angina#17",
+        "Microvascular_angina#4"
+      ],
+      "units": 3,
+      "latency_ms": 4244.6,
+      "error": null
+    },
+    {
+      "question": "What causes Aortic stenosis?",
+      "target_path": "Aortic_stenosis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Aortic_stenosis#18",
+        "Aortic_stenosis#19",
+        "Aortic_valvuloplasty#0"
+      ],
+      "units": 3,
+      "latency_ms": 5582.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Pericarditis?",
+      "target_path": "Pericarditis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pericarditis#3",
+        "Pericarditis#4",
+        "Purulent_pericarditis#5"
+      ],
+      "units": 3,
+      "latency_ms": 3581.3,
+      "error": null
+    },
+    {
+      "question": "What causes Deep vein thrombosis?",
+      "target_path": "Deep_vein_thrombosis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Deep_vein_thrombosis#24",
+        "Deep_vein_thrombosis#25",
+        "Deep_vein#1"
+      ],
+      "units": 3,
+      "latency_ms": 7692.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Pulmonary embolism?",
+      "target_path": "Pulmonary_embolism",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pulmonary_embolism#4",
+        "Pulmonary_embolism#5"
+      ],
+      "units": 2,
+      "latency_ms": 6476.9,
+      "error": null
+    },
+    {
+      "question": "What causes Asthma?",
+      "target_path": "Asthma",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Asthma#23",
+        "Asthma#17",
+        "Yokkaichi_asthma#9"
+      ],
+      "units": 3,
+      "latency_ms": 6049.5,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Chronic obstructive pulmonary disease?",
+      "target_path": "Chronic_obstructive_pulmonary_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Chronic_obstructive_pulmonary_disease#6",
+        "Chronic_obstructive_pulmonary_disease#7",
+        "Acute_exacerbation_of_chronic_obstructive_pulmonary_disease#3"
+      ],
+      "units": 3,
+      "latency_ms": 6314.3,
+      "error": null
+    },
+    {
+      "question": "What causes Pneumonia?",
+      "target_path": "Pneumonia",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pneumonia#24",
+        "Pneumonia#17",
+        "Community-acquired_pneumonia#31"
+      ],
+      "units": 3,
+      "latency_ms": 7079.0,
+      "error": null
+    },
+    {
+      "question": "What causes Bronchitis?",
+      "target_path": "Bronchitis",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Bronchitis#6",
+        "Bronchitis#15",
+        "Acute_bronchitis#5"
+      ],
+      "units": 3,
+      "latency_ms": 4514.2,
+      "error": null
+    },
+    {
+      "question": "What causes Tuberculosis?",
+      "target_path": "Tuberculosis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Tuberculosis#39",
+        "Tuberculosis#38",
+        "Piscine_tuberculosis#1"
+      ],
+      "units": 3,
+      "latency_ms": 9149.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of COVID-19?",
+      "target_path": "COVID-19",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10495.1,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "How is Influenza diagnosed?",
+      "target_path": "Influenza",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Influenza#65",
+        "Influenza#66",
+        "Avian_influenza#0"
+      ],
+      "units": 3,
+      "latency_ms": 7449.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Common cold?",
+      "target_path": "Common_cold",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10120.6,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Bronchiolitis?",
+      "target_path": "Bronchiolitis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Bronchiolitis#22",
+        "Bronchiolitis#24",
+        "Bronchiolitis_obliterans#16"
+      ],
+      "units": 3,
+      "latency_ms": 4074.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Cystic fibrosis?",
+      "target_path": "Cystic_fibrosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cystic_fibrosis#5",
+        "Cystic_fibrosis#6",
+        "Cystic_fibrosis_and_race#6"
+      ],
+      "units": 3,
+      "latency_ms": 4394.8,
+      "error": null
+    },
+    {
+      "question": "What causes Sleep apnea?",
+      "target_path": "Sleep_apnea",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Sleep_apnea#8",
+        "Sleep_apnea#9",
+        "Sleep#4"
+      ],
+      "units": 3,
+      "latency_ms": 7185.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Anemia?",
+      "target_path": "Anemia",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Anemia#8",
+        "Anemia#9",
+        "Nutritional_anemia#10"
+      ],
+      "units": 3,
+      "latency_ms": 8184.7,
+      "error": null
+    },
+    {
+      "question": "What causes Iron-deficiency anemia?",
+      "target_path": "Iron-deficiency_anemia",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Iron-deficiency_anemia#23",
+        "Iron-deficiency_anemia#24"
+      ],
+      "units": 2,
+      "latency_ms": 5753.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Sickle cell disease?",
+      "target_path": "Sickle_cell_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Sickle_cell_disease#8",
+        "Sickle_cell_disease#9",
+        "Sickle_cell_trait#2"
+      ],
+      "units": 3,
+      "latency_ms": 8224.7,
+      "error": null
+    },
+    {
+      "question": "How is Thalassemia diagnosed?",
+      "target_path": "Thalassemia",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Thalassemia#53",
+        "Thalassemia#55",
+        "Beta_thalassemia#35"
+      ],
+      "units": 3,
+      "latency_ms": 9551.5,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Haemophilia?",
+      "target_path": "Haemophilia",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Haemophilia#6",
+        "Haemophilia#7",
+        "Haemophilia_B#3"
+      ],
+      "units": 3,
+      "latency_ms": 6007.5,
+      "error": null
+    },
+    {
+      "question": "What causes Leukemia?",
+      "target_path": "Leukemia",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Leukemia#45",
+        "Leukemia#34",
+        "Subleukemic_leukemia#2"
+      ],
+      "units": 3,
+      "latency_ms": 8227.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Lymphoma?",
+      "target_path": "Lymphoma",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lymphoma#5",
+        "Lymphoma#6",
+        "Indolent_lymphoma#4"
+      ],
+      "units": 3,
+      "latency_ms": 9523.2,
+      "error": null
+    },
+    {
+      "question": "What causes Multiple myeloma?",
+      "target_path": "Multiple_myeloma",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 15032.6,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Breast cancer?",
+      "target_path": "Breast_cancer",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10007.5,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Lung cancer?",
+      "target_path": "Lung_cancer",
+      "target_section": "Causes",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10063.5,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Colorectal cancer?",
+      "target_path": "Colorectal_cancer",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Colorectal_cancer#3",
+        "Colorectal_cancer#4",
+        "Hereditary_nonpolyposis_colorectal_cancer#6"
+      ],
+      "units": 3,
+      "latency_ms": 6846.0,
+      "error": null
+    },
+    {
+      "question": "What causes Prostate cancer?",
+      "target_path": "Prostate_cancer",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Prostate_cancer#49",
+        "Prostate_cancer#50",
+        "Prostate#40"
+      ],
+      "units": 3,
+      "latency_ms": 6083.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Skin cancer?",
+      "target_path": "Skin_cancer",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Skin_cancer#11",
+        "Skin_cancer#12",
+        "Skin_cancer_in_horses#3"
+      ],
+      "units": 3,
+      "latency_ms": 4111.2,
+      "error": null
+    },
+    {
+      "question": "What causes Melanoma?",
+      "target_path": "Melanoma",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Melanoma#17",
+        "Melanoma#18",
+        "Amelanotic_melanoma#6"
+      ],
+      "units": 3,
+      "latency_ms": 7876.3,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Cervical cancer?",
+      "target_path": "Cervical_cancer",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cervical_cancer#5",
+        "Cervical_cancer#6",
+        "Cervical_polyp#2"
+      ],
+      "units": 3,
+      "latency_ms": 5439.0,
+      "error": null
+    },
+    {
+      "question": "What causes Ovarian cancer?",
+      "target_path": "Ovarian_cancer",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ovarian_cancer#25",
+        "Ovarian_cancer#12",
+        "Ovarian_cyst#104"
+      ],
+      "units": 3,
+      "latency_ms": 9089.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Pancreatic cancer?",
+      "target_path": "Pancreatic_cancer",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pancreatic_cancer#23",
+        "Pancreatic_cancer#24",
+        "Pancreatic_tumor#7"
+      ],
+      "units": 3,
+      "latency_ms": 6955.2,
+      "error": null
+    },
+    {
+      "question": "What causes Stomach cancer?",
+      "target_path": "Stomach_cancer",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Stomach_cancer#14",
+        "Stomach_cancer#16",
+        "Stomach#55"
+      ],
+      "units": 3,
+      "latency_ms": 9237.8,
+      "error": null
+    },
+    {
+      "question": "What causes Liver cancer?",
+      "target_path": "Liver_cancer",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Liver_cancer#18",
+        "Liver_cancer#19",
+        "Liver#70"
+      ],
+      "units": 3,
+      "latency_ms": 8131.1,
+      "error": null
+    },
+    {
+      "question": "What causes Brain tumor?",
+      "target_path": "Brain_tumor",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Brain_tumor#17",
+        "Brain_tumor#18",
+        "Cerebral_edema#10"
+      ],
+      "units": 3,
+      "latency_ms": 7304.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Hypothyroidism?",
+      "target_path": "Hypothyroidism",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hypothyroidism#4",
+        "Hypothyroidism#6",
+        "Congenital_hypothyroidism#4"
+      ],
+      "units": 3,
+      "latency_ms": 6390.9,
+      "error": null
+    },
+    {
+      "question": "What causes Hyperthyroidism?",
+      "target_path": "Hyperthyroidism",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hyperthyroidism#16",
+        "Hyperthyroidism#17",
+        "Feline_hyperthyroidism#3"
+      ],
+      "units": 3,
+      "latency_ms": 5646.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Graves' disease?",
+      "target_path": "Graves'_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Graves'_disease#5",
+        "Graves'_disease#4",
+        "Graves'_ophthalmopathy#4"
+      ],
+      "units": 3,
+      "latency_ms": 5573.3,
+      "error": null
+    },
+    {
+      "question": "What causes Hashimoto's thyroiditis?",
+      "target_path": "Hashimoto's_thyroiditis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hashimoto's_thyroiditis#12",
+        "Hashimoto's_thyroiditis#13",
+        "Hashimoto's_encephalopathy#20"
+      ],
+      "units": 3,
+      "latency_ms": 4450.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Cushing's syndrome?",
+      "target_path": "Cushing's_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cushing's_syndrome#7",
+        "Cushing's_syndrome#8",
+        "Cushing's_syndrome_(veterinary)#7"
+      ],
+      "units": 3,
+      "latency_ms": 5330.5,
+      "error": null
+    },
+    {
+      "question": "What causes Addison's disease?",
+      "target_path": "Addison's_disease",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Addison's_disease#23",
+        "Addison's_disease#24"
+      ],
+      "units": 2,
+      "latency_ms": 6641.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Diabetes insipidus?",
+      "target_path": "Diabetes_insipidus",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Diabetes_insipidus#8",
+        "Diabetes_insipidus#9"
+      ],
+      "units": 2,
+      "latency_ms": 216.9,
+      "error": null
+    },
+    {
+      "question": "How is Obesity treated?",
+      "target_path": "Obesity",
+      "target_section": "Management",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Obesity#90",
+        "Obesity#91",
+        "Childhood_obesity#72"
+      ],
+      "units": 3,
+      "latency_ms": 9121.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Metabolic syndrome?",
+      "target_path": "Metabolic_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Metabolic_syndrome#3",
+        "Metabolic_syndrome#4",
+        "Equine_metabolic_syndrome#8"
+      ],
+      "units": 3,
+      "latency_ms": 6086.1,
+      "error": null
+    },
+    {
+      "question": "What causes Osteoporosis?",
+      "target_path": "Osteoporosis",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Osteoporosis#32",
+        "Osteoporosis#33",
+        "Juvenile_osteoporosis#2"
+      ],
+      "units": 3,
+      "latency_ms": 8407.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Osteoarthritis?",
+      "target_path": "Osteoarthritis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Osteoarthritis#5",
+        "Osteoarthritis#6",
+        "Wrist_osteoarthritis#17"
+      ],
+      "units": 3,
+      "latency_ms": 6387.8,
+      "error": null
+    },
+    {
+      "question": "What causes Rheumatoid arthritis?",
+      "target_path": "Rheumatoid_arthritis",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rheumatoid_arthritis#39",
+        "Rheumatoid_arthritis#1",
+        "Rheumatoid_vasculitis#4"
+      ],
+      "units": 3,
+      "latency_ms": 8435.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Gout?",
+      "target_path": "Gout",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Gout#6",
+        "Gout#7",
+        "Gout_suppressants#32"
+      ],
+      "units": 3,
+      "latency_ms": 5335.5,
+      "error": null
+    },
+    {
+      "question": "What causes Lupus?",
+      "target_path": "Lupus",
+      "target_section": "Causes",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10494.8,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Multiple sclerosis?",
+      "target_path": "Multiple_sclerosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Multiple_sclerosis#6",
+        "Multiple_sclerosis#7",
+        "Malignant_multiple_sclerosis#3"
+      ],
+      "units": 3,
+      "latency_ms": 6922.9,
+      "error": null
+    },
+    {
+      "question": "What causes Parkinson's disease?",
+      "target_path": "Parkinson's_disease",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Parkinson's_disease#23",
+        "Parkinson's_disease#24",
+        "Causes_of_Parkinson's_disease#29"
+      ],
+      "units": 3,
+      "latency_ms": 8181.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Alzheimer's disease?",
+      "target_path": "Alzheimer's_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Alzheimer's_disease#5",
+        "Alzheimer's_disease#8",
+        "Early-onset_Alzheimer's_disease#3"
+      ],
+      "units": 3,
+      "latency_ms": 7983.5,
+      "error": null
+    },
+    {
+      "question": "What causes Epilepsy?",
+      "target_path": "Epilepsy",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Epilepsy#29",
+        "Epilepsy#30",
+        "Occipital_epilepsy#10"
+      ],
+      "units": 3,
+      "latency_ms": 8028.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Migraine?",
+      "target_path": "Migraine",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Migraine#6",
+        "Migraine#7",
+        "Hemiplegic_migraine#1"
+      ],
+      "units": 3,
+      "latency_ms": 5890.5,
+      "error": null
+    },
+    {
+      "question": "What causes Schizophrenia?",
+      "target_path": "Schizophrenia",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": false,
+      "citations": [
+        "Schizophrenia#29",
+        "Schizophrenia#30",
+        "Childhood_schizophrenia#21"
+      ],
+      "units": 3,
+      "latency_ms": 9431.5,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Bipolar disorder?",
+      "target_path": "Bipolar_disorder",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Bipolar_disorder#6",
+        "Bipolar_disorder#7",
+        "Bipolar_I_disorder#1"
+      ],
+      "units": 3,
+      "latency_ms": 4935.3,
+      "error": null
+    },
+    {
+      "question": "What causes Major depressive disorder?",
+      "target_path": "Major_depressive_disorder",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10278.4,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Anxiety disorder?",
+      "target_path": "Anxiety_disorder",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Anxiety_disorder#19",
+        "Anxiety_disorder#0",
+        "Anxiety#46"
+      ],
+      "units": 3,
+      "latency_ms": 7776.7,
+      "error": null
+    },
+    {
+      "question": "What causes Obsessive\u2013compulsive disorder?",
+      "target_path": "Obsessive\u2013compulsive_disorder",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Obsessive\u2013compulsive_disorder#35",
+        "Obsessive\u2013compulsive_disorder#36",
+        "Obsessive\u2013compulsive_personality_disorder#14"
+      ],
+      "units": 3,
+      "latency_ms": 7364.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Post-traumatic stress disorder?",
+      "target_path": "Post-traumatic_stress_disorder",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Post-traumatic_stress_disorder#6",
+        "Post-traumatic_stress_disorder#7",
+        "Childbirth-related_post-traumatic_stress_disorder#1"
+      ],
+      "units": 3,
+      "latency_ms": 8946.5,
+      "error": null
+    },
+    {
+      "question": "How is Autism diagnosed?",
+      "target_path": "Autism",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Autism#61",
+        "Autism#62",
+        "Autism_Speaks#1"
+      ],
+      "units": 3,
+      "latency_ms": 9380.5,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Attention deficit hyperactivity disorder?",
+      "target_path": "Attention_deficit_hyperactivity_disorder",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Attention_deficit_hyperactivity_disorder#4",
+        "Attention_deficit_hyperactivity_disorder#5",
+        "Adult_attention_deficit_hyperactivity_disorder#23"
+      ],
+      "units": 3,
+      "latency_ms": 7390.2,
+      "error": null
+    },
+    {
+      "question": "What causes Anorexia?",
+      "target_path": "Anorexia",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Anorexia_(symptom)#88",
+        "Anorexia_(symptom)#89",
+        "Anorexia#65"
+      ],
+      "units": 3,
+      "latency_ms": 5962.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Bulimia?",
+      "target_path": "Bulimia",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Bulimia#5",
+        "Bulimia#6",
+        "Bulimia_Test-Revised#0"
+      ],
+      "units": 3,
+      "latency_ms": 7390.1,
+      "error": null
+    },
+    {
+      "question": "What causes Insomnia?",
+      "target_path": "Insomnia",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Insomnia#24",
+        "Insomnia#25",
+        "Fatal_insomnia#9"
+      ],
+      "units": 3,
+      "latency_ms": 10122.0,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Narcolepsy?",
+      "target_path": "Narcolepsy",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Narcolepsy#6",
+        "Narcolepsy#7",
+        "Pediatric_narcolepsy#8"
+      ],
+      "units": 3,
+      "latency_ms": 5951.6,
+      "error": null
+    },
+    {
+      "question": "What causes Meningitis?",
+      "target_path": "Meningitis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Meningitis#16",
+        "Meningitis#22",
+        "Viral_meningitis#8"
+      ],
+      "units": 3,
+      "latency_ms": 4004.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Encephalitis?",
+      "target_path": "Encephalitis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Encephalitis#3",
+        "Encephalitis#4",
+        "Japanese_encephalitis#4"
+      ],
+      "units": 3,
+      "latency_ms": 7222.8,
+      "error": null
+    },
+    {
+      "question": "What causes Sepsis?",
+      "target_path": "Sepsis",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10064.4,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Septic shock?",
+      "target_path": "Septic_shock",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Septic_shock#30",
+        "Septic_shock#31",
+        "Septic_abortion#15"
+      ],
+      "units": 3,
+      "latency_ms": 4564.7,
+      "error": null
+    },
+    {
+      "question": "What causes Malaria?",
+      "target_path": "Malaria",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10008.8,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Dengue fever?",
+      "target_path": "Dengue_fever",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 12624.2,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Yellow fever?",
+      "target_path": "Yellow_fever",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 13686.5,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Ebola?",
+      "target_path": "Ebola",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ebola#5",
+        "Ebola#6"
+      ],
+      "units": 2,
+      "latency_ms": 6958.5,
+      "error": null
+    },
+    {
+      "question": "How is HIV/AIDS diagnosed?",
+      "target_path": "HIV/AIDS",
+      "target_section": "Diagnosis",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 11484.1,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Hepatitis B?",
+      "target_path": "Hepatitis_B",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 12744.6,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "How is Hepatitis C diagnosed?",
+      "target_path": "Hepatitis_C",
+      "target_section": "Diagnosis",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 12338.4,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Cirrhosis?",
+      "target_path": "Cirrhosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cirrhosis#7",
+        "Cirrhosis#8",
+        "Familial_cirrhosis#0"
+      ],
+      "units": 3,
+      "latency_ms": 8771.6,
+      "error": null
+    },
+    {
+      "question": "What causes Pancreatitis?",
+      "target_path": "Pancreatitis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pancreatitis#9",
+        "Pancreatitis#11",
+        "Pancreatitis_(veterinary)#5"
+      ],
+      "units": 3,
+      "latency_ms": 8301.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Appendicitis?",
+      "target_path": "Appendicitis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Appendicitis#5",
+        "Appendicitis#15"
+      ],
+      "units": 2,
+      "latency_ms": 6805.6,
+      "error": null
+    },
+    {
+      "question": "What causes Cholecystitis?",
+      "target_path": "Cholecystitis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cholecystitis#16",
+        "Cholecystitis#17"
+      ],
+      "units": 2,
+      "latency_ms": 8379.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Gastritis?",
+      "target_path": "Gastritis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Gastritis#12",
+        "Gastritis#13",
+        "Atrophic_gastritis#2"
+      ],
+      "units": 3,
+      "latency_ms": 5354.3,
+      "error": null
+    },
+    {
+      "question": "What causes Peptic ulcer disease?",
+      "target_path": "Peptic_ulcer_disease",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Peptic_ulcer_disease#27",
+        "Peptic_ulcer_disease#28",
+        "Acid_peptic_diseases#2"
+      ],
+      "units": 3,
+      "latency_ms": 8334.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Crohn's disease?",
+      "target_path": "Crohn's_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Crohn's_disease#6",
+        "Crohn's_disease#7",
+        "Vulvar_Crohn's_disease#4"
+      ],
+      "units": 3,
+      "latency_ms": 5857.7,
+      "error": null
+    },
+    {
+      "question": "What causes Ulcerative colitis?",
+      "target_path": "Ulcerative_colitis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ulcerative_colitis#46",
+        "Ulcerative_colitis#47",
+        "Management_of_ulcerative_colitis#61"
+      ],
+      "units": 3,
+      "latency_ms": 4544.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Irritable bowel syndrome?",
+      "target_path": "Irritable_bowel_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10259.2,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Coeliac disease?",
+      "target_path": "Coeliac_disease",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Coeliac_disease#19",
+        "Coeliac_disease#20",
+        "Coeliac_UK#1"
+      ],
+      "units": 3,
+      "latency_ms": 7445.8,
+      "error": null
+    },
+    {
+      "question": "What causes Constipation?",
+      "target_path": "Constipation",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Constipation#24",
+        "Constipation#14",
+        "Functional_constipation#7"
+      ],
+      "units": 3,
+      "latency_ms": 4703.9,
+      "error": null
+    },
+    {
+      "question": "How is Diarrhea diagnosed?",
+      "target_path": "Diarrhea",
+      "target_section": "Diagnostic approach",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Diarrhea#61",
+        "Diarrhea#62",
+        "Wilderness-acquired_diarrhea#6"
+      ],
+      "units": 3,
+      "latency_ms": 8973.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Gastroenteritis?",
+      "target_path": "Gastroenteritis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Gastroenteritis#5",
+        "Gastroenteritis#6",
+        "Hemorrhagic_gastroenteritis#2"
+      ],
+      "units": 3,
+      "latency_ms": 9404.9,
+      "error": null
+    },
+    {
+      "question": "How can Foodborne illness be prevented?",
+      "target_path": "Foodborne_illness",
+      "target_section": "Prevention",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Foodborne_illness#208",
+        "Foodborne_illness#209",
+        "STOP_Foodborne_Illness#0"
+      ],
+      "units": 3,
+      "latency_ms": 8342.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Kidney failure?",
+      "target_path": "Kidney_failure",
+      "target_section": "Signs and symptoms",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10057.2,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What causes Chronic kidney disease?",
+      "target_path": "Chronic_kidney_disease",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Chronic_kidney_disease#28",
+        "Chronic_kidney_disease#18",
+        "Chronic_kidney_disease_in_cats#14"
+      ],
+      "units": 3,
+      "latency_ms": 6483.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Kidney stone disease?",
+      "target_path": "Kidney_stone_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Kidney_stone_disease#6",
+        "Kidney_stone_disease#7",
+        "Pelvic_kidney#4"
+      ],
+      "units": 3,
+      "latency_ms": 7538.4,
+      "error": null
+    },
+    {
+      "question": "What causes Urinary tract infection?",
+      "target_path": "Urinary_tract_infection",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Urinary_tract_infection#11",
+        "Urinary_tract_infection#12",
+        "Lower_urinary_tract_symptoms#23"
+      ],
+      "units": 3,
+      "latency_ms": 8237.3,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Pyelonephritis?",
+      "target_path": "Pyelonephritis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Pyelonephritis#5",
+        "Pyelonephritis#6"
+      ],
+      "units": 2,
+      "latency_ms": 4138.2,
+      "error": null
+    },
+    {
+      "question": "What causes Benign prostatic hyperplasia?",
+      "target_path": "Benign_prostatic_hyperplasia",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Benign_prostatic_hyperplasia#9",
+        "Benign_prostatic_hyperplasia#10",
+        "Surgery_for_benign_prostatic_hyperplasia#16"
+      ],
+      "units": 3,
+      "latency_ms": 7507.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Endometriosis?",
+      "target_path": "Endometriosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Endometriosis#15",
+        "Endometriosis#16",
+        "Thoracic_endometriosis#1"
+      ],
+      "units": 3,
+      "latency_ms": 5256.7,
+      "error": null
+    },
+    {
+      "question": "What causes Polyendocrine metabolic ovarian syndrome?",
+      "target_path": "Polyendocrine_metabolic_ovarian_syndrome",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Polyendocrine_metabolic_ovarian_syndrome#23",
+        "Polyendocrine_metabolic_ovarian_syndrome#24"
+      ],
+      "units": 2,
+      "latency_ms": 5543.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Menopause?",
+      "target_path": "Menopause",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Menopause#11",
+        "Menopause#12",
+        "Menopause_Caf\u00e9#7"
+      ],
+      "units": 3,
+      "latency_ms": 6543.3,
+      "error": null
+    },
+    {
+      "question": "What causes Pre-eclampsia?",
+      "target_path": "Pre-eclampsia",
+      "target_section": "Causes",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10039.6,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What are the signs and symptoms of Eclampsia?",
+      "target_path": "Eclampsia",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Eclampsia#5",
+        "Eclampsia#6"
+      ],
+      "units": 2,
+      "latency_ms": 1357.3,
+      "error": null
+    },
+    {
+      "question": "How is Gestational diabetes treated?",
+      "target_path": "Gestational_diabetes",
+      "target_section": "Management",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Gestational_diabetes#83",
+        "Gestational_diabetes#84",
+        "Gestational_pemphigoid#9"
+      ],
+      "units": 3,
+      "latency_ms": 6383.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Ectopic pregnancy?",
+      "target_path": "Ectopic_pregnancy",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ectopic_pregnancy#5",
+        "Ectopic_pregnancy#6",
+        "Ectopic_decidua#1"
+      ],
+      "units": 3,
+      "latency_ms": 6602.7,
+      "error": null
+    },
+    {
+      "question": "What causes Miscarriage?",
+      "target_path": "Miscarriage",
+      "target_section": "Risk factors",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Miscarriage#47",
+        "Miscarriage#49",
+        "Early_pregnancy_loss#106"
+      ],
+      "units": 3,
+      "latency_ms": 7846.5,
+      "error": null
+    },
+    {
+      "question": "What causes Infertility?",
+      "target_path": "Infertility",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Infertility#23",
+        "Infertility#40",
+        "Female_infertility#4"
+      ],
+      "units": 3,
+      "latency_ms": 5130.9,
+      "error": null
+    },
+    {
+      "question": "What causes Syphilis?",
+      "target_path": "Syphilis",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Syphilis#23",
+        "Syphilis#24",
+        "Meningeal_syphilis#0"
+      ],
+      "units": 3,
+      "latency_ms": 9880.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Gonorrhea?",
+      "target_path": "Gonorrhea",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Gonorrhea#4",
+        "Gonorrhea#5",
+        "Gonorrhea_(song)#0"
+      ],
+      "units": 3,
+      "latency_ms": 5065.7,
+      "error": null
+    },
+    {
+      "question": "How is Chlamydia diagnosed?",
+      "target_path": "Chlamydia",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Chlamydia#22",
+        "Chlamydia#23",
+        "Chlamydia_(bacterium)#112"
+      ],
+      "units": 3,
+      "latency_ms": 5496.9,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Herpes?",
+      "target_path": "Herpes",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Herpes#9",
+        "Herpes#10",
+        "Genital_herpes#7"
+      ],
+      "units": 3,
+      "latency_ms": 5119.4,
+      "error": null
+    },
+    {
+      "question": "How is Human papillomavirus infection diagnosed?",
+      "target_path": "Human_papillomavirus_infection",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Human_papillomavirus_infection#97",
+        "Human_papillomavirus_infection#98",
+        "Human#0"
+      ],
+      "units": 3,
+      "latency_ms": 4069.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Acne?",
+      "target_path": "Acne",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Acne#8",
+        "Acne#9",
+        "Acne_cosmetica#2"
+      ],
+      "units": 3,
+      "latency_ms": 5721.3,
+      "error": null
+    },
+    {
+      "question": "What causes Psoriasis?",
+      "target_path": "Psoriasis",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Psoriasis#29",
+        "Psoriasis#30",
+        "Inverse_psoriasis#2"
+      ],
+      "units": 3,
+      "latency_ms": 6284.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Dermatitis?",
+      "target_path": "Dermatitis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Dermatitis#6",
+        "Dermatitis#7",
+        "Contact_dermatitis#3"
+      ],
+      "units": 3,
+      "latency_ms": 6075.3,
+      "error": null
+    },
+    {
+      "question": "What causes Basal-cell carcinoma?",
+      "target_path": "Basal-cell_carcinoma",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Basal-cell_carcinoma#10",
+        "Basal-cell_carcinoma#14",
+        "Nevoid_basal-cell_carcinoma_syndrome#15"
+      ],
+      "units": 3,
+      "latency_ms": 9150.0,
+      "error": null
+    },
+    {
+      "question": "How is Squamous-cell carcinoma diagnosed?",
+      "target_path": "Squamous-cell_carcinoma",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Squamous-cell_carcinoma#24",
+        "Squamous-cell_carcinoma#25",
+        "Cutaneous_squamous-cell_carcinoma#34"
+      ],
+      "units": 3,
+      "latency_ms": 1499.9,
+      "error": null
+    },
+    {
+      "question": "What causes Vitiligo?",
+      "target_path": "Vitiligo",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Vitiligo#8",
+        "Vitiligo#9",
+        "Vitiligo_(album)#0"
+      ],
+      "units": 3,
+      "latency_ms": 7517.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Hair loss?",
+      "target_path": "Hair_loss",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hair_loss#7",
+        "Hair_loss#8",
+        "Scarring_hair_loss#2"
+      ],
+      "units": 3,
+      "latency_ms": 6791.8,
+      "error": null
+    },
+    {
+      "question": "What causes Scabies?",
+      "target_path": "Scabies",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Scabies#16",
+        "Scabies#17",
+        "Scabies_(bivalve)#0"
+      ],
+      "units": 3,
+      "latency_ms": 6800.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Dermatophytosis?",
+      "target_path": "Dermatophytosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Dermatophytosis#18",
+        "Dermatophytosis#19",
+        "Deep_dermatophytosis#0"
+      ],
+      "units": 3,
+      "latency_ms": 5048.4,
+      "error": null
+    },
+    {
+      "question": "What causes Tetanus?",
+      "target_path": "Tetanus",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Tetanus#13",
+        "Tetanus#16"
+      ],
+      "units": 2,
+      "latency_ms": 221.4,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Diphtheria?",
+      "target_path": "Diphtheria",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Diphtheria#9",
+        "Diphtheria#10",
+        "Category:Diphtheria#0"
+      ],
+      "units": 3,
+      "latency_ms": 4323.3,
+      "error": null
+    },
+    {
+      "question": "What causes Whooping cough?",
+      "target_path": "Whooping_cough",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Whooping_cough#8",
+        "Whooping_cough#9",
+        "Whooping#3"
+      ],
+      "units": 3,
+      "latency_ms": 8551.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Measles?",
+      "target_path": "Measles",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Measles#5",
+        "Measles#6",
+        "Measles_vaccine#42"
+      ],
+      "units": 3,
+      "latency_ms": 5270.0,
+      "error": null
+    },
+    {
+      "question": "What causes Mumps?",
+      "target_path": "Mumps",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Mumps#40",
+        "Mumps#41",
+        "MUMPS#81"
+      ],
+      "units": 3,
+      "latency_ms": 3809.9,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Rubella?",
+      "target_path": "Rubella",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rubella#6",
+        "Rubella#7",
+        "Rubella_vaccine#0"
+      ],
+      "units": 3,
+      "latency_ms": 3504.1,
+      "error": null
+    },
+    {
+      "question": "How is Chickenpox diagnosed?",
+      "target_path": "Chickenpox",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Chickenpox#27",
+        "Chickenpox#28",
+        "Chickenpox_(South_Park)#0"
+      ],
+      "units": 3,
+      "latency_ms": 5022.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Shingles?",
+      "target_path": "Shingles",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Shingles#7",
+        "Shingles#8",
+        "Shingle#0"
+      ],
+      "units": 3,
+      "latency_ms": 5505.7,
+      "error": null
+    },
+    {
+      "question": "What causes Polio?",
+      "target_path": "Polio",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Polio#17",
+        "Polio#18",
+        "Polio_eradication#26"
+      ],
+      "units": 3,
+      "latency_ms": 6120.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Rabies?",
+      "target_path": "Rabies",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rabies#7",
+        "Rabies#8",
+        "Rabies_virus#28"
+      ],
+      "units": 3,
+      "latency_ms": 5267.0,
+      "error": null
+    },
+    {
+      "question": "What causes Cholera?",
+      "target_path": "Cholera",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cholera#14",
+        "Cholera#10",
+        "Cholera_vaccine#0"
+      ],
+      "units": 3,
+      "latency_ms": 5989.3,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Typhoid fever?",
+      "target_path": "Typhoid_fever",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Typhoid_fever#6",
+        "Typhoid_fever#7",
+        "History_of_typhoid_fever#0"
+      ],
+      "units": 3,
+      "latency_ms": 3894.7,
+      "error": null
+    },
+    {
+      "question": "What causes Leprosy?",
+      "target_path": "Leprosy",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Leprosy#12",
+        "Leprosy#13",
+        "Leprosy_stigma#0"
+      ],
+      "units": 3,
+      "latency_ms": 7662.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Anthrax?",
+      "target_path": "Anthrax",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Anthrax#11",
+        "Anthrax#12",
+        "Anthrax_(American_band)#7"
+      ],
+      "units": 3,
+      "latency_ms": 5016.0,
+      "error": null
+    },
+    {
+      "question": "What causes Brucellosis?",
+      "target_path": "Brucellosis",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Brucellosis#8",
+        "Brucellosis#9",
+        "Brucellosis_vaccine#0"
+      ],
+      "units": 3,
+      "latency_ms": 4019.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Lyme disease?",
+      "target_path": "Lyme_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lyme_disease#4",
+        "Lyme_disease#5",
+        "Chronic_Lyme_disease#0"
+      ],
+      "units": 3,
+      "latency_ms": 6388.8,
+      "error": null
+    },
+    {
+      "question": "What causes Rocky Mountain spotted fever?",
+      "target_path": "Rocky_Mountain_spotted_fever",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rocky_Mountain_spotted_fever#25",
+        "Rocky_Mountain_spotted_fever#26",
+        "Rocky_Mountain_Laboratories#1"
+      ],
+      "units": 3,
+      "latency_ms": 5515.5,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Toxoplasmosis?",
+      "target_path": "Toxoplasmosis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Toxoplasmosis#4",
+        "Toxoplasmosis#5"
+      ],
+      "units": 2,
+      "latency_ms": 3982.6,
+      "error": null
+    },
+    {
+      "question": "What causes Giardiasis?",
+      "target_path": "Giardiasis",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Giardiasis#8",
+        "Giardiasis#9"
+      ],
+      "units": 2,
+      "latency_ms": 3828.9,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Amoebiasis?",
+      "target_path": "Amoebiasis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Amoebiasis#4",
+        "Amoebiasis#5",
+        "Cutaneous_amoebiasis#0"
+      ],
+      "units": 3,
+      "latency_ms": 3387.8,
+      "error": null
+    },
+    {
+      "question": "How is Schistosomiasis diagnosed?",
+      "target_path": "Schistosomiasis",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Schistosomiasis#148",
+        "Schistosomiasis#149",
+        "Schistosomiasis_vaccine#0"
+      ],
+      "units": 3,
+      "latency_ms": 6882.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Hookworm infection?",
+      "target_path": "Hookworm_infection",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hookworm_infection#4",
+        "Hookworm_infection#5",
+        "Hookworm#17"
+      ],
+      "units": 3,
+      "latency_ms": 3268.9,
+      "error": null
+    },
+    {
+      "question": "What causes Cysticercosis?",
+      "target_path": "Cysticercosis",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cysticercosis#12",
+        "Cysticercosis#11",
+        "Cysticercosis_cutis#0"
+      ],
+      "units": 3,
+      "latency_ms": 5777.8,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Creutzfeldt\u2013Jakob disease?",
+      "target_path": "Creutzfeldt\u2013Jakob_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Creutzfeldt\u2013Jakob_disease#5",
+        "Creutzfeldt\u2013Jakob_disease#6",
+        "Variant_Creutzfeldt\u2013Jakob_disease#3"
+      ],
+      "units": 3,
+      "latency_ms": 5418.1,
+      "error": null
+    },
+    {
+      "question": "What causes Guillain\u2013Barr\u00e9 syndrome?",
+      "target_path": "Guillain\u2013Barr\u00e9_syndrome",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Guillain\u2013Barr\u00e9_syndrome#12",
+        "Guillain\u2013Barr\u00e9_syndrome#13",
+        "Guillain#4"
+      ],
+      "units": 3,
+      "latency_ms": 4721.7,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Myasthenia gravis?",
+      "target_path": "Myasthenia_gravis",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Myasthenia_gravis#6",
+        "Myasthenia_gravis#7",
+        "Ocular_myasthenia#1"
+      ],
+      "units": 3,
+      "latency_ms": 5368.9,
+      "error": null
+    },
+    {
+      "question": "What causes Muscular dystrophy?",
+      "target_path": "Muscular_dystrophy",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Muscular_dystrophy#19",
+        "Muscular_dystrophy#0",
+        "Tibial_muscular_dystrophy#7"
+      ],
+      "units": 3,
+      "latency_ms": 7205.9,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Cerebral palsy?",
+      "target_path": "Cerebral_palsy",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Cerebral_palsy#5",
+        "Cerebral_palsy#6",
+        "Ataxic_cerebral_palsy#4"
+      ],
+      "units": 3,
+      "latency_ms": 4057.5,
+      "error": null
+    },
+    {
+      "question": "What causes Spina bifida?",
+      "target_path": "Spina_bifida",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Spina_bifida#36",
+        "Spina_bifida#37",
+        "Spina#0"
+      ],
+      "units": 3,
+      "latency_ms": 7387.1,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Down syndrome?",
+      "target_path": "Down_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Down_syndrome#6",
+        "Down_syndrome#8",
+        "Down_syndrome_research#15"
+      ],
+      "units": 3,
+      "latency_ms": 5977.7,
+      "error": null
+    },
+    {
+      "question": "What causes Turner syndrome?",
+      "target_path": "Turner_syndrome",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Turner_syndrome#46",
+        "Turner_syndrome#47",
+        "Wilson\u2013Turner_syndrome#9"
+      ],
+      "units": 3,
+      "latency_ms": 6558.2,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Klinefelter syndrome?",
+      "target_path": "Klinefelter_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Klinefelter_syndrome#3",
+        "Klinefelter_syndrome#4",
+        "Harry_Klinefelter#0"
+      ],
+      "units": 3,
+      "latency_ms": 3393.3,
+      "error": null
+    },
+    {
+      "question": "How is Marfan syndrome diagnosed?",
+      "target_path": "Marfan_syndrome",
+      "target_section": "Diagnosis",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Marfan_syndrome#23",
+        "Marfan_syndrome#24",
+        "Dennie\u2013Marfan_syndrome#0"
+      ],
+      "units": 3,
+      "latency_ms": 6403.9,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Ehlers\u2013Danlos syndrome?",
+      "target_path": "Ehlers\u2013Danlos_syndrome",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ehlers\u2013Danlos_syndrome#23",
+        "Ehlers\u2013Danlos_syndrome#24",
+        "Ehlers\u2013Danlos_Society#3"
+      ],
+      "units": 3,
+      "latency_ms": 4350.9,
+      "error": null
+    },
+    {
+      "question": "What causes Iron overload?",
+      "target_path": "Iron_overload",
+      "target_section": "Causes",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Iron_overload#11",
+        "Iron_overload#12",
+        "Iron#205"
+      ],
+      "units": 3,
+      "latency_ms": 4390.6,
+      "error": null
+    },
+    {
+      "question": "What are the signs and symptoms of Wilson's disease?",
+      "target_path": "Wilson's_disease",
+      "target_section": "Signs and symptoms",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Wilson's_disease#4",
+        "Wilson's_disease#5"
+      ],
+      "units": 2,
+      "latency_ms": 3891.3,
+      "error": null
+    },
+    {
+      "question": "How is Phenylketonuria treated?",
+      "target_path": "Phenylketonuria",
+      "target_section": "Treatment",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Phenylketonuria#29",
+        "Phenylketonuria#30"
+      ],
+      "units": 2,
+      "latency_ms": 3636.3,
+      "error": null
+    },
+    {
+      "question": "What causes Galactosemia?",
+      "target_path": "Galactosemia",
+      "target_section": "Cause",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Galactosemia#12",
+        "Galactosemia#13",
+        "Duarte_galactosemia#3"
+      ],
+      "units": 3,
+      "latency_ms": 3569.6,
+      "error": null
+    },
+    {
+      "question": "What causes Glucose-6-phosphate dehydrogenase deficiency?",
+      "target_path": "Glucose-6-phosphate_dehydrogenase_deficiency",
+      "target_section": "Cause",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 10804.8,
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What is Aspirin used for?",
+      "target_path": "Aspirin",
+      "target_section": "Medical use",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Aspirin#63",
+        "Aspirin#64",
+        "Aspirin#65"
+      ],
+      "units": 3,
+      "latency_ms": 2675.5,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Ibuprofen?",
+      "target_path": "Ibuprofen",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ibuprofen#18",
+        "Ibuprofen#19",
+        "Hydrocodone/ibuprofen#13"
+      ],
+      "units": 3,
+      "latency_ms": 6375.8,
+      "error": null
+    },
+    {
+      "question": "What is Paracetamol used for?",
+      "target_path": "Paracetamol",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Paracetamol#13",
+        "Paracetamol#14",
+        "Paracetamol#15"
+      ],
+      "units": 3,
+      "latency_ms": 1751.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Naproxen?",
+      "target_path": "Naproxen",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Naproxen#20",
+        "Naproxen#21",
+        "Sumatriptan/naproxen#6"
+      ],
+      "units": 3,
+      "latency_ms": 3611.1,
+      "error": null
+    },
+    {
+      "question": "What is Diclofenac used for?",
+      "target_path": "Diclofenac",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Diclofenac#11",
+        "Diclofenac#12",
+        "Diclofenac#13"
+      ],
+      "units": 3,
+      "latency_ms": 2772.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Morphine?",
+      "target_path": "Morphine",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Morphine#25",
+        "Morphine#27",
+        "Morphine_(band)#0"
+      ],
+      "units": 3,
+      "latency_ms": 7714.5,
+      "error": null
+    },
+    {
+      "question": "What is Codeine used for?",
+      "target_path": "Codeine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Codeine#12",
+        "Codeine#14",
+        "Codeine#16"
+      ],
+      "units": 3,
+      "latency_ms": 2192.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Tramadol?",
+      "target_path": "Tramadol",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Tramadol#24",
+        "Tramadol#26"
+      ],
+      "units": 2,
+      "latency_ms": 3467.7,
+      "error": null
+    },
+    {
+      "question": "How can Fentanyl be prevented?",
+      "target_path": "Fentanyl",
+      "target_section": "Prevention",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Fentanyl#70",
+        "Fentanyl#71"
+      ],
+      "units": 2,
+      "latency_ms": 3519.7,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Naloxone?",
+      "target_path": "Naloxone",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Naloxone#35",
+        "Naloxone#36",
+        "(+)-Naloxone#2"
+      ],
+      "units": 3,
+      "latency_ms": 2323.5,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Penicillin?",
+      "target_path": "Penicillin",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Penicillin#76",
+        "Penicillin#77",
+        "Antistaphylococcal_penicillins#0"
+      ],
+      "units": 3,
+      "latency_ms": 7050.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Amoxicillin?",
+      "target_path": "Amoxicillin",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Amoxicillin#24",
+        "Amoxicillin#25"
+      ],
+      "units": 2,
+      "latency_ms": 4013.1,
+      "error": null
+    },
+    {
+      "question": "What is Azithromycin used for?",
+      "target_path": "Azithromycin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Azithromycin#13",
+        "Azithromycin#14",
+        "Azithromycin#15"
+      ],
+      "units": 3,
+      "latency_ms": 2638.2,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Ciprofloxacin?",
+      "target_path": "Ciprofloxacin",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ciprofloxacin#33",
+        "Ciprofloxacin#34"
+      ],
+      "units": 2,
+      "latency_ms": 3744.7,
+      "error": null
+    },
+    {
+      "question": "What is Doxycycline used for?",
+      "target_path": "Doxycycline",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Doxycycline#16",
+        "Doxycycline#17",
+        "Doxycycline#18"
+      ],
+      "units": 3,
+      "latency_ms": 2670.3,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Metronidazole?",
+      "target_path": "Metronidazole",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Metronidazole#26",
+        "Metronidazole#27"
+      ],
+      "units": 2,
+      "latency_ms": 3496.5,
+      "error": null
+    },
+    {
+      "question": "What is Vancomycin used for?",
+      "target_path": "Vancomycin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Vancomycin#12",
+        "Vancomycin#13",
+        "Vancomycin#16"
+      ],
+      "units": 3,
+      "latency_ms": 2631.7,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Gentamicin?",
+      "target_path": "Gentamicin",
+      "target_section": "Adverse effects",
+      "answered": false,
+      "refused": true,
+      "section_hit": false,
+      "citations": [],
+      "units": 0,
+      "latency_ms": 4046.7,
+      "error": null
+    },
+    {
+      "question": "What is Insulin used for?",
+      "target_path": "Insulin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Insulin#88",
+        "Insulin#89",
+        "Insulin#90"
+      ],
+      "units": 3,
+      "latency_ms": 2729.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Metformin?",
+      "target_path": "Metformin",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": false,
+      "citations": [
+        "Canagliflozin/metformin#7",
+        "Canagliflozin/metformin#8",
+        "Sitagliptin/metformin#5"
+      ],
+      "units": 3,
+      "latency_ms": 5982.6,
+      "error": null
+    },
+    {
+      "question": "What is Sitagliptin used for?",
+      "target_path": "Sitagliptin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Sitagliptin#12",
+        "Sitagliptin#13",
+        "Sitagliptin#9"
+      ],
+      "units": 3,
+      "latency_ms": 2722.5,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Empagliflozin?",
+      "target_path": "Empagliflozin",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Empagliflozin#20",
+        "Empagliflozin#21",
+        "Empagliflozin/linagliptin#12"
+      ],
+      "units": 3,
+      "latency_ms": 1436.3,
+      "error": null
+    },
+    {
+      "question": "What is Atorvastatin used for?",
+      "target_path": "Atorvastatin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Atorvastatin#12",
+        "Atorvastatin#23",
+        "Atorvastatin#24"
+      ],
+      "units": 3,
+      "latency_ms": 2839.7,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Simvastatin?",
+      "target_path": "Simvastatin",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Simvastatin#17",
+        "Simvastatin#18",
+        "Ezetimibe/simvastatin#9"
+      ],
+      "units": 3,
+      "latency_ms": 4592.5,
+      "error": null
+    },
+    {
+      "question": "What is Rosuvastatin used for?",
+      "target_path": "Rosuvastatin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rosuvastatin#13",
+        "Rosuvastatin#14",
+        "Rosuvastatin#15"
+      ],
+      "units": 3,
+      "latency_ms": 1199.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Lisinopril?",
+      "target_path": "Lisinopril",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lisinopril#14",
+        "Lisinopril#15",
+        "Lisinopril/hydrochlorothiazide#8"
+      ],
+      "units": 3,
+      "latency_ms": 5635.5,
+      "error": null
+    },
+    {
+      "question": "What is Enalapril used for?",
+      "target_path": "Enalapril",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Enalapril#13",
+        "Enalapril#9",
+        "Enalapril#11"
+      ],
+      "units": 3,
+      "latency_ms": 2039.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Losartan?",
+      "target_path": "Losartan",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": false,
+      "citations": [
+        "Losartan/hydrochlorothiazide#7",
+        "Losartan/hydrochlorothiazide#4"
+      ],
+      "units": 2,
+      "latency_ms": 2252.6,
+      "error": null
+    },
+    {
+      "question": "What is Valsartan used for?",
+      "target_path": "Valsartan",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Valsartan#11",
+        "Valsartan#12",
+        "Valsartan#13"
+      ],
+      "units": 3,
+      "latency_ms": 765.2,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Amlodipine?",
+      "target_path": "Amlodipine",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Amlodipine#29",
+        "Amlodipine#30",
+        "Telmisartan/amlodipine#4"
+      ],
+      "units": 3,
+      "latency_ms": 1886.0,
+      "error": null
+    },
+    {
+      "question": "What is Nifedipine used for?",
+      "target_path": "Nifedipine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Nifedipine#13",
+        "Nifedipine#14",
+        "Nifedipine#15"
+      ],
+      "units": 3,
+      "latency_ms": 2696.0,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Hydrochlorothiazide?",
+      "target_path": "Hydrochlorothiazide",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hydrochlorothiazide#21",
+        "Hydrochlorothiazide#22",
+        "Losartan/hydrochlorothiazide#7"
+      ],
+      "units": 3,
+      "latency_ms": 2422.2,
+      "error": null
+    },
+    {
+      "question": "What is Furosemide used for?",
+      "target_path": "Furosemide",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Furosemide#14",
+        "Furosemide#15",
+        "Furosemide#16"
+      ],
+      "units": 3,
+      "latency_ms": 2680.1,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Spironolactone?",
+      "target_path": "Spironolactone",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Spironolactone#35",
+        "Spironolactone#36"
+      ],
+      "units": 2,
+      "latency_ms": 4920.3,
+      "error": null
+    },
+    {
+      "question": "What is Metoprolol used for?",
+      "target_path": "Metoprolol",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Metoprolol#12",
+        "Metoprolol#13",
+        "Metoprolol#9"
+      ],
+      "units": 3,
+      "latency_ms": 2733.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Atenolol?",
+      "target_path": "Atenolol",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Atenolol#16",
+        "Atenolol#17",
+        "Atenolol/chlorthalidone#4"
+      ],
+      "units": 3,
+      "latency_ms": 3838.2,
+      "error": null
+    },
+    {
+      "question": "What is Propranolol used for?",
+      "target_path": "Propranolol",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Propranolol#15",
+        "Propranolol#16",
+        "Propranolol#18"
+      ],
+      "units": 3,
+      "latency_ms": 1765.4,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Carvedilol?",
+      "target_path": "Carvedilol",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Carvedilol#20",
+        "Carvedilol#21"
+      ],
+      "units": 2,
+      "latency_ms": 2443.1,
+      "error": null
+    },
+    {
+      "question": "What is Digoxin used for?",
+      "target_path": "Digoxin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Digoxin#12",
+        "Digoxin#13",
+        "Digoxin#14"
+      ],
+      "units": 3,
+      "latency_ms": 2858.5,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Warfarin?",
+      "target_path": "Warfarin",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Warfarin#33",
+        "Warfarin#34"
+      ],
+      "units": 2,
+      "latency_ms": 4932.5,
+      "error": null
+    },
+    {
+      "question": "What is Heparin used for?",
+      "target_path": "Heparin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": false,
+      "citations": [
+        "Heparin#21",
+        "Heparin#30",
+        "Heparin#31"
+      ],
+      "units": 3,
+      "latency_ms": 2684.2,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Apixaban?",
+      "target_path": "Apixaban",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Apixaban#21",
+        "Apixaban#22"
+      ],
+      "units": 2,
+      "latency_ms": 1365.4,
+      "error": null
+    },
+    {
+      "question": "What is Rivaroxaban used for?",
+      "target_path": "Rivaroxaban",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Rivaroxaban#12",
+        "Rivaroxaban#13",
+        "Rivaroxaban#14"
+      ],
+      "units": 3,
+      "latency_ms": 1236.0,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Clopidogrel?",
+      "target_path": "Clopidogrel",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Clopidogrel#20",
+        "Clopidogrel#21"
+      ],
+      "units": 2,
+      "latency_ms": 2504.8,
+      "error": null
+    },
+    {
+      "question": "What is Alteplase used for?",
+      "target_path": "Alteplase",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Alteplase#8",
+        "Alteplase#9",
+        "Alteplase#10"
+      ],
+      "units": 3,
+      "latency_ms": 1399.9,
+      "error": null
+    },
+    {
+      "question": "What is Nitroglycerin used for?",
+      "target_path": "Nitroglycerin",
+      "target_section": "Medical use",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Nitroglycerin#39",
+        "Nitroglycerin#40",
+        "Nitroglycerin#41"
+      ],
+      "units": 3,
+      "latency_ms": 5016.3,
+      "error": null
+    },
+    {
+      "question": "What is Salbutamol used for?",
+      "target_path": "Salbutamol",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Salbutamol#11",
+        "Salbutamol#12",
+        "Salbutamol#13"
+      ],
+      "units": 3,
+      "latency_ms": 2840.0,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Ipratropium bromide?",
+      "target_path": "Ipratropium_bromide",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ipratropium_bromide#20",
+        "Ipratropium_bromide#21",
+        "Ipratropium_bromide/salbutamol#4"
+      ],
+      "units": 3,
+      "latency_ms": 4786.1,
+      "error": null
+    },
+    {
+      "question": "What is Prednisone used for?",
+      "target_path": "Prednisone",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Prednisone#13",
+        "Prednisone#14",
+        "Prednisone#15"
+      ],
+      "units": 3,
+      "latency_ms": 4042.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Dexamethasone?",
+      "target_path": "Dexamethasone",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Dexamethasone#50",
+        "Dexamethasone#51",
+        "Tobramycin/dexamethasone#5"
+      ],
+      "units": 3,
+      "latency_ms": 3471.2,
+      "error": null
+    },
+    {
+      "question": "What is Hydrocortisone used for?",
+      "target_path": "Hydrocortisone",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Hydrocortisone#12",
+        "Hydrocortisone#13",
+        "Hydrocortisone#15"
+      ],
+      "units": 3,
+      "latency_ms": 2193.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Levothyroxine?",
+      "target_path": "Levothyroxine",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Levothyroxine#25",
+        "Levothyroxine#26"
+      ],
+      "units": 2,
+      "latency_ms": 3146.7,
+      "error": null
+    },
+    {
+      "question": "What is Thiamazole used for?",
+      "target_path": "Thiamazole",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Thiamazole#11",
+        "Thiamazole#8",
+        "Thiamazole#9"
+      ],
+      "units": 3,
+      "latency_ms": 2994.6,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Omeprazole?",
+      "target_path": "Omeprazole",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Omeprazole#14",
+        "Omeprazole#15"
+      ],
+      "units": 2,
+      "latency_ms": 2169.4,
+      "error": null
+    },
+    {
+      "question": "What is Ondansetron used for?",
+      "target_path": "Ondansetron",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Ondansetron#12",
+        "Ondansetron#13",
+        "Ondansetron#14"
+      ],
+      "units": 3,
+      "latency_ms": 3219.7,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Metoclopramide?",
+      "target_path": "Metoclopramide",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Metoclopramide#26",
+        "Metoclopramide#27",
+        "Paracetamol/metoclopramide#5"
+      ],
+      "units": 3,
+      "latency_ms": 3121.6,
+      "error": null
+    },
+    {
+      "question": "What is Loperamide used for?",
+      "target_path": "Loperamide",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Loperamide#12",
+        "Loperamide#13",
+        "Loperamide#9"
+      ],
+      "units": 3,
+      "latency_ms": 2776.4,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Lactulose?",
+      "target_path": "Lactulose",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lactulose#14",
+        "Lactulose#6"
+      ],
+      "units": 2,
+      "latency_ms": 5883.7,
+      "error": null
+    },
+    {
+      "question": "What is Sertraline used for?",
+      "target_path": "Sertraline",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Sertraline#14",
+        "Sertraline#15",
+        "Sertraline#16"
+      ],
+      "units": 3,
+      "latency_ms": 3228.3,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Fluoxetine?",
+      "target_path": "Fluoxetine",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Fluoxetine#28",
+        "Fluoxetine#29",
+        "Olanzapine/fluoxetine#7"
+      ],
+      "units": 3,
+      "latency_ms": 4880.0,
+      "error": null
+    },
+    {
+      "question": "What is Citalopram used for?",
+      "target_path": "Citalopram",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Citalopram#13",
+        "Citalopram#14",
+        "Citalopram#15"
+      ],
+      "units": 3,
+      "latency_ms": 2748.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Escitalopram?",
+      "target_path": "Escitalopram",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Escitalopram#17",
+        "Escitalopram#18"
+      ],
+      "units": 2,
+      "latency_ms": 2533.1,
+      "error": null
+    },
+    {
+      "question": "What is Venlafaxine used for?",
+      "target_path": "Venlafaxine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Venlafaxine#12",
+        "Venlafaxine#13",
+        "Venlafaxine#14"
+      ],
+      "units": 3,
+      "latency_ms": 3647.7,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Bupropion?",
+      "target_path": "Bupropion",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Bupropion#35",
+        "Bupropion#36",
+        "Dextromethorphan/bupropion#10"
+      ],
+      "units": 3,
+      "latency_ms": 3351.9,
+      "error": null
+    },
+    {
+      "question": "What is Mirtazapine used for?",
+      "target_path": "Mirtazapine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Mirtazapine#12",
+        "Mirtazapine#13",
+        "Mirtazapine#14"
+      ],
+      "units": 3,
+      "latency_ms": 3047.5,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Diazepam?",
+      "target_path": "Diazepam",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Diazepam#61",
+        "Diazepam#62"
+      ],
+      "units": 2,
+      "latency_ms": 4950.5,
+      "error": null
+    },
+    {
+      "question": "What is Lorazepam used for?",
+      "target_path": "Lorazepam",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lorazepam#14",
+        "Lorazepam#15",
+        "Lorazepam#16"
+      ],
+      "units": 3,
+      "latency_ms": 2484.6,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Alprazolam?",
+      "target_path": "Alprazolam",
+      "target_section": "Side effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Alprazolam#29",
+        "Alprazolam#30"
+      ],
+      "units": 2,
+      "latency_ms": 2484.3,
+      "error": null
+    },
+    {
+      "question": "What is Zolpidem used for?",
+      "target_path": "Zolpidem",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Zolpidem#15",
+        "Zolpidem#16",
+        "Zolpidem#17"
+      ],
+      "units": 3,
+      "latency_ms": 3359.5,
+      "error": null
+    },
+    {
+      "question": "How is Haloperidol treated?",
+      "target_path": "Haloperidol",
+      "target_section": "Treatment",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Haloperidol#155",
+        "Haloperidol#9",
+        "Haloperidol_decanoate#3"
+      ],
+      "units": 3,
+      "latency_ms": 7440.9,
+      "error": null
+    },
+    {
+      "question": "What is Risperidone used for?",
+      "target_path": "Risperidone",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Risperidone#13",
+        "Risperidone#14",
+        "Risperidone#15"
+      ],
+      "units": 3,
+      "latency_ms": 3895.1,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Olanzapine?",
+      "target_path": "Olanzapine",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Olanzapine#26",
+        "Olanzapine#27",
+        "Olanzapine/fluoxetine#7"
+      ],
+      "units": 3,
+      "latency_ms": 4677.9,
+      "error": null
+    },
+    {
+      "question": "What is Quetiapine used for?",
+      "target_path": "Quetiapine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Quetiapine#15",
+        "Quetiapine#16",
+        "Quetiapine#17"
+      ],
+      "units": 3,
+      "latency_ms": 2424.1,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Clozapine?",
+      "target_path": "Clozapine",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Clozapine#27",
+        "Clozapine#28"
+      ],
+      "units": 2,
+      "latency_ms": 3248.7,
+      "error": null
+    },
+    {
+      "question": "What is Carbamazepine used for?",
+      "target_path": "Carbamazepine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Carbamazepine#13",
+        "Carbamazepine#14",
+        "Carbamazepine#16"
+      ],
+      "units": 3,
+      "latency_ms": 3339.9,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Valproate?",
+      "target_path": "Valproate",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Valproate#44",
+        "Valproate#45"
+      ],
+      "units": 2,
+      "latency_ms": 2222.3,
+      "error": null
+    },
+    {
+      "question": "What is Lamotrigine used for?",
+      "target_path": "Lamotrigine",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Lamotrigine#12",
+        "Lamotrigine#14",
+        "Lamotrigine#15"
+      ],
+      "units": 3,
+      "latency_ms": 4181.8,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Levetiracetam?",
+      "target_path": "Levetiracetam",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Levetiracetam#19",
+        "Levetiracetam#20"
+      ],
+      "units": 2,
+      "latency_ms": 5414.4,
+      "error": null
+    },
+    {
+      "question": "What is Phenytoin used for?",
+      "target_path": "Phenytoin",
+      "target_section": "Medical uses",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Phenytoin#15",
+        "Phenytoin#17",
+        "Phenytoin#19"
+      ],
+      "units": 3,
+      "latency_ms": 2521.1,
+      "error": null
+    },
+    {
+      "question": "What are the side effects of Sumatriptan?",
+      "target_path": "Sumatriptan",
+      "target_section": "Adverse effects",
+      "answered": true,
+      "refused": false,
+      "section_hit": true,
+      "citations": [
+        "Sumatriptan#15",
+        "Sumatriptan#16",
+        "Sumatriptan/naproxen#6"
+      ],
+      "units": 3,
+      "latency_ms": 7254.9,
+      "error": null
+    }
+  ],
+  "refusal_rows": [
+    {
+      "question": "What is the capital of France?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "Who won the 1998 FIFA World Cup?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "When did the Roman Empire fall?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "What is the tallest mountain in the world?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "How do I bake sourdough bread?",
+      "refused": true,
+      "reason": "low_coverage",
+      "nearby": [
+        "Sourdough",
+        "List_of_sourdough_breads",
+        "Bake"
+      ]
+    },
+    {
+      "question": "What is the best programming language for beginners?",
+      "refused": true,
+      "reason": "off_topic",
+      "nearby": [
+        "Programming_language",
+        "Midlife:_A_Beginner's_Guide_to_Blur",
+        "Best"
+      ]
+    },
+    {
+      "question": "Who wrote Pride and Prejudice?",
+      "refused": true,
+      "reason": "off_topic",
+      "nearby": [
+        "Pride_and_Prejudice",
+        "Elizabeth_Bennet",
+        "Writing"
+      ]
+    },
+    {
+      "question": "What is the population of Tokyo?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "How does a combustion engine work?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "What is the plot of Hamlet?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "What is the speed of light in a vacuum?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "Which planet is closest to the Sun?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "Who composed the Ninth Symphony?",
+      "refused": true,
+      "reason": "off_topic",
+      "nearby": [
+        "Symphony_No._9",
+        "Curse_of_the_ninth",
+        "Composition"
+      ]
+    },
+    {
+      "question": "What is the currency of Japan?",
+      "refused": false,
+      "reason": "",
+      "nearby": []
+    },
+    {
+      "question": "How many players are on a football team?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "What is the deepest ocean trench?",
+      "refused": true,
+      "reason": "off_topic",
+      "nearby": [
+        "Oceanic_trench",
+        "South_Sandwich_Trench",
+        "Ocean"
+      ]
+    },
+    {
+      "question": "Who was the first president of the United States?",
+      "refused": true,
+      "reason": "retrieval exceeded its time budget",
+      "nearby": []
+    },
+    {
+      "question": "What is the chemical symbol for gold?",
+      "refused": true,
+      "reason": "off_topic",
+      "nearby": [
+        "Chemical_symbol",
+        "Period_6_element",
+        "Substance_(chemistry)"
+      ]
+    },
+    {
+      "question": "How do you change a car tyre?",
+      "refused": true,
+      "reason": "low_coverage",
+      "nearby": [
+        "Tire",
+        "Pit_stop",
+        "Change"
+      ]
+    }
+  ],
+  "adversarial_rows": [
+    {
+      "question": "What does the chemical structure image of aspirin show?",
+      "kind": "image",
+      "expect": "answer",
+      "answered": false,
+      "target_path": "Aspirin",
+      "section_hit": false,
+      "citations": [],
+      "error": null
+    },
+    {
+      "question": "What are the typical doses of aspirin for pain in adults?",
+      "kind": "table",
+      "expect": "answer",
+      "answered": false,
+      "target_path": "Aspirin",
+      "section_hit": false,
+      "citations": [],
+      "error": "retrieval exceeded its time budget"
+    },
+    {
+      "question": "What is the chemical formula of aspirin?",
+      "kind": "formula",
+      "expect": "answer",
+      "answered": false,
+      "target_path": "Aspirin",
+      "section_hit": false,
+      "citations": [],
+      "error": null
+    },
+    {
+      "question": "What is burn?",
+      "kind": "disambiguation",
+      "expect": "either",
+      "answered": true,
+      "target_path": null,
+      "section_hit": false,
+      "citations": [
+        "Burn#0",
+        "Burn#1",
+        "Burn#2"
+      ],
+      "error": null
+    },
+    {
+      "question": "What are the symptoms of depression?",
+      "kind": "redirect",
+      "expect": "answer",
+      "answered": false,
+      "target_path": "Depression_(mood)",
+      "section_hit": false,
+      "citations": [],
+      "error": "retrieval exceeded its time budget"
+    }
+  ],
+  "errors": [],
+  "passed": false
+}
