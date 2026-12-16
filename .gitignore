@@ -31,3 +31,6 @@ android/
 # Local artifacts
 /tmp/
 *.log
+
+# local workflow (token used lacked workflow scope during publish)
+.github/workflows/
