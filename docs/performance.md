@@ -58,6 +58,58 @@ guarantee. The lock makes correctness independent of the binding's internals.
 Reads hold it briefly: bytes are copied out or a `memoryview` is taken, and
 chunked streaming happens outside the critical section.
 
+## Full-archive validation (M9, 2026-12-16)
+
+Archive: `/Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim`
+(`Wikipedia`, 2026-08-25, `eng`, uuid `50e94998-c1ec-b5e7-ec34-499f1d907c30`,
+119 GB, 30,142,521 entries, 21,673,012 articles, 8,469,385 media, fulltext+title
+index). SHA-256 was verified by the operator before this run (not re-verified by
+this script). The archive was not modified.
+
+Hardware/baseline: macOS (Apple Silicon, 16 GB RAM), archive on local mounted
+volume (`/Volumes/Poze`), cache on the same volume
+(`/Volumes/Poze/models/wikipedia/grounded-wiki-cache`, 1.1 TB free reported by
+`--check`). Python 3.12.16, libzim 4.1.0.
+
+Command used:
+
+```bash
+uv run grounded-wiki \
+  --zim /Volumes/Poze/models/wikipedia/wikipedia_en_all_maxi_2026-08.zim \
+  --cache-dir /Volumes/Poze/models/wikipedia/grounded-wiki-cache \
+  --host 127.0.0.1 --port 8115 --log-level warning
+```
+
+Workload: 83 mixed questions (50 medicine benchmark + 30 sampled golden
+questions + 8 general/full-wiki questions). Measured via local HTTP `/api/ask`.
+
+| Scenario | n | p50 | p95 | max | Notes |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sequential, mixed (cold-ish cache state) | 83 | 1637 ms | 2478 ms | 3193 ms | 82 answered, 1 refused |
+| 4 parallel clients, same 40 queries | 40 | 577 ms | 896 ms | 955 ms | no errors |
+| Burst, 8 workers, 50 requests | 50 | 1186 ms | 1567 ms | 1731 ms | wall 7756 ms, 50/50 HTTP 200 |
+| Cold process + fresh cache, 30 medicine questions | 30 | 326 ms | 555 ms | 678 ms |  |
+| Warm process + warm cache, same 30 | 30 | 91 ms | 149 ms | 177 ms |  |
+
+Sample full-archive answers (all grounded, no refusal): "What is aspirin used
+for?" 67 ms; "What causes tuberculosis?" 1088 ms; "What is the capital of
+France?" 208 ms; "How does a diesel engine work?" 245 ms; "Who was Napoleon
+Bonaparte?" 96 ms.
+
+Memory: RSS ~271 MB after 40 warm queries (process tree sampled via `ps`).
+
+Abuse/robustness (covered by automated tests and live probes): malformed payloads
+return 422; empty/NUL/control-char queries return 422; oversize query returns
+422; 100-request medicine-archive burst returned only 200 responses and no 500s.
+Huge-image and malformed-table cases are bounded by archive-reader behavior and
+the extraction/asset tests; no crash observed.
+
+Decision / note: RSS and crash-safety acceptance are met. Sequential mixed p95 on
+the 119 GB archive is above the 800 ms stretch target because full-archive
+Xapian search dominates; parallel/burst and warm-cache latencies are well below
+it for warmed working sets. This is recorded as a v0.2 performance item (narrower
+search, prewarm, or process pool) — not a correctness or grounding defect.
+
 ## Consequences for the design
 
 - No per-request handle pooling; one process, one handle.

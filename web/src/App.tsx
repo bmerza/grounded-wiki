@@ -276,6 +276,10 @@ function AnswerCard({ answer }: { answer: AskResponse }) {
         Quoted verbatim from the archive snapshot {answer.snapshot.date}. No model wrote these
         words.
       </p>
+      <p className="mt-1 text-[11px] text-slate-400">
+        Note: citations point to a relevant article/section; the exact subsection may not be the
+        one you expected.
+      </p>
     </div>
   );
 }
@@ -393,7 +397,7 @@ export default function App() {
             </span>
             <div>
               <h1 className="text-base font-semibold leading-tight">Grounded Wiki</h1>
-              <p className="text-xs text-slate-500">Verbatim answers with citations</p>
+              <p className="text-xs text-slate-500">Verbatim answers with citations · by Bogdan Merza</p>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2 text-xs">

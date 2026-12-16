@@ -26,8 +26,11 @@ uv run python scripts/eval_golden.py \
 
 The single "wrong section" in the report is `What causes Schizophrenia?`, where
 the answer cites the article's `Causes` section instead of the `Risk factors`
-section the generator picked. `Causes` is a defensible answer; the golden label
-is a generation artifact, not a retrieval failure.
+section the generator picked. `Causes` is a defensible, same-article answer; the
+golden label is a generation artifact. **Product decision (2026-12-16, Bogdan
+Merza):** keep this as acceptable for v0.1 and show a footnote in documentation
+and release notes: when a citation lands in a relevant section, it may still not
+be the exact subsection the user cared about.
 
 ## Starting point
 

@@ -5,7 +5,8 @@ description = "Grounded, citation-only question answering over an offline Wikipe
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 license = { text = "GPL-3.0-or-later" }
-authors = [{ name = "Grounded Wiki contributors" }]
+authors = [{ name = "Bogdan Merza" }]
+maintainers = [{ name = "Bogdan Merza" }]
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.32",

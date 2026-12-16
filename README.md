@@ -6,11 +6,17 @@ that are **verbatim source spans** and links back to the exact article section.
 No LLM, no generation, no paraphrase: if a sentence cannot be matched to a cited
 source, it is not shown.
 
-**Status:** M8 — packaging and operations. The full answer path is evaluated
-against a 250-question golden set: 100% answer rate, 99.6% section accuracy,
-100% refusal accuracy, zero citation or invariant violations. The chat UI, the
-safe article reader, and the structured access log are in place; performance and
-scale (M9) and the v0.1 release (M10) remain.
+**Status:** M9 measured on the full English Wikipedia archive; packaging ready
+for a local v0.1 release candidate.
+
+- Golden set (medicine archive, 250 questions): 100% answer rate, 99.6% section
+  accuracy, 100% refusal accuracy, 0 citation/invariant violations.
+- Full archive (`wikipedia_en_all_maxi_2026-08`, 119 GB, 30,142,521 entries):
+  83 mixed questions, p50 1637 ms / p95 2478 ms (sequential, cold-ish mix),
+  4 parallel clients p50 577 ms / p95 896 ms, 50-request burst (8 workers) 0
+  errors, RSS ~271 MB. See [`docs/performance.md`](docs/performance.md).
+
+This is a Linux/local-web phase-1 build. No model generates answer text.
 
 ## Documents
 
@@ -55,7 +61,7 @@ Useful flags:
 | Flag | Purpose |
 | --- | --- |
 | `--check` | Doctor: archive, index, disk, cache, and port; exits non-zero on a real failure |
-| `--threshold FLOAT` | Refusal floor in `0..1` (default `0.55`); higher refuses more |
+| `--threshold FLOAT` | Refusal floor in `0..1` (default `0.55`); higher refuses more. Raised from 0.45 during M7 golden-set tuning; 0.55 kept as the v0.1 default because it improved section precision without regressing the golden set. |
 | `--host` / `--port` | Bind address (loopback by default) |
 | `--cache-dir PATH` | SQLite unit cache (default `data/cache`) |
 | `--rebuild-cache` | Discard cached parses for this archive before serving |
@@ -109,8 +115,11 @@ docker build -t grounded-wiki .
 docker run --rm -p 8080:8080 \
   -v /srv/grounded-wiki/zim:/data:ro \
   -v grounded-wiki-cache:/data/cache \
-  grounded-wiki
+  grounded-wiki --zim /data/wikipedia_en_all_maxi_2026-08.zim --cache-dir /data/cache --host 0.0.0.0 --port 8080
 ```
+
+For the full archive, also mount a fast cache location with enough space (the
+cache is SQLite, proportional to articles actually opened):
 
 The archive is a mounted volume, never baked into the image. The image default is
 `--host 0.0.0.0` *inside the container*; publish it only where you intend.
@@ -178,4 +187,8 @@ uv run python scripts/archive_gate.py data/zim/<archive>.zim
 
 ## License
 
-GPL-3.0-or-later, required because the app links against `libzim`.
+Grounded Wiki — Copyright (c) 2026 Bogdan Merza.
+
+GPL-3.0-or-later, required because the app links against `libzim`. See
+[`LICENSE`](LICENSE). Source is intended to be distributed with the application
+so the GPL-3.0 source-availability obligation is met.
